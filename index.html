@@ -2,15 +2,37 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+<!--
+  고칠 때 보는 안내
+  코드에서 ★ 를 찾으면(Ctrl+F) 직접 고쳐도 되는 곳만 차례로 나옵니다.
+
+  ★ 색            바탕, 선, 포인트 색
+  ★ 배너          banner.gif
+  ★ 메뉴 글       Playlist, Profile, Notice, NG, Like 창의 내용
+  ★ 타자 문구     제목 아래 IT'S SHOWTIME!
+  ★ 맨 아래 작은 글씨
+  ★ 노래          곡 이름, 길이, 가수, 파일
+  ★ 처음 각도, 분해 거리, 처음 볼륨, 모눈종이, 흔들림, 타자 속도
+
+  같이 올릴 파일: banner.gif, music 폴더(1.mp3, 2.mp3, 3.mp3)
+-->
 <title>怪盜</title>
 <meta name="claude:search" content="막대 모양 MP3 플레이어와 귀걸이형 이어폰을 선화로 그린 사용설명서 형태의 개인 홈페이지 시안입니다. 그림을 돌리고 확대하고 분해해 볼 수 있고, 재생과 음량 단추가 눌리며 화면이 바뀝니다. 목록을 누르면 재생목록, 프로필, 공지, NG, LIKE 글이 열립니다.">
-<!-- 검색에 안 나오게 하는 표시. 검색에 나오게 하려면 아래 두 줄을 지우세요 -->
+<!-- 검색에 덜 나오게 하는 두 줄. 검색에 나오게 하려면 두 줄을 지우세요 -->
 <meta name="robots" content="noindex,nofollow,noarchive,nosnippet,noimageindex">
 <meta name="googlebot" content="noindex,nofollow,noarchive,nosnippet,noimageindex">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600&family=Nanum+Myeongjo:wght@800&display=swap">
 <style>
-/* 색은 여기에서 바꿉니다: bg 바탕, ink 선과 글자, gem 포인트, lcd 화면, line 그림의 선, type 액정 글자, geo 분해했을 때의 원과 선, pale·mid 버튼과 표의 옅은 회색 */
+/* ★ 색
+   bg, page   바탕 (둘을 같은 색으로)
+   lcd, screen 액정 (둘을 같은 색으로)
+   line       그림, 제목, 메뉴의 선
+   hot        마우스를 올린 부품
+   ink        글자          type  액정 글자
+   geo        분해했을 때의 원과 선
+   gem        작은 포인트   pale, mid, deep  옅은 회색들
+   새 창의 파란 띠는 아래 #win 의 navy 에서 바꿉니다 */
 :root{color-scheme:light;--bg:#e2eaf5;--page:#e2eaf5;--screen:#658a93;--hot:#ffe27a;--ink:#232740;--pale:#d3deed;--mid:#b6c4d8;--deep:#77788a;--gem:#5f7dda;--lcd:#658a93;--line:#0102ce;--type:#232740;--geo:#8fa4e5}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'IBM Plex Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;overflow-x:clip;word-break:keep-all}
@@ -35,7 +57,7 @@ dt,dd{margin:0;padding:6px 0;border-bottom:1px solid var(--mid)}dt{font-weight:6
 
 </header>
 <p id="say" role="img" aria-label="IT'S SHOWTIME!"><span></span><i></i></p>
-<!-- 배너: index.html 옆의 banner.gif. 파일이 없으면 자리째 사라집니다 -->
+<!-- ★ 배너: index.html 옆의 banner.gif. 파일이 없으면 자리째 사라집니다 -->
 <img id="banner" src="banner.gif" alt="달밤에 망토를 두른 괴도" width="494" height="146" onerror="this.remove()">
 <div id="panel"><svg id="pcb" aria-hidden="true"></svg><div id="lcd"><svg id="now" role="img"></svg><div id="note" aria-live="polite" hidden><header><h2 id="ttl"></h2><button id="prev" type="button" aria-label="이전 부품">‹</button><button id="next" type="button" aria-label="다음 부품">›</button><button id="shut" type="button" aria-label="닫기">×</button></header><div id="body"></div></div></div>
 <div id="deck"><button type="button" data-do="prev" aria-label="이전 곡"><svg viewBox="0 0 19 11"><path d="M0 0h2v11H0zM10 0v11L2 5.500zM18 0v11l-8-5.500z"/></svg></button><button id="go" type="button" data-do="play" aria-label="재생"><svg viewBox="0 0 20 11"><path d="M0 0v11l9-5.500zM12 0h2.500v11H12zM17 0h2.500v11H17z"/></svg></button><button type="button" data-do="next" aria-label="다음 곡"><svg viewBox="0 0 19 11"><path d="M1 0v11l8-5.500zM9 0v11l8-5.500zM17 0h2v11h-2z"/></svg></button></div></div>
@@ -91,9 +113,11 @@ nav strong{font-weight:600}
 @media(max-width:860px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:none;padding-top:20px;gap:20px}main>header,main>nav,#panel{grid-column:1}#stage{grid-column:1;grid-row:auto;order:4}#panel{order:1;max-width:480px;width:100%;margin:0}#svg{position:relative;top:auto;height:min(100vw,600px);min-height:0;transition:height .6s}#svg.open{height:min(135vw,760px)}#grid{position:absolute;inset:0;height:100%;min-height:0;margin:0}h1 svg{width:min(62vw,240px)}}
 @media(min-width:520px) and (max-width:860px){#list{display:grid;grid-template-columns:1fr 1fr;column-gap:24px}dl{grid-template-columns:auto 1fr auto 1fr}dl dt:nth-of-type(n+2){padding-left:0}dl dd:first-of-type{padding-right:16px}dl dt:last-of-type{grid-column:1}dl dd:last-of-type{grid-column:2/5}}
 </style>
+<!-- ★ 맨 아래 작은 글씨 -->
+<p id="made">*본 페이지는 바이브 코딩으로 제작되었습니다</p>
 </main>
 <style>
-/* 옛날 컴퓨터 창. 글꼴은 도트 한글 글꼴 갈무리(OFL). 크기는 실제 시스템 창 정도이고, 글 길이에 맞춰 늘어납니다 */
+/* 새 창 모양. navy 는 제목 띠, face 는 창 바탕. 글꼴은 갈무리(OFL) */
 @font-face{font-family:Galmuri11;src:url(https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/Galmuri11.woff2) format('woff2');font-display:swap}
 @font-face{font-family:Galmuri11;font-weight:700;src:url(https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/Galmuri11-Bold.woff2) format('woff2');font-display:swap}
 @font-face{font-family:Galmuri14;src:url(https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/Galmuri14.woff2) format('woff2');font-display:swap}
@@ -105,7 +129,7 @@ nav strong{font-weight:600}
 #win #wo{position:relative;display:block;min-width:78px;min-height:27px;margin:0 auto 14px;border:solid var(--dark);border-width:1px 2px 2px 1px;box-shadow:inset 1px 1px #fff,inset -1px -1px #a9a9a9;outline:none}#win #wo::before{content:"";position:absolute;inset:-9px}#win #wo::after{content:"";position:absolute;inset:3px;border:1px dotted #444}#win #wo:hover{background:#e6e6e6}#win #wo:active{border-width:2px 1px 1px 2px;box-shadow:inset 1px 1px #a9a9a9}#win #wo:focus-visible::after{border-color:#000}
 @media(min-width:861px) and (max-height:800px){h1 svg{width:176px!important;height:auto!important}}@media(max-width:480px){#win{font-size:13px}#wh{height:30px}#wx{width:25px;min-height:24px;height:24px}#win #wo{min-width:88px;min-height:32px}}
 #panel .songs button{padding:8px 0 7px 10px}#panel .songs svg{display:block;fill:#14172e;overflow:visible;max-width:100%}#panel .songs small{margin-top:1px}#panel .songs a{display:grid;justify-items:end;align-content:center;gap:3px;padding:0 10px 0 6px;border:0}#ttl svg{display:block;fill:#14172e;overflow:visible}#panel .songs .now{background:#14172e}#panel .songs .now svg{fill:#9fc3cb}#panel .songs .now button:hover{background:none}
-/* 오른쪽 메뉴: 옛날 기기 화면의 메뉴처럼 도트 글씨, 점선 제목, 고른 줄은 선 색으로 채움 */
+/* 오른쪽 칸: 배너, 타자 문구, LIST 메뉴 */
 #banner{grid-column:2;display:block;width:100%;height:auto;border:1.5px solid var(--line)}#say{grid-column:2;display:flex;align-items:center;height:36px;margin:2px 0 0;padding:0 4px;color:var(--line)}#say span{display:block;overflow:hidden;white-space:pre;font:24px/36px Galmuri11,monospace}#say svg{display:block;fill:currentColor}#say i{flex:none;width:12px;height:24px;margin-left:7px;background:currentColor;animation:blink 1.06s steps(1) infinite}#say.busy i{animation:none}@keyframes blink{50%{opacity:0}}
 main>nav h2{display:flex;align-items:center;gap:12px;margin:2px 0 12px;padding:0 4px;font-size:16px;line-height:1}main>nav h2::before,main>nav h2::after{content:"";flex:1;height:2px;background:repeating-linear-gradient(90deg,currentColor 0 7px,transparent 7px 13px)}main>nav h2::before{background-position:right}main>nav h2 svg,main>nav button svg{display:block;fill:currentColor}
 main>nav h2 span{padding:9px 25px;background:#b7c3cd}main>nav{color:var(--line)}
@@ -113,28 +137,43 @@ main>nav h2 span{padding:9px 25px;background:#b7c3cd}main>nav{color:var(--line)}
 @media(min-width:861px){main{row-gap:18px}h1 svg{width:216px}#panel{margin-top:4px}}
 @media(pointer:coarse),(max-width:860px){main>nav button{min-height:42px}}
 main>nav{align-self:start}@media(max-width:860px){#say,#banner{grid-column:1;order:0}#banner{max-width:480px}main>nav{order:3}}
+/* 휴대폰과 태블릿에서만 쓰는 모양 */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,#svg{-webkit-tap-highlight-color:transparent}button{touch-action:manipulation}
+#deck button::after{content:""}
+main{position:relative}#made{position:absolute;right:32px;bottom:8px;width:300px;margin:0;padding:0 4px;color:#6c717b;font:11px/14px Galmuri11,'IBM Plex Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif}
+@media(hover:none){main>nav button:not([aria-pressed=true]):hover .hl{background:none;color:inherit}}
+@media(max-width:860px){main{gap:16px;padding:18px 20px calc(24px + env(safe-area-inset-bottom))}h1 svg{width:min(44vw,190px)}#stage{order:1;margin:4px 0}#panel{order:2;margin:0 auto}#banner{max-width:none}#svg{height:min(92vw,560px)}#svg.open{height:min(118vw,680px)}}
+@media(max-width:860px){#made{position:static;grid-column:1;order:9;width:auto;margin-top:8px;text-align:center}}
+@media(max-width:860px) and (max-height:480px){#svg,#svg.open{height:max(280px,86vh)}}
+@media(min-width:520px) and (max-width:860px){#banner{width:min(100%,480px)}#panel{margin:0}}
 </style>
 <div id="win" role="dialog" aria-labelledby="wt" hidden><div id="wh"><h2 id="wt"></h2><button id="wx" type="button" aria-label="닫기"><svg viewBox="0 0 10 9" aria-hidden="true"><path fill="#14172e" d="M0 0h2v1h1v1h1v1h2V2h1V1h1V0h2v1H9v1H8v1H7v1H6v1h1v1h1v1h1v1h1v1H8V8H7V7H6V6H4v1H3v1H2v1H0V8h1V7h1V6h1V5h1V4H3V3H2V2H1V1H0z"/></svg></button></div>
 <div id="wm"><div id="wb"></div></div><button id="wo" type="button">OK</button></div>
 
 <script>
 {
-/* ===== 1. 내용: 메뉴 이름, 문구, 화면에 나오는 곡 이름은 여기만 고치면 됩니다 ===== */
+/* ===== 1. 내용 ===== */
 const MENU=[
- /* 위에서부터 1, 2, 3, 4번. at은 연결된 부품(ear 이어폰, keys 단추, lcd 화면, cell 건전지, cord 케이블), win은 화면에 보이는 이름, html은 창에 뜨는 글 */
- {k:'play',at:'ear', menu:'재생목록',win:'Playlist',html:''}, /* 아래 TRACKS로 채웁니다 */
- {k:'who', at:'keys',menu:'프로필',win:'Profile',html:'<p>LODING...</p>'},
- {k:'news',at:'lcd', menu:'공지',win:'Notice',html:'<p style="margin-bottom:9px">재 취업을 했는데 출퇴근 거리이슈(왕복 4~5시간), 수면 부족, 잦은 야근, 과중업무로 인해서 항상 피곤한 상태입니다. 교류를 못해도 그러려니 해주시면 감사합니다. 제가 실수하면 꾸짖을 갈 해주세요. 피드백은 언제나 감사합니다.</p><p>지인한정 그림 프리소스입니다. 편하게 사용해주세요. 출처 굳이 안남기셔도 됨. 남겨주시면 감사합니다.</p>'},
+ /* ★ 메뉴 글
+    win   화면에 보이는 이름
+    html  창에 뜨는 글. <p>한 문단</p> 씩 적습니다. 작은따옴표(')는 쓰지 마세요
+    at    연결된 부품: ear 헤드셋, keys 버튼, lcd 화면, cell 건전지,
+          neck 고리 달린 뚜껑, cap 둥근 뚜껑, cord 케이블 (이 일곱 가지만 됩니다) */
+ {k:'play',at:'ear', menu:'재생목록',win:'Playlist',html:''}, /* 내용은 아래 노래 목록에서 옵니다 */
+ {k:'who', at:'keys',menu:'프로필',win:'Profile',html:'<p style="margin-bottom:9px">재 취업을 했는데 출퇴근 거리이슈(왕복 4~5시간), 수면 부족, 잦은 야근, 과중업무로 인해서 항상 피곤한 상태입니다. 교류를 못해도 그러려니 해주시면 감사합니다. 제가 실수하면 꾸짖을 갈 해주세요. 피드백은 언제나 감사합니다.</p><p>지인한정 그림 프리소스입니다. 편하게 사용해주세요. 출처 굳이 안남기셔도 됨. 남겨주시면 감사합니다.</p>'},
+ {k:'news',at:'lcd', menu:'공지',win:'Notice',html:''},
  {k:'pair',at:'cell',menu:'NG',win:'NG',html:'<img class="ic" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAfCAYAAADwbH0HAAAJFElEQVR4Xp2XC4xV1RWGv73P4z7mzmVgGAcYQIQAOoqFggWhUKgUNVqspLHWmFgUaJRS5RGjxVZtqxTpy9iaKm2tWGwqtaBIrFWJseIDkamAoLyGhwPzYLh37sx9nNfezb4XilqkxnVycm5yz17/Xv9a61/7wOcwrZHl+1/XOPoZ5OdwgfisizTE+PbUsZwzagiOD8V8SGtPQPa4R/PuLMdbO2lhjwD1WXz+X2A98ZqB1HcPJt/WeNypvSUXqTFCK0ITcgAqiggQZKTk4uLRr9O+/wDNQYeAtjNt4FOBNaR46tGZ+YdXTzsaT9wQ83scu62d7pYjWEhCISDU2KE21NODQA8bRJvZVN86rqzfPUmsaX3908BPC6xnNAzDG3BZa6rP3aq1o6505Cg9uQy2XyIMQRk+hUAqsLQuO/GExO1dQygkPY6NHj9adQc9P7/izsuXiclLs5/cwP8A66EMZuRXlmZDa17b5rdwSj5hGOJZ4PkaUxaWtBBaED8BqtBEhgAhKBOhIqJ0b5qr0owe2rBs5GubfiKg+FHwjwHreRcMLjb3XlSy47dm3noTv8cnkJLAEK8iAj/Alg5aKRzARuFIia8UwnXJ2QLXskgWIqIopJBIsy+doGHc8MenbH/lZnHoFPh/W0E/+cAFujk9J2PFb215bRO5osfheDXDFy4kNXUyHQZGOPgqxLIlIRE+uvyMLE2+rjeN8+dQP/NyMlVx7ESchNdDQzbDgW27b/jTmK/+5aMRl4E1ODy6ZlomXr0wt20bXhAgzm2k4fYlxOd+h2E/uoPq6dPwU2mEtIAIYYEbtwjjkq7aXqSuu4704kXU3nYL/W+eTUZYOJakKvTok8mxZ/ueqx4aN36+BQmDWYl4ZnJIe6pmftd7u1L51nZkLE7fc4bROG829OuH1TiKkTfNJTXmIkpOAse2ccxK7VCsqaP/N79F48I7Eel6EiMaOedr0+hWPqGOsFVEr1KAfeAIzWHwmwUjLrzkFPD02RemEOn8sXZcoVFeQL6llbYNL6AzOaJYitpLZjB68a3EJn6JrBZEwiaTqOKsWdcy7M67UTV9UNrCb8/w4fMv0csWCEcRIkgJm7OdJGk/YKAMDGVIXUs9/9xydiBkfaHklatW+gFtTU1su+seup77B8L0qhvDmjaJUUuXkBg/DtVvEHVXz+Ts783HT9dCFCLaWjn464f5cOUqeoWlcnULG4RSpD2fZD6PX193mQEWes3q2W/89nd/lFveIZb3kFoSoct96rsWauQIvrhoEfFZsxDxJJRyZF96kXdXP8vE5fdhNwxAl3x0Zyvv3/NTOtaupS70kEEJXws00jQbnmvzBoJ36uspDGhYbFPwSXohKojKoLrcYAKJIqUlhV17aHrgQQbnfQZefz0k4qSmTWHi+ItxavugbR/ZleG9B1bQueF5qvJd5bKxTHGZlAChpJxrx2iAEshQBTalACuo6Loqv2aVRQCtwPdICxvvwEEOPP4kcsRIBkwYi071JkqBJTXBvr10rfk7h1etotb3SNoSESo8HSHL4mrGmKEbpJAIBJHWgaQQQRShtCaUGi1N4gWWMLsGaSlcO6TYcpC3/7wKigFSuQhlQ2hR/OAwu556jrMMIIpQKAIJJQGR0JhL6IpPo3bmcoRtmiIol305r+WXKtobGaoSdtnBYRUw6PqruOqhZeiapOl7rFAQFTx6TZ7AV1Y+SGdNL6xkmkg5ZnaU260kNCW7EkzJMj5NUZn6UVIaqh1pYQuJLUFrswWIyRihJ8nV9GHs8p8xeM5NJ6QzwGr5ENW0DcsrQTwBw89jwspHyA1rJIOLcBKY7FnGk8meAi3scuRWpJDSTkqS1YRYuFKio8oUVwhKwqGnvj+JGZfT95prsfsNwqlKI7JdvL58Gc/Mm0txx7voUgmdTFM9ZRqjl9xO+qKJZEKNkMJsgSoNrrQIpUsgTB7NFAkzkjVPb+tOJanqexZxy8aSAj8mUYP7E1x2CeNWLKfbTWBbCTjWzfZ77yf/t6cZemAfWxYuomXdWggDwxG9vnEFwxfcSHrs+US20fZKh5gyawl9/LpaGkY15koqDCX9X9j55Vkz5ooB/YjbDkQKX2p6jz2fi1csQ6erqU7G0Yf28cEdS+lZs5Z+nceJqzx9Dxxgz30r6Fr3DKZWIjxqrpzGmDu+S7crsKVdVuWSlrwf+rT0SZPNdSxe37R1vRRrKNK+Y8cRzydE4gpwVEThaCfHX92CyPUQ7d3FwUceoXXdX0l1dVDlCDCDpJCn+tAhNv3gh5Re2Ij0fVRnhqC5A9cTZW0ILYuuuEWbFGQTKbZkih1AW2VI3L/6kFXfd2dQV4uyJbYXcGzz22y8bQnhtu0E657lyKN/oCaTwyUkGwQQaVzXwfLy9D3Swku3LKCnaStH123gzR//inrhljulXYXs8At0VCeQfWqzmSBpdPnUQUDPbBz2SrZ2b+zdf5MudBNGoBMJhO1gK03MC9CROeRFZQ2ujFOTP1E5CjkOIh3HURonV8BWcEwKdqqIzdVJxJjRHC3kb1y/uekxs9YkoWLXXXpk6gfFSRtLwSZ3SxPVlo/wSkjPwxJGQCsCEypVlsCTVhYIoAaF6uwqt0w5r5bLUQkHXQt76BCE433/JOjHIj5pR8dcNGdrqbiyunkftVGECIOKqIjygQFTvyZCo+nlE5iRQ6NMCGJCEkqbbmGzOwrYn4yRGzqIaFD/lx/c8PL0U9s9eRD4iPVvevv3uYF9n9iVSrMr8DlmxSkkUuSljWcEQIN94ml+m9uARo5L1nbpqEqx0xJsNX+MG40cUL/2k6CnjfikPT5l8i+KhdKiwv79hLluBiAZ6LpUBSGWitDCkF/h3JeSw4bWUpEOc7Qd1EDivHPxuzO3LX9180MV7fq4nfFLwkjuXTMvPWbl8ulEJkv+/b1U+wFxI3EnqJZCULJsWpMx6r9wIdlEjB7X7XSaN0795Y5gxycBT9qp4jqNmW6d3r5x0gRnQF0wcOiCrJBXH+/qwjUVrSsTTWtNICyK6WpiSeexTE/b+n2d3cdfPAPoGak+nd07vN9EVV8/JCaVCpFSCmFhvt+AQ1rYT7xZaZXPYv8BYss4/8+BxzMAAAAASUVORK5CYII=" alt="" width="30" height="31"><p>혐짤, 그림판짤, 듀가나디(붕괴짤) 안 좋아함.</p><p>되도록 가나디짤 자체를 안 써주시면 좋긴한데.. 많이들 쓰셔서 이건 제가 뭐라 할 방법이 없네요. 쓰시면 알아서 먹금할게요.</p><p>클레이 애니메이션 못 봅니다. (핑구까지는 허용가능.)</p><p>칭찬으로 커미션 넣고 싶어요 입발린말 먹금함.</p>'},
  {k:'like',at:'neck',menu:'LIKE',win:'Like',html:'<p style="margin-bottom:9px">장르</p><p>애니 :: 명탐정 코난 / 매직카이토</p><p>게임 :: 파이널 판타지14 / 작혼</p><p>스트리머 :: 개네마리 / 이도원</p>'}
 ];
-/* 곡 이름, 길이(초), 부른 사람, 공식 영상. MP3 화면은 시간만 흐르고 소리는 나지 않습니다 */
-/* 곡: [제목, 길이(초), 가수, 듣기 링크, 음악 파일, 큰 MP3 액정에 쓸 짧은 이름]. index.html 옆 music 폴더에 1.mp3, 2.mp3, 3.mp3를 넣으면 실제로 재생되고, 파일이 없는 곡은 소리 없이 화면만 움직입니다 */
-/* 제목 아래에 타자 치듯 나오는 문구 */
+/* ★ 타자 문구 */
 const SAY="IT'S SHOWTIME!";
+/* ★ 노래: [제목, 길이(초), 가수, 듣기 링크, 음악 파일, 큰 액정에 쓸 짧은 제목(없어도 됨)]
+   파일이 없는 곡은 소리 없이 화면만 움직입니다 */
 const TRACKS=[['37th Avenue (feat. Stee-b)',241,'House Rulez','https://www.youtube.com/watch?v=69w2bztdKr0','music/1.mp3','37th Avenue'],['TRIPOD BABY',306,'m-flo loves LISA','https://www.youtube.com/watch?v=vN_3Ian4URo','music/2.mp3'],['MARS DRIVE KYO Non-stop Mix Version',187,'m-flo','https://www.youtube.com/watch?v=rO5Vb-CtMqw','music/3.mp3','MARS DRIVE']];
 /* ===== 2. 처음 각도와 분해 거리 ===== */
+/* ★ 처음 각도: [좌우, 위아래] */
 const HOME=[-0.2,-0.72],ROLL=0;
+/* ★ 분해 거리: 숫자가 클수록 멀리 벌어집니다 */
 const OFF={panel:140,lcd:98,board:54,cell:131,keys:13,dial:-26,cap:113,plug:50,face:40,drv:-20,pad:-42};
 const $=i=>document.getElementById(i),svg=$('svg'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const X=[1,0,0],Y=[0,1,0],Z=[0,0,1],PI=Math.PI,cos=Math.cos,sin=Math.sin;
@@ -142,7 +181,7 @@ let T=0,goal=0,cur=null,dy=0,dp=0,gy=0,gp=0,clock=0,m,box=null,S=1,uid=0,H=[];
 const add=(a,b,s=1)=>[a[0]+b[0]*s,a[1]+b[1]*s,a[2]+b[2]*s];
 const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],unit=v=>{const l=Math.hypot(...v);return v.map(q=>q/l)};
 
-/* ===== 3. 입체 계산: 3차원 좌표를 화면 좌표로 ===== */
+/* ===== 3. 입체 계산 ===== */
 let wy=0,wp=0,bob=0;function look(){const y=HOME[0]+dy+wy,p=HOME[1]+dp+wp,r=ROLL*Math.min(1,Math.abs(p/HOME[1]));m=[cos(y),sin(y),cos(p),sin(p),cos(r),sin(r)]}
 function rot(v){const x=v[0]*m[4]-v[1]*m[5],y=v[0]*m[5]+v[1]*m[4],a=x*m[0]+v[2]*m[1],b=v[2]*m[0]-x*m[1];return[a,y*m[2]-b*m[3],y*m[3]+b*m[2]]}
 function P(v){const a=v[0],b=v[1],c=v[2],x=a*m[4]-b*m[5],y=a*m[5]+b*m[4],w=c*m[0]-x*m[1],X0=x*m[0]+c*m[1],Y0=-(y*m[2]-w*m[3]);if(box){if(CAP)CAP.push(X0,Y0);if(X0<box[0])box[0]=X0;if(Y0<box[1])box[1]=Y0;if(X0>box[2])box[2]=X0;if(Y0>box[3])box[3]=Y0}return[X0,Y0,y*m[3]+w*m[2]]}
@@ -150,7 +189,6 @@ const deep=v=>(v[0]*m[5]+v[1]*m[4])*m[3]+(v[2]*m[0]-(v[0]*m[4]-v[1]*m[5])*m[1])*
 const path=(c,d,e='')=>H.push(`<path class="${c}" d="${d}"${e}/>`),EO=' fill-rule="evenodd"';
 function circ(c,U,V,r,n=72){if(zoom>1.4)n*=2;return Array.from({length:n},(_,i)=>{const a=i/n*2*PI;return P(add(add(c,U,cos(a)*r),V,sin(a)*r))})}
 function hull(p){p=p.slice().sort((a,b)=>a[0]-b[0]||a[1]-b[1]);const half=q=>{const h=[];for(const c of q){while(h.length>1){const a=h[h.length-2],b=h[h.length-1];if((b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0])>0)break;h.pop()}h.push(c)}h.pop();return h};return half(p).concat(half(p.reverse()))}
-/* 원통, 고리, 그릇: c 시작점, W 방향, h 두께, r0·r1 반지름, ri 구멍, floor 바닥 그림 */
 function tube(c,U,V,W,h,r0,r1=r0,ri=0,cap='p',side='s',wd=h){
   const e=add(c,W,h),up=deep(W)>0,a=circ(c,U,V,r0),b=circ(e,U,V,r1),fc=up?b:a;
   if(!ri){path(side,D(hull(a.concat(b))));path(cap,D(fc));return}
@@ -160,32 +198,26 @@ function tube(c,U,V,W,h,r0,r1=r0,ri=0,cap='p',side='s',wd=h){
   path(cap,D(fc)+D(fi),EO);
 }
 function rod(a,b,r,r1=r,cap='p'){const v=add(b,a,-1),w=unit(v),n=unit(cross(w,Math.abs(w[1])>.9?X:Y)),u=cross(n,w);tube(a,n,u,w,Math.hypot(...v),r,r1,0,cap)}
-/* 점들을 부드럽게 잇기 */
 function smooth(p,n){const a=[];for(let i=0;i<p.length-1;i++){const q=[p[i-1]||p[i],p[i],p[i+1],p[i+2]||p[i+1]];for(let j=0;j<n;j++){const t=j/n;a.push([0,1,2].map(c=>.5*(2*q[1][c]+(q[2][c]-q[0][c])*t+(2*q[0][c]-5*q[1][c]+4*q[2][c]-q[3][c])*t*t+(3*q[1][c]-q[0][c]-3*q[2][c]+q[3][c])*t*t*t)))}}a.push(p[p.length-1]);return a}
 const oval=(c,u,v,a,b,t0=0,t1=2*PI,n=28)=>Array.from({length:n+1},(_,i)=>{const t=t0+(t1-t0)*i/n;return add(add(c,u,cos(t)*a),v,sin(t)*b)});
 const even=(p,n)=>{const l=[0];for(let i=1;i<p.length;i++)l.push(l[i-1]+Math.hypot(...add(p[i],p[i-1],-1)));return Array.from({length:n},(_,i)=>{const d=l[l.length-1]*i/(n-1);let j=1;while(j<l.length-1&&l[j]<d)j++;return add(p[j-1],add(p[j],p[j-1],-1),(d-l[j-1])/((l[j]-l[j-1])||1))})};
-/* 꿰기: 고리를 통째로 그린 뒤, 다른 고리보다 앞을 지나는 부분만 한 번 더 덧그립니다. 고리는 [점들, 굵기], 덩어리는 {z, fn} */
 function weave(...it){
   const solids=it.filter(e=>e.fn).sort((a,b)=>a.z-b.z),ws=it.filter(e=>!e.fn).map(([p,w,k,low])=>{const[a,b]=(o=>[w*S+o,Math.max(.6,w*S-o)])(Math.min(1.25,.35+w*S*.4)),z=p.map(deep);return{k,low,q:p.map(P),z,a,b,r:a/S/2,m:z.reduce((x,y)=>x+y)/z.length,loop:Math.hypot(...add(p[0],p[p.length-1],-1))<1e-6}}).sort((x,y)=>x.m-y.m);
   const ink=(o,q,close)=>group('cord',()=>line(o,q,close)),line=(o,q,close)=>{const e=close?'Z':'',n=q.length-1,far=(u,v)=>[u[0]+(u[0]-v[0])*.1,u[1]+(u[1]-v[1])*.1];if(o.k){const w=Math.max(1.6,(o.a+o.b)/2+.5);path('w2',D(q,e),` style="stroke-width:${f(w+1.5)};stroke-linecap:butt;stroke-linejoin:round"`);path('w1',D(q,e),` style="stroke-width:${f(w)};stroke-linecap:round;stroke-linejoin:round"`);return}if(o.a+o.b<4){const w=Math.max(1.25,(o.a+o.b)/2);path('w2',D(q,e),` style="stroke-width:${f(w+2.4)};stroke-linecap:butt;stroke-linejoin:round"`);path('w1',D(q,e),` style="stroke-width:${f(w)};stroke-linecap:butt;stroke-linejoin:round"`);return}path('w1',D(q,e),` style="stroke-width:${f(o.a)};stroke-linecap:butt;stroke-linejoin:round"`);
     path('w2',D(close?q:[far(q[0],q[1]),...q,far(q[n],q[n-1])],e),` style="stroke-width:${f(o.b)};stroke-linecap:butt;stroke-linejoin:round"`)};
-  /* 표시된 점들을 이어진 구간으로 묶어 그립니다 */
   const runs=(o,on,pad)=>{const n=o.loop?o.q.length-1:o.q.length,at=i=>o.loop?(i%n+n)%n:i,ok=i=>(o.loop||i>=0&&i<n)&&on[at(i)];let k=0;for(let i=0;i<n;i++)if(ok(i))k++;if(!k)return;if(k===n)return ink(o,o.loop?o.q.slice(0,n):o.q,o.loop);
     for(let i=0;i<n;i++)if(ok(i)&&!ok(i-1)){let j=i;while(ok(j+1))j++;const p=[];for(let c=i-pad;c<=j+pad;c++)if(o.loop||c>=0&&c<n)p.push(o.q[at(c)]);if(p.length>1)ink(o,p)}};
-  /* 두 고리마다: 먼저 그린 쪽이 앞인 곳을 덧그리고, 그 위로 다시 지나가는 나중 고리의 앞 가닥을 덧그립니다 */
   const near=(o,v,all,min)=>o.q.map((p,k)=>{if(o.z[k]<=min)return false;let hit=0;for(let l=0;l<v.q.length;l++){const c=v.q[l];const gx=p[0]-c[0],gy2=p[1]-c[1],lim=o.r+v.r+.5;if(gx<lim&&gx>-lim&&gy2<lim&&gy2>-lim&&gx*gx+gy2*gy2<lim*lim){if(o.z[k]>v.z[l])hit=1;else if(all)return false}}return!!hit});
   const cross2=min=>{for(let i=0;i<ws.length;i++)for(let j=i+1;j<ws.length;j++){const a=near(ws[i],ws[j],0,min);if(a.some(x=>x)){runs(ws[i],a,1);runs(ws[j],near(ws[j],ws[i],1,min),1)}}};
   const base=o=>{ink(o,o.loop?o.q.slice(0,-1):o.q,o.loop);if(o.loop)runs(o,o.z.map(z=>z>o.m),0)};
   ws.forEach(base);cross2(-1e9);for(let i=ws.length;i--;)if(ws[i].low)ws.splice(i,1);
   for(const solid of solids){solid.fn();if(solid.skip)continue;ws.forEach(o=>{runs(o,o.z.map(z=>z>solid.z),0);if(o.loop)runs(o,o.z.map(z=>z>Math.max(o.m,solid.z)),0)});cross2(solid.z)}}
-/* ===== 4. 도형 도우미 ===== */
+/* ===== 4. 도형 도구 ===== */
 const PART={panel:0,lcd:0,board:0,cell:0,ends:0,ear:0},PV={...PART};
-/* 놓인 자리: 원점과 세 방향. at(u,v,w)로 점을 만듭니다 */
 const frame=(O,U,V,W)=>({O,U,V,W,at:(u=0,v=0,w=0)=>[0,1,2].map(i=>O[i]+U[i]*u+V[i]*v+W[i]*w)});
 const mv=(F,u=0,v=0,w=0)=>frame(F.at(u,v,w),F.U,F.V,F.W);
 const rr=(x0,y0,x1,y1,r,n=6)=>{const o=[];[[x1-r,y1-r,0],[x0+r,y1-r,1],[x0+r,y0+r,2],[x1-r,y0+r,3]].forEach(([x,y,q])=>{for(let i=0;i<=n;i++){const a=(q+i/n)*PI/2;o.push([x+cos(a)*r,y+sin(a)*r])}});return o};
 const round=(x,y,r,n=28)=>Array.from({length:n},(_,i)=>[x+cos(i/n*2*PI)*r,y+sin(i/n*2*PI)*r]);
-/* 볼록한 기둥: A,B 평면의 모양을 C 쪽으로 h만큼. hole을 주면 뚫습니다 */
 function solid(o,A,B,C,p,h,cls='p',hole=null){
   const pt=(q,k)=>P(add(add(add(o,A,q[0]),B,q[1]),C,k)),lo=p.map(q=>pt(q,0)),hi=p.map(q=>pt(q,h)),up=deep(C)>0;
   if(!hole){path('s',D(hull(lo.concat(hi))));path(cls,D(up?hi:lo));return}
@@ -194,38 +226,29 @@ function solid(o,A,B,C,p,h,cls='p',hole=null){
   H.push(`<clipPath id="${id}"><path d="${D(a)}"/></clipPath><g clip-path="url(#${id})">`);path('s',D(a)+D(b),EO);H.push('</g>');path(cls,D(up?hi:lo)+D(a),EO)}
 const plate=(F,p,w,h,cls,hole)=>solid(F.at(0,0,w),F.U,F.V,F.W,p,h,cls,hole);
 const on=(F,p,w)=>p.map(q=>P(F.at(q[0],q[1],w)));
-/* 길이 방향(U)으로 놓인 원통 */
 const barrel=(F,u,h,r0,r1=r0,cls='p')=>tube(F.at(u),F.V,F.W,F.U,h,r0,r1,0,cls);
-/* 원통 둘레에서 보이는 쪽 선 */
 const band=(F,u,r)=>{let d='',go=0;for(let i=0;i<=72;i++){const a=i*PI/36,n=add(F.V.map(x=>x*cos(a)),F.W,sin(a)),v=deep(n)>0;if(v){const p=P(add(F.at(u),n,r));d+=(go?'L':'M')+f(p[0])+' '+f(p[1])}go=v}return d};
 const ribs=(F,u0,u1,r,n,turn=0)=>{let d='';for(let i=0;i<n;i++){const a=i*2*PI/n+turn,q=add(F.V.map(x=>x*cos(a)),F.W,sin(a));if(deep(q)>.06)d+=D([P(add(F.at(u0),q,r)),P(add(F.at(u1),q,r))],'')}return d};
 const word=(F,s,u,v,w,size,cls='lcd',anchor='start')=>{const o=P(F.at(u,v,w)),a=P(F.at(u+1,v,w)),b=P(F.at(u,v-1,w));H.push(`<text class="${cls}" font-size="${size}" y="${f(size*.35)}" text-anchor="${anchor}" transform="matrix(${[a[0]-o[0],a[1]-o[1],b[0]-o[0],b[1]-o[1],o[0],o[1]].map(n=>n.toFixed(4)).join(' ')})">${s}</text>`)};
 const group=(k,fn,act)=>{H.push(`<g data-k="${k}"${act?` data-act="${act}"`:''} class="${MENU.some(o=>o.at===k)?'link':''}"${heat[k]>0?` style="--bg:color-mix(in srgb,var(--hot) ${Math.round(heat[k]*100)}%,var(--page));--lcd:color-mix(in srgb,var(--hot) ${Math.round(heat[k]*100)}%,var(--screen))"`:''}>`);fn();H.push('</g>')};
-/* 앞에서 보면 아래부터, 뒤에서 보면 위부터 그립니다 */
 const stack=(dir,l)=>{(deep(dir)>0?l:l.slice().reverse()).forEach(g=>g())};
 
-/* ===== 5. 놓인 자리 ===== */
-/* 모두 바닥(z=-19)에 놓여 있습니다. x는 오른쪽, y는 먼 쪽, z는 위. MP3는 단추가 살짝 위로 오게 굴러가 있다가, 분해할 때 바로 섭니다 */
+/* ===== 5. 물건이 놓인 자리 ===== */
 const AX=unit([1,-.36,0]),AY=unit([.36,1,0]),TURN=.95,MID=[42,-8,0],GROUND=-18;
 const lying=a=>frame(MID,AX,add(AY.map(x=>x*cos(a)),Z,sin(a)),add(AY.map(x=>-x*sin(a)),Z,cos(a)));
 let BODY=lying(TURN);
-/* 이어폰 잭: 왼쪽 캡에서 볼록하게 이어진 부분. 왼쪽에서 꽂습니다 */
 const JV=-19.8,jackOf=B=>frame(B.at(0,JV,0),B.U.map(x=>-x),B.V,B.W);let JACK=jackOf(BODY);
-/* 헤드셋: c 자리, n 겉판이 향하는 쪽, spin 바닥에서 돌아간 각도 */
 const EAR=[{s:1,name:'L',c:[-59.2,156.6,-4],n:[.14,.16,.97],spin:-1.0,go:[-26,62,0]},{s:-1,name:'R',c:[68.8,96.2,-4],n:[.12,.16,.97],spin:-1.05,go:[24,150,0]}],swing=[0,0],swingV=[0,0];
 function earFrame(i){const e=EAR[i],w=swing[i]*.25,n=unit(add(e.n,[w,w*.5,0])),a=unit(cross(Y,n)),b=cross(n,a),c=cos(e.spin),d=sin(e.spin);return frame(add(e.c,e.go,PART.ear),add(a.map(x=>x*c),b,d),add(a.map(x=>-x*d),b,c),n)}
 const REST=[0,1].map(earFrame),FORK=[-23.2,108.8,-15];
 
-/* ===== 6. 케이블과 손목끈: 점을 이어 둔 줄. 움직이면 늦게 따라오며 흔들립니다 ===== */
-/* 띠는 휘는 곳에 점을 더 촘촘히 둡니다 */
+/* ===== 6. 케이블과 끈의 흔들림 ===== */
 const dense=(p,n)=>{const a=smooth(p,24),m=a.length,l=[0];for(let i=1;i<m;i++){const o=a[Math.max(0,i-5)],b=a[i],c=a[Math.min(m-1,i+5)],u=Math.atan2(b[1]-o[1],b[0]-o[0]),v=Math.atan2(c[1]-b[1],c[0]-b[0]),d=Math.hypot(b[0]-a[i-1][0],b[1]-a[i-1][1]);l.push(l[i-1]+d+5*Math.min(.8,Math.abs(Math.atan2(sin(v-u),cos(v-u)))))}
   return Array.from({length:n},(_,i)=>{const d=l[m-1]*i/(n-1);let j=1;while(j<m-1&&l[j]<d)j++;return add(a[j-1],add(a[j],a[j-1],-1),(d-l[j-1])/((l[j]-l[j-1])||1))})};
 const mkrope=(k,p,a,b,g,w,p2,N=k==='band'?190:64)=>({k,far:p2?even(smooth(p2,10),N):null,laid:k==='band'?dense(p,N):even(smooth(p,10),N),wt:Array.from({length:N},(_,i)=>Math.pow(sin(PI*i/(N-1)),2)),d:Array.from({length:N},()=>[0,0,0]),v:Array.from({length:N},()=>[0,0,0]),a,b,g,w,p:null});
-/* 이어폰 잭에 마우스를 올리면 '뺄까 말까' 망설입니다. [시각(초), 빠져나온 거리, 떨림] 차례로 이어지고 되풀이됩니다 */
 const DITHER=[[0,5,0],[.5,5.6,.35],[.95,1.2,0],[1.35,8.5,0],[1.8,9.5,.5],[2.3,4,0],[2.65,14.5,0],[3.15,15.5,.7],[3.95,0,0],[5,0,0]];
 let tug=0,tugV=0,tugT=-1,tugOnce=0,mouse=null;
 const jackOut=()=>OFF.plug*PART.ends+tug;
-/* 단추에 마우스를 올리면 '누를까 말까' 망설입니다. [시각(초), 눌린 정도, 떨림] */
 const WAVER=[[0,.35,0],[.32,.42,.03],[.62,.08,0],[.95,.55,0],[1.3,.6,.04],[1.65,.25,0],[1.95,.8,0],[2.3,.84,.05],[2.8,0,0],[3.7,0,0]],waver={play:[0,0],prev:[0,0],next:[0,0],up:[0,0],down:[0,0]};
 let over=null,overT=0;
 function hesitate(h){
@@ -242,7 +265,7 @@ const ZERO=[0,0,0],forkD=[0,0,0],forkV=[0,0,0],earOff=i=>add(earFrame(i).at(0,-3
 const E0=REST[0].at(0,-39,0),E1=REST[1].at(0,-39,0),PE=JACK.at(122.4);
 const hook=BODY.at(-88.5),up2=(u,v,w)=>BODY.at(u,v,w);
 const out=(i,q)=>REST[i].at(0,-q,0),lie=(i,q)=>{const p=out(i,q);return[p[0],p[1],GROUND]};
-const BUNCH=[-137,80,GROUND+1],BEND=.1; /* 감아 묶은 선 다발의 묶인 자리 */
+const BUNCH=[-137,80,GROUND+1],BEND=.1;
 const ROPES=[
  mkrope('cord',[E0,out(0,45),[-105.6,132.2,11],[-110.2,132.3,2],[-105,134.6,-8],[-91,139.6,-15],[-66,143.6,-18],[-33,140.6,-18],[-4.5,134,-18],[8.2,124.0,-18],[2.6,113.5,-18],[-7.2,111.4,-15],[-14.2,110.2,-15],[-17.6,110.2,-15]],()=>earOff(0),()=>forkAt(),.4,1.35),
  mkrope('cord',[E1,out(1,44),(p=>[p[0]-3,p[1]+1,-3])(out(1,48)),(p=>[p[0]-13,p[1]+6,-13])(out(1,50)),[1,92,-17.5],[-7,103,-16.5],[-12.6,106.8,-15.4],[-17.6,107.4,-15]],()=>earOff(1),()=>forkAt(),.4,1.35),
@@ -263,54 +286,42 @@ function sway(h){
     const L=Math.hypot(...forkD);if(L>14)for(let c=0;c<3;c++)forkD[c]*=14/L}
   for(const r of ROPES){const{laid,d,v}=r,N=laid.length;
     if(!still){for(let i=1;i<N-1;i++){const g=r.g*r.wt[i],l=lag(add(laid[i],d[i]),g);for(let c=0;c<3;c++)d[i][c]+=l[c]}
-      /* 이웃한 점끼리 당기고(2600), 서로 다른 떨림은 빨리 가라앉혀(90) 줄이 꺾이지 않게 합니다 */
       const n2=n*2,e2=e/2;for(let s=0;s<n2;s++){for(let i=1;i<N-1;i++){const k=r.wt[i];if(!k)continue;const a=d[i-1],b=d[i],q=d[i+1],w=v[i],go=[0,float*1.8*k*sin(clock*1.5-i*.11),float*2.2*k*cos(clock*1.1-i*.09)];
         for(let c=0;c<3;c++)w[c]=(w[c]+(28*(go[c]-b[c])+2600*(a[c]+q[c]-2*b[c])+90*(v[i-1][c]+v[i+1][c]-2*w[c]))*e2)*(1-3.4*e2)}
         for(let i=1;i<N-1;i++)for(let c=0;c<3;c++)d[i][c]+=v[i][c]*e2}
       const far=Math.max(...d.map(b=>Math.hypot(...b)));if(far>24)for(const b of d)for(let c=0;c<3;c++)b[c]*=24/far;for(const w of v)shake=Math.max(shake,Math.abs(w[0])+Math.abs(w[1]))}
     const a=r.a(),b=r.b();r.p=laid.map((p0,i)=>{const t=i/(N-1),k=t*t*(3-2*t),p=r.far?p0.map((x,c)=>x+(r.far[i][c]-x)*PART.ends):p0;return add(add(add(p,d[i]),a,1-k),b,k)})}}
 
-/* ===== 7. 이어폰 ===== */
-/* 귀걸이가 꽂히는 어깨: 둥근 테두리에서 매끈하게 벌어져 나와 끝이 반듯하게 잘립니다. [각도, 반지름] */
+/* ===== 7. 헤드셋 ===== */
 const LUG=(()=>{const o=[],at=(a,l)=>o.push([cos(a*PI/180)*l,sin(a*PI/180)*l]);for(let i=0;i<=16;i++){const t=i/16;at(228-56*t,29.1+6.7*Math.pow(t,1.5))}at(170,36);at(168.4,35.7);at(167.6,34.9);at(165.6,28);at(190,20);at(215,24);return o})();
-const SLIM=.58; /* 헤드폰 두께 비율 */
+const SLIM=.58;
 function ear(i){
-  const e=EAR[i],F0=earFrame(i),F=frame(F0.O,F0.U,F0.V,F0.W.map(x=>x*SLIM)),t=0, /* 이어폰은 분해하지 않습니다. 1로 바꾸면 완전히 벌어집니다 */
+  const e=EAR[i],F0=earFrame(i),F=frame(F0.O,F0.U,F0.V,F0.W.map(x=>x*SLIM)),t=0,
     disc=(w,h,r0,r1=r0,cls='p')=>tube(F.at(0,0,w),F.U,F.V,F.W,h,r0,r1,0,cls),ringAt=(r,w,n=60)=>D(on(F,round(0,0,r,n),w)),top=deep(F.W)>0;
-  /* 귀에 닿는 패드: 뒷면은 평평하고 모서리만 둥글게 굴렸습니다 */
-  const pad=()=>{const w=OFF.pad*t,p=on(F,round(0,0,24,56),w-7);for(let k=0;k<=10;k++){const g=k/10*PI/2;p.push(...on(F,round(0,0,16.6+7.1*cos(g),56),w-8.8-6.2*sin(g)))}path('s',D(hull(p)));if(!top){path('h',ringAt(17.4,w-15));/* 스펀지의 망 무늬 */let d='';for(let y=-5;y<=5;y++)for(let x=-5;x<=5;x++){const u=(x+(y&1)/2)*2.9,v=y*2.6;if(u*u+v*v<225)d+=D(on(F,[[u-.18,v],[u+.18,v]],w-15),'')}path('l',d)}};
+  const pad=()=>{const w=OFF.pad*t,p=on(F,round(0,0,24,56),w-7);for(let k=0;k<=10;k++){const g=k/10*PI/2;p.push(...on(F,round(0,0,16.6+7.1*cos(g),56),w-8.8-6.2*sin(g)))}path('s',D(hull(p)));if(!top){path('h',ringAt(17.4,w-15)); let d='';for(let y=-5;y<=5;y++)for(let x=-5;x<=5;x++){const u=(x+(y&1)/2)*2.9,v=y*2.6;if(u*u+v*v<225)d+=D(on(F,[[u-.18,v],[u+.18,v]],w-15),'')}path('l',d)}};
   const driver=()=>{if(t<.02)return;const w=-9+OFF.drv*t;disc(w,3,18.5);const z=top?w+3:w;path('l',ringAt(16,z)+ringAt(6.4,z));let d='';for(let k=0;k<40;k++){const a=k*PI/20;d+=D(on(F,[[cos(a)*7.2,sin(a)*7.2],[cos(a+.12)*15.2,sin(a+.12)*15.2]],z),'')}path('h',d);for(const k of[0,1]){const a=.6+k*PI;path('k',D(on(F,round(cos(a)*3.4,sin(a)*3.4,.9,10),z)))}};
-  /* 귀걸이: 몸통 어깨의 경첩에서 시작해 귀 뒤로 감기는 투명한 띠. 단면이 납작한 타원이라 모서리가 없고, 끝은 동그랗습니다 */
   const clip=()=>{const ease=x=>x*x*(3-2*x),cl=x=>Math.max(0,Math.min(1,x)),Q=[];for(let k=0;k<=44;k++)Q.push(k/44*.955);for(let k=1;k<=7;k++)Q.push(.955+.045*sin(k/7*PI/2));
     const st=Q.map(q=>{const a=(174-q*(e.s>0?212:232))*PI/180,u=ease(cl(q/.26)),v=ease(cl((q-.62)/.38)),ri=29.9+5.4*u-(e.s>0?3.4:1.6)*v,wd=5-1*u+.6*ease(cl((q-.35)/.3))+1.9*ease(cl((q-.7)/.25)),ro=ri+wd,e0=q>.955?Math.sqrt(Math.max(0,1-Math.pow((q-.955)/.045,2))):1;return{a,c:(ri+ro)/2,w:Math.max(.05,Math.abs(ro-ri)/2*e0),h:Math.max(.05,1.35/SLIM*e0),z:.2-5.4*ease(cl((q-.1)/.5))-1.8*q-2.2*v}});
     const at=(o,g)=>{const r=o.c+cos(g)*o.w;return F.at(cos(o.a)*r*e.s,sin(o.a)*r,o.z+sin(g)*o.h)},C=st.map(o=>Array.from({length:14},(_,k)=>P(at(o,k*PI/7)))),d=C.slice(1).map((c,k)=>D(hull(c.concat(C[k])))).join('');
     path('s',d,' style="stroke-width:3"');path('f',d,' style="stroke:var(--bg);stroke-width:.5"');
-    /* 둥근 면에 맺히는 빛 한 줄 */
     path('h',D(st.slice(4,45).map(o=>P(at(o,top?.95:-.95))),'')+D(st.slice(6,42).map(o=>P(at(o,top?2.2:-2.2))),''),' style="stroke-width:.65"')};
   const shell=()=>{rod(F.at(0,-26,0),F.at(0,-31,0),2.6,2.3);rod(F.at(0,-31,0),F.at(0,-39.8,0),1.8,1.05);disc(-7,7.4,25.6,28.6);{const l=LUG.map(([x,y])=>[x*e.s,y]);plate(F,e.s>0?l:l.reverse(),-1.8,4)}disc(.4,2.6,29.2);
-    /* 경첩: 핀과 이음선 */
     if(top){const g=a=>a*PI/180,q=(a,b)=>P(F.at(cos(g(a))*b*e.s,sin(g(a))*b,2.2));path('h',D([q(174.5,30.2),q(175.6,35.2)],''));path('l',D(on(F,round(cos(g(180.5))*32*e.s,sin(g(180.5))*32,.8,14),2.2)))}};
-  /* 겉판: 넓게 깎인 광택 테두리 안에 매끈한 판. 테두리에는 빛이 꺾이는 선만 몇 줄 */
   const face=()=>{disc(3,4,29.2,24.6);if(!top)return;const z=7;let d='';for(const[a,b]of[[.38,.5],[.62,.66],[1.9,2.02],[2.5,2.86],[3.75,3.85],[4.7,5.02],[5.1,5.14]])for(const g of[a,b])d+=D([P(F.at(cos(g)*28.7,sin(g)*28.7,3.4)),P(F.at(cos(g)*25.1,sin(g)*25.1,6.6))],'');path('h',d);
-    /* 넓은 은색 판. 판과 테두리 사이 홈에는 짧은 소리 구멍이 한쪽으로 늘어섭니다 */
     disc(z-.9,1.7,23.1,22.5);{let o='';for(let k=0;k<11;k++){const g=-.86+k*.17;o+=D(Array.from({length:5},(_,j)=>P(F.at(cos(g+j*.026)*23.95,sin(g+j*.026)*23.95,z))),'')}path('l',o,' style="stroke-width:1.9;stroke-linecap:butt"')}
-    /* 가운데 판은 살짝 볼록합니다. DOME은 볼록한 높이 */
     const DOME=4.6,R0=21.6,base=z+.8,
       on3=(r,g)=>P(F.at(cos(g)*r,sin(g)*r,base+DOME*Math.sqrt(Math.max(0,1-r*r/(R0*R0)))*.9));
     const sil=[];for(let k=0;k<=7;k++)sil.push(...Array.from({length:44},(_,i)=>on3(R0*cos(k/7*PI/2),i*PI/22)));path('p',D(hull(sil)),' style="stroke-width:1.1"');
     const up=base+DOME*.9;word(F,'STEREO',0,2.6,up,5.2,'ink','middle');word(F,'CLIP-ON',0,-2.5,up,2.9,'ink','middle');word(F,e.name,0,-12.6,up-.6,5,'point','middle')};
   stack(F.W,[pad,driver,clip,shell,face])}
 
-/* ===== 8. 본체 ===== */
-const RB=17,TOPV=16.3,LEN=48; /* 둥근 막대의 반지름, 단추가 놓이는 높이, 오른쪽 끝 */
-/* 곡면 위의 자리: u는 길이 방향, s는 둘레를 따라 잰 거리(앞 가운데가 0), l은 표면에서 뜬 높이 */
+/* ===== 8. MP3 본체 ===== */
+const RB=17,TOPV=16.3,LEN=48;
 const skin=(F,u,s,l=0)=>F.at(u,(RB+l)*sin(s/RB),(RB+l)*cos(s/RB)),face=(F,s)=>deep(add(F.V.map(x=>x*sin(s/RB)),F.W,cos(s/RB)));
-/* 뒤로 넘어간 점은 보이는 가장자리로 당깁니다 */
 const wrapOn=(F,p,l=0)=>{const c=Math.atan2(deep(F.V),deep(F.W))*RB,q=PI/2*RB;return p.map(([u,s])=>{let t=s;while(t-c>PI*RB)t-=2*PI*RB;while(t-c<-PI*RB)t+=2*PI*RB;return P(skin(F,u,Math.max(c-q,Math.min(c+q,t)),l))})};
 const seenBand=(F,h)=>{for(let s=-h;s<=h;s+=h/6)if(face(F,s)>.02)return true;return false};
 const tangent=(F,s,l)=>{const a=s/RB;return frame(skin(F,0,s,l),F.U,add(F.V.map(x=>x*cos(a)),F.W,-sin(a)),add(F.V.map(x=>x*sin(a)),F.W,cos(a)))};
 const fine=(x0,s0,x1,s1,r)=>{const o=[];rr(x0,s0,x1,s1,r).forEach((p,i,a)=>{const q=a[(i+1)%a.length],n=Math.max(1,Math.ceil(Math.abs(q[1]-p[1])/2));for(let k=0;k<n;k++)o.push([p[0]+(q[0]-p[0])*k/n,p[1]+(q[1]-p[1])*k/n])});return o};
-/* 휘어진 얇은 판: 둘레 방향으로 띠를 나눠 먼 것부터 그립니다. o, hole은 [왼쪽, 오른쪽, 반높이, 모서리] */
 function curved(F,o,hole,l0,l1){
   const ext=([a,b,h,r],s)=>{const k=Math.max(0,Math.abs(s)-(h-r)),i=r-Math.sqrt(Math.max(0,r*r-k*k));return[a+i,b-i]},cutS=([,,h,r])=>[0,20,40,60,75,90].flatMap(g=>[1,-1].map(q=>q*(h-r+r*sin(g*PI/180))));
   const S0=[...cutS(o),...(hole?cutS(hole):[])];for(let s=-o[2]+1.6;s<o[2];s+=2.2)S0.push(s);S0.sort((a,b)=>a-b);const C=S0.filter((s,i)=>!i||s-S0[i-1]>.05||hole&&Math.abs(Math.abs(s)-hole[2])<1e-9);
@@ -323,15 +334,14 @@ function curved(F,o,hole,l0,l1){
     const wall=()=>{let d=seg.map(([p,q,x,y])=>Q([p,a,l0],[q,b,l0],[q,b,l1],[p,a,l1])+Q([x,a,l0],[y,b,l0],[y,b,l1],[x,a,l1])).join('');const side=s=>{const E=ext(o,s);d+=Q([E[0],s,l0],[E[1],s,l0],[E[1],s,l1],[E[0],s,l1])},hs=s=>{const h=ext(hole,s);d+=Q([h[0],s,l0],[h[1],s,l0],[h[1],s,l1],[h[0],s,l1])};
       if(!pv)side(a);else if(pv.seg.length>seg.length)hs(a);if(!nx)side(b);else if(nx.seg.length>seg.length)hs(b);path('f',d)};
     surf(out?l0:l1);wall();surf(out?l1:l0)});if(last)path('l',last,' style="stroke-width:1.3"')}
-/* 왼쪽 캡의 단면: 큰 원과 잭이 들어갈 작은 원을 한 겹으로 감싼 모양. d는 잭 쪽으로 볼록한 정도 */
 const CR=17.6,CQ=5.6,capCut=(d,k=1,n=72)=>Array.from({length:n},(_,i)=>{const g=i/n*2*PI,small=CQ-d*cos(g)>CR;return[(small?-d+cos(g)*CQ:cos(g)*CR)*k,sin(g)*(small?CQ:CR)*k]});
-/* 끝에서 본체 쪽으로 가면서 볼록한 부분이 부드럽게 가라앉습니다 */
 const capD=u=>{const t=Math.max(0,Math.min(1,(u+84)/21)),e=t*t*t*(t*(6*t-15)+10);return -JV+(CR-CQ-.01+JV)*e};
 const CAPU=[[-91.8,.93],[-90.2,1],...Array.from({length:19},(_,i)=>[-84+i*21/18,1])].map(([u,k])=>({u,p:capCut(capD(u),k)}));
+/* ★ 처음 볼륨은 vol (0~8) */
 let playing=1,time=37,track=0,vol=3,spin0=0,spinGo=0;const press={play:0,prev:0,next:0,up:0,down:0};
 const mmss=s=>`${String(s/60|0).padStart(2,'0')}:${String(Math.floor(s%60)).padStart(2,'0')}`;
 const WINDOW=[-53,39,10.4,2.4],FRONT=[-58,44,14.8,4.4],MODULE=[-56,42,12.8,1.6],outline=([a,b,h,r])=>fine(a,-h,b,h,r);
-/* 액정 글자: 점을 하나하나 찍습니다. 드문드문 빠진 점은 오래된 화면 느낌. 없는 글자는 그 자리에서 점으로 바꿉니다 */
+/* 액정 글자 */
 const GLYPH={"!":"00000000080808080808080008080000","\"":"00002222222200000000000000000000","#":"000000001212127e24247e4848480000","$":"00000000083e4948380e09493e080000","%":"00000000314a4a340808162929460000","&":"000000001c2222141829454246390000","'":"00000808080800000000000000000000","(":"00000004080810101010101008080400",")":"00000020101008080808080810102000","*":"00000000000008492a1c2a4908000000","+":"0000000000000808087f080808000000",",":"00000000000000000000000018080810","-":"0000000000000000003c000000000000",".":"00000000000000000000000018180000","/":"00000000020204080810102040400000","0":"00000000182442464a52624224180000","1":"000000000818280808080808083e0000","2":"000000003c4242020c102040407e0000","3":"000000003c4242021c020242423c0000","4":"00000000040c142444447e0404040000","5":"000000007e4040407c020202423c0000","6":"000000001c2040407c424242423c0000","7":"000000007e0202040404080808080000","8":"000000003c4242423c424242423c0000","9":"000000003c4242423e02020204380000",":":"00000000000018180000001818000000",";":"00000000000018180000001808081000","<":"00000000000204081020100804020000","=":"000000000000007e0000007e00000000",">":"00000000004020100804081020400000","?":"000000003c4242020408080008080000","@":"000000001c224a565252524e201e0000","A":"0000000018242442427e424242420000","B":"000000007c4242427c424242427c0000","C":"000000003c42424040404042423c0000","D":"00000000784442424242424244780000","E":"000000007e4040407c404040407e0000","F":"000000007e4040407c40404040400000","G":"000000003c424240404e4242463a0000","H":"00000000424242427e42424242420000","I":"000000003e08080808080808083e0000","J":"000000001f0404040404044444380000","K":"00000000424448506060504844420000","L":"000000004040404040404040407e0000","M":"00000000424266665a5a424242420000","N":"0000000042626252524a4a4646420000","O":"000000003c42424242424242423c0000","P":"000000007c4242427c40404040400000","Q":"000000003c4242424242425a663c0300","R":"000000007c4242427c48444442420000","S":"000000003c424240300c0242423c0000","T":"000000007f0808080808080808080000","U":"000000004242424242424242423c0000","V":"00000000414141222222141408080000","W":"00000000424242425a5a666642420000","X":"00000000424224241818242442420000","Y":"00000000414122221408080808080000","Z":"000000007e02020408102040407e0000","[":"0000000e080808080808080808080e00","\\":"00000000404020101008080402020000","]":"00000070101010101010101010107000","^":"00001824420000000000000000000000","_":"00000000000000000000000000007f00","`":"00201008000000000000000000000000","a":"0000000000003c42023e4242463a0000","b":"0000004040405c6242424242625c0000","c":"0000000000003c4240404040423c0000","d":"0000000202023a4642424242463a0000","e":"0000000000003c42427e4040423c0000","f":"0000000c1010107c1010101010100000","g":"0000000000023a44444438203c42423c","h":"0000004040405c624242424242420000","i":"000000080800180808080808083e0000","j":"0000000404000c040404040404044830","k":"00000040404044485060504844420000","l":"000000180808080808080808083e0000","m":"00000000000076494949494949490000","n":"0000000000005c624242424242420000","o":"0000000000003c4242424242423c0000","p":"0000000000005c6242424242625c4040","q":"0000000000003a4642424242463a0202","r":"0000000000005c624240404040400000","s":"0000000000003c4240300c02423c0000","t":"000000001010107c10101010100c0000","u":"000000000000424242424242463a0000","v":"00000000000042424224242418180000","w":"00000000000041494949494949360000","x":"00000000000042422418182442420000","y":"0000000000004242424242261a02023c","z":"0000000000007e0204081020407e0000","{":"0000000c10100808102010080810100c","|":"00000808080808080808080808080808","}":"00000030080810100804081010080830","~":"00000031494600000000000000000000","ぁ":"00000000000000000400020013800e00048007e00d10161026102a2010c00000","あ":"00000400020002c01f000480048007e00d101508220826082a10106000000000","ぃ":"000000000000000000000000000010401020101010300a000c00040000000000","い":"0000000000000000400020602010200822082418140818000800000000000000","ぅ":"0000000000000000000002000180000013800c40004000400040008003000000","う":"0000020001c00000000003c01c20002000200020002000400040008001000000","ぇ":"0000000000000000000002000180000001c00e80010002000700090010f00000","え":"0000040003800000000011c00e800100020004000e001100210020f800000000","ぉ":"00000000000000000000104008300c2038000bc00c201820282018c008000000","お":"00000000080004300508060c1c000460059006080c0834880c70040000000000","か":"0000000008000400046047103c88089808800880108011002500220000000000","が":"0000000808240410044047203c90088808980880108011002500220000000000","き":"00000200010001600f80008000f01f400020002007f008100800060001c00000","ぎ":"00000408022402d01f00010001e03e80004000400fe0102010000c0003800000","く":"0000008000400040008001000600080008000400020001000080004000400000","ぐ":"0000008000400040008801240610080008000400020001000080004000400000","け":"00000080204010201020103c23e0202020202020202018201040104000800000","げ":"0000010840a420502040207847c0404040404040404030402080208001000000","こ":"00000000080007e00080010000000000000000002000200010100fe000000000","ご":"00000008080407f00088010000000000000000002000200010100fe000000000","さ":"000004000200013021c01e800040004007e00820100010000c0003c000000000","ざ":"000004080204013021c81e800040004007e00820100010000c0003c000000000","し":"0000000010000800080008000800080008000800080808100460038000000000","じ":"0000000010200890084008000800080008000800080808100460038000000000","す":"00000100008040f83f800080038004c0044003c0004000800080010002000000","ず":"00000128009440f83f800080038004c0044003c0004000800080010002000000","せ":"0000000000801040084008784bc03c400840084008c00840040003e000000000","ぜ":"0000000800841050084808784bc03c400840084008c00840040003e000000000","そ":"0000000009c0064000800100023807c038800100020002000200010000e00000","ぞ":"0000000009c8066400900100023807c038800100020002000200010000e00000","た":"000000000800048007003c0008f008180820100010001100210020f800000000","だ":"000000080824049007003c0008f008180820100010001100210020f800000000","ち":"00000800040004c047003c00080008c00b201c1010100010002000c007000000","ぢ":"00000800040804c447103c08080008c00b201c1010100010002000c007000000","っ":"000000000000000000000000000001c00620381000100010002000c007000000","つ":"000000000000000003e04c103008000800080008001000600380000000000000","づ":"000000080024001003e04c103008000800080008001000600380000000000000","て":"00000000003843c03c800100010002000200020002000200010000e000000000","で":"00000000003843c03c880124011002000200020002000200010000e000000000","と":"000000000400020002000200027003800600080010001000080007f000000000","ど":"000000000408022402100200027003800600080010001000080007f000000000","な":"00000400020002803f0004700818082010401040204003c00460045003800000","に":"000000002000100010f01318202020002000200022002a0011f8100010000000","ぬ":"0000000001000080008013e01510190812082a084c084c685490206800000000","ね":"000010000800080008004ce03f100c1008101810181028f0591808e000000000","の":"00000000000003c00d2011101108220822082408241028101060018000000000","は":"0000004020201020143813e0202020202020202029e01230122811c000000000","ば":"0000008840442050287827c0404040404040404053c024602450238000000000","ぱ":"0000009840642064287827c0404040404040404053c024602450238000000000","ひ":"00000000004004403c2008200830102810201020104010400880070000000000","び":"00000008004404503c2808200830102810201020104010400880070000000000","ぴ":"00000030004804483c3008200830102810201020104010400880070000000000","ふ":"00000000040003800080010002000200010002b04c88389c2480030000000000","ぶ":"000000000400038800a4011002000200010002b04c88389c2480030000000000","ぷ":"000000000400039800a4012402180200010002b04c88389c2480030000000000","へ":"0000000000000000000006000900108020400030000c00000000000000000000","べ":"0000000000000010004806200900108020400030000c00000000000000000000","ぺ":"0000000000300048004806300900108020400030000c00000000000000000000","ほ":"00000000223011c01040103823e020202020202029e01230122811c000000000","ぼ":"00000000446823842090207847c040404040404053c024602450238000000000","ぽ":"00000018446423a42098207047c040404040404053c024602450238000000000","ま":"00000100008010f00f80008010e00f80008000800f8010e010900f0000000000","み":"000000000880078001000100022002100ff03418442448203040008000000000","む":"00000800040027001c3004081c0c240024002c2018100810081007e000000000","め":"0000000001000080108013c01ca0111029082a08460844084a10306000000000","も":"00000200010011000e000380120024201c200710041004100410022001c00000","ゃ":"000000000000000000000100088009e00e103c10046002000200010001000000","や":"00000100008001c0180010f00b084c0834080270020001000100008000800000","ゅ":"000000000000000000000200010021e0271029103110232021c0010002000000","ゆ":"000000000300408021e022902488288830883488229021e00080010002000000","ょ":"000000000000000002000100012001c00100010001000f0011c011200e000000","よ":"0000020001000100013001c001000100010001001f80216021101e0000000000","ら":"00000200010001c0060008000800080009e00e1008100810002000c003000000","り":"0000100009800a400c200c200820082008200820004000400080010002000000","る":"0000000008c0074000800100020007c00c201010201003900460044003800000","れ":"000000001000080009c00a201c206c2008201820182028204824181808000000","ろ":"0000000011800e800100020004000fc00820101020100010002000c007000000","ゎ":"0000000000000000000008000400040006e01d1006100c100c10142004400000","わ":"000010000800080008004ce03f100c080808180818082810482018c008000000","ゐ":"00000000098006800100010003e00e1012082408240828c8193010e000000000","ゑ":"0000000009800700020007c008201020062009c0070008001ce0231040380000","を":"00000400020012c00f00040004200f3818c02180028004800800080007e00000","ん":"000002000100010002000200040004000f000880108010882090206000000000","ゔ":"0000020001c80004001003c81c20002000200020002000400040008001000000","ゕ":"00000000000000000000040004603f1004880898108011002500220000000000","ゖ":"0000000000000080004008200820083811e01020102014201440084000800000","ァ":"000000000000000000000000000021e01e200240018001000100020004000000","ア":"00000000000021f01e1000200240018001000100010002000200040008000000","ィ":"0000000000000000000000200040008003801c80008000800080008000800000","イ":"00000000002000200040008003000d0030800080008000800080008000800000","ゥ":"000000000000000000000200010001e01e200820084000400080010002000000","ウ":"0000000002000100010001f03e10101010200820084000400080010002000000","ェ":"000000000000000000000000000000e00f0001000100010001e01e1000000000","エ":"000000000000000000701f800200010001000100010003f03c08000000000000","ォ":"000000000000000000000100008010e00f800180028004800880118000800000","オ":"0000000000800040004020781fc000c00140024004400840104000c000400000","カ":"0000000002000100010021f01f1002100210042004200820114020c000800000","ガ":"0000000802240114011021f01f1002100210042004200820114020c000800000","キ":"0000000004000200027003801d000100017803803c8000800040004000400000","ギ":"0000000804240214027003801d000100017803803c8000800040004000400000","ク":"0000000004000270039002200420044008401080008001000200040008000000","グ":"00000008082404d4075004400840088010802100010002000400080010000000","ケ":"0000000008000400040004380fc0090010802080008001000100020004000000","ゲ":"0000000808240414041004380fc0090010802080008001000100020004000000","コ":"000000000000000021f01e100010001000100020002003e01c20000000000000","ゴ":"000000080024001443d03c400040004000400080008007803880000000000000","サ":"00000000008008400440044024f81f4004400440044000800080010002000000","ザ":"0000000800a408540450044024f81f4004400440044000800080010002000000","シ":"0000000000000c000200000018000408001000200040008013000c0000000000","ジ":"0000000000080c240214001018000408001000200040008013000c0000000000","ス":"00000000000010e00f200040004000800080014002200c103010000000000000","ズ":"00000008002421d41e5000800080010001000280044018206020000000000000","セ":"000000000800040004000478058826101c20044004000400020001f000000000","ゼ":"000000080824041404100478058826101c20044004000400020001f800000000","ソ":"0000000000201010081004100420042000400040008000800100020004000000","ゾ":"0000000800a42054105008400840084000800080010001000200040008000000","タ":"000000000200010001f002100220052008c010400080010002000c0030000000","ダ":"000000080424021403f0042004200a4011402080010002000400180060000000","チ":"00000000004001801e00010000f823801c800080008001000100020004000000","ヂ":"00000008006401941e10010000f823801c800080008001000100020004000000","ッ":"0000000000000000000000000000044012200a20084000400080010002000000","ツ":"0000000000000410220811080910081000200020004000800100020000000000","ヅ":"0000000800241094085044402440104010800080010002000400080000000000","テ":"00000000000011e00e000000007823801c800080010001000200040008000000","デ":"00000008002411d40e10000020f01f0000800080010001000200040008000000","ト":"0000000008000400040004000400070004c00420040004000400040004000000","ド":"00000020109008500840080008000e0009800840080008000800080008000000","ナ":"0000000001000080008020f81f80008000800080010001000200040008000000","ニ":"000000000000000000e01f00000000000000000001f03e080000000000000000","ヌ":"00000000000010f00f10002000200e4001c000c0012002100c10300000000000","ネ":"000000000200010001e01e2000400080010003400d3031080100010001000000","ノ":"0000000000400020002000200040004000800080010002000400080010000000","ハ":"0000000000000000000008800440042008100810100820084008000000000000","バ":"0000000000080024001408900440042008100810100820084008000000000000","パ":"0000001800240024001808800440042008100810100820084008000000000000","ヒ":"00000000000010000800080008e00f000800080008000800040003f000000000","ビ":"000000000010104808280820080008e00f00080008000800040003f000000000","ピ":"000000000030104808480830080008e00f00080008000800040003f000000000","フ":"00000000000010f00f1000100020002000400040008001000200040000000000","ブ":"00000008002423d41c5000400080008001000100020004000800100000000000","プ":"00000018002423e41c5800400080008001000100020004000800100000000000","ヘ":"0000000000000000000002000500488030400030000c00000000000000000000","ベ":"0000000000200090005002400500488030400030000c00000000000000000000","ペ":"0000000000600090009002600500488030400030000c00000000000000000000","ホ":"0000000002000100010021f01f00010001400920091011102100030001000000","ボ":"0000000802240114011021f01f00010001400920091011102100030001000000","ポ":"0000001802240124011821f01f00010001400920091011102100030001000000","マ":"000000000000000020f01f080010002000400c80030000800040000000000000","ミ":"000000000400030000c00020080006000180004010000c00030000c000200000","ム":"0000000002000100010001000200020002400420043029c81e08000000000000","メ":"000000000040002000200020062001c0004000a00090010002000c0030000000","モ":"00000000000010e00f000200020023f81e0002000200020001f0000000000000","ャ":"0000000000000000000000000400027003901e20014001000080008000800000","ヤ":"00000000080004000478038826101a2001400100010000800080008000000000","ュ":"000000000000000000000000000001c00e400040008001e01e10000000000000","ユ":"0000000000000000000011c00e4000400080008001f03e080000000000000000","ョ":"00000000000000000000000001e00e20002001e00e40004001c00e2000000000","ヨ":"00000000000001f01e100010001001e00e2000200020002001e00e1000000000","ラ":"00000000000011c00e00007023901c100010002000200040008003000c000000","リ":"0000000000400820042004200420042004200420004000400080010002000000","ル":"0000000000000100088004800480048804880490089008a010c0208000000000","レ":"0000000010000800080008000800080008100820084008800b000c0000000000","ロ":"000000000000000021f01e10101010100820082009e00e100800000000000000","ヮ":"000000000000000000000000000010f00f100820042004400040008001000000","ワ":"00000000000021f01e1010100810082008200040004000800100020004000000","ヰ":"0000000001000080008001f01e800880048005f03e8800800080008000800000","ヱ":"000000000000000001e01e20024001800100010001f03e080000000000000000","ヲ":"00000000000001f01e100010002001e00e200040004000800100060018000000","ン":"00000000000000001800040802080010001000200040008013000c0000000000","ヴ":"0000000804240214021043e03c20202010401040008000800100020004000000","ヵ":"0000000000000000000000000200010011e00e2002200220042008c010400000","ヶ":"0000000000000000000000000800040004600780088010800100020004000000","ヷ":"00040012000821f01e1010100810082008200040004000800100020004000000","ヸ":"0000000801040090008801f01e800880048005f03e8800800080008000800000","ヹ":"000000080004001001e81e20024001800100010001f03e080000000000000000","ヺ":"00040002000801f41e100010002001e00e200040004000800100060018000000","・":"0000000000000000000000000300078007800300000000000000000000000000","ー":"000000000000000000000000000040f83f000000000000000000000000000000","공":"000000001ffc0004000400040004008400807fff00000ff81004100410040ff8","기":"0000000000043f8400840084008400840104010402040c043004000400040004","듣":"000000001ffc1000100010000ffc00007fff000000001ffc1000100010000ffc","로":"0000000000001ffc000400041ff8100010000ffc0080008000807fff00000000","록":"000000001ffc00041ff810000ffc008000807fff00001ffc0004000400040004","목":"000000001ffc1004100410040ffc008000807fff00001ffc0004000400040004","생":"000000000412041204120a1e0a12111220920012000007fc08020802080207fc","재":"0000000000123f920412041204120a1e0a120a12111211122092001200120012","지":"0000000000043f840404040404040a040a040a04110411042084000400040004","프":"0000000000001ffc000004100410041004101ffc0000000000007fff00000000","필":"000000003f84000411041104110411043f84000400001ffc00041ff810000ffc"},TINY={0:'0e11131519110e',1:'040c040404040e',2:'0e11010204081f',3:'1f02040201110e',4:'02060a121f0202',5:'1f101e0101110e',6:'0608101e11110e',7:'1f010204080808',8:'0e11110e11110e',9:'0e11110f01020c',':':'00000100010000','/':'01010202040808'},DOTS={};
 function rows(c){if(GLYPH[c]){const n=GLYPH[c].length/16;return Array.from({length:16},(_,i)=>[...GLYPH[c].slice(i*n,i*n+n)].map(h=>parseInt(h,16).toString(2).padStart(4,'0')).join(''))}
   const k=document.createElement('canvas');k.width=k.height=16;const g=k.getContext('2d');g.font='14px sans-serif';g.textBaseline='middle';g.fillText(c,0,8.5);const a=g.getImageData(0,0,16,16).data;return Array.from({length:16},(_,y)=>Array.from({length:16},(_,x)=>a[(y*16+x)*4+3]>110?1:0).join(''))}
@@ -343,7 +353,7 @@ function dots(t,tiny){const key=(tiny?'t':'b')+t;if(DOTS[key])return DOTS[key];l
   return DOTS[key]={w:x0-(tiny?1:2),d}}
 function dotted(F,t,u,size,end,tiny){const g=dots(t,tiny),k=typeof size==='function'?size(g.w):size,x=end?u-g.w*k:u,o=P(F.at(x,0,0)),a=P(F.at(x+k,0,0)),b=P(F.at(x,-k,0));
   H.push(`<path class="scf" transform="matrix(${[a[0]-o[0],a[1]-o[1],b[0]-o[0],b[1]-o[1],o[0],o[1]].map(n=>n.toFixed(4)).join(' ')})" d="${g.d}"/>`)}
-function lcd(F0){ /* 화면: 통의 곡면을 따라 휘어 있습니다. 고른 메뉴나 재생 중인 곡을 보여 줍니다 */
+function lcd(F0){ /* 화면 */
   const F=mv(F0,0,0,OFF.lcd*PART.lcd);group('lcd',()=>{if(T>.02)curved(F,MODULE,null,-1.8,.2);if(!seenBand(F,11.4))return;const l=.3,at=p=>wrapOn(F,p,l),see=s=>face(F,s)>.03;
     const id='c'+(++uid),d=D(at(fine(-54.6,-11.6,40.6,11.6,1.6)));path('gem',d);H.push(`<clipPath id="${id}"><path d="${d}"/></clipPath><g clip-path="url(#${id})">`);
     const o=MENU.find(q=>q.k===cur),bar=(a,b,c,e)=>D(at([[a,b],[c,b],[c,(b+e)/2],[c,e],[a,e],[a,(b+e)/2]])),say=(t,u,s,size,end,tiny)=>{if(see(s))dotted(tangent(F,s,l),t,u,size,end,tiny)};
@@ -353,16 +363,16 @@ function lcd(F0){ /* 화면: 통의 곡면을 따라 휘어 있습니다. 고른
     for(let i=0;i<9;i++){const h=playing?1.2+5.2*Math.abs(sin(clock*(3.1+i*.6)+i*1.8)*cos(clock*1.4+i)):.8;for(let k=0;k*.95<h;k++)s+=bar(5+i*2,-.2+k*.95,6.4+i*2,.5+k*.95)}
     const t=time/TRACKS[track][1];if(see(-5.8)){s+=bar(-28.5+30.6*t,-7,-26.7+30.6*t,-4.6);path('scr',D(at([[-27.6,-5.8],[3,-5.8]]),''))}path('scf',s);
     say(mmss(time),-43.4,-5.8,.54,0,1);say(mmss(TRACKS[track][1]),6.2,-5.8,.54,0,1);H.push('</g>');path('l',d,' style="stroke-width:1.3"')})}
-function panel(F0){ /* 화면을 감싸는 휘어진 테두리 */
+function panel(F0){
   const F=mv(F0,0,0,OFF.panel*PART.panel);group('panel',()=>{if(T>.02){curved(F,FRONT,WINDOW,0,1.5);return}if(!seenBand(F,14.8))return;
     const a=outline(FRONT),h=outline(WINDOW);path('l',D(wrapOn(F,a,0)));path('p',D(wrapOn(F,a,1.4))+D(wrapOn(F,h,1.4)),EO);path('h',D(wrapOn(F,h,.4))+D(wrapOn(F,outline([-56.6,42.6,13.4,3.4]),1.4)))})}
-/* 윗면에 나란한 단추: 이전, 다음, 재생, 음량 */
-const KEYH=1.5; /* 단추 높이 */
+/* 버튼 */
+const KEYH=1.5;
 function keys(F){
   const K=frame(F.at(0,TOPV+OFF.keys*PART.board,0),F.U,F.W.map(x=>-x),F.V),up=deep(K.W)>0,c=.8;
   const tri=(u,s,g)=>[[u-s*.55*g,c+s],[u-s*.55*g,c-s],[u+s*g,c]],bx=(a,b,x,y)=>[[a,c+b],[x,c+b],[x,c+y],[a,c+y]];
   group('keys',()=>{if(T>.02)plate(K,rr(-46,c-5,36,c+5,2),-1.4,1.4);else if(up)path('h',D(wrapOn(F,fine(-46,RB*PI/2-6,36,RB*PI/2+4.4,2),.1)))});
-  const key=(k,a,b,icon)=>group('keys',()=>{const y=KEYH*(1-.92*Math.min(1,Math.max(press[k],waver[k][0])));/* 모서리를 굴린 단추: 위로 갈수록 살짝 오므라드는 윤곽을 겹쳐 감쌉니다 */
+  const key=(k,a,b,icon)=>group('keys',()=>{const y=KEYH*(1-.92*Math.min(1,Math.max(press[k],waver[k][0]))); 
     const q=Math.min(1.15,y),lv=(d,w)=>on(K,rr(a+d,c-3.5+d,b-d,c+3.5-d,3.1-d),w),p=lv(0,0);for(let i=0;i<=5;i++){const g=i/5*PI/2;p.push(...lv(1.3*(1-cos(g)),y-q+q*sin(g)))}path('p',D(hull(p)));if(up){path('h',D(lv(1.25,y)),' style="stroke-width:.6"');path('k',icon(y))}{const o=rr(a,c-3.5,b,c+3.5,3.1);H.push(`<path d="${D(hull(on(K,o,0).concat(on(K,o,KEYH))))}" style="fill:transparent;stroke:transparent;stroke-width:3;pointer-events:all"/>`)}},k);
   const l=[()=>key('prev',-43,-32,q=>D(on(K,tri(-37,1.6,-1),q))+D(on(K,bx(-39.4,1.6,-38.9,-1.6),q))),()=>key('next',-29,-18,q=>D(on(K,tri(-24,1.6,1),q))+D(on(K,bx(-22.1,1.6,-21.6,-1.6),q))),
    ()=>key('play',-14,8,q=>D(on(K,tri(-6,1.9,1),q))+D(on(K,bx(-1.6,1.9,-.5,-1.9),q))+D(on(K,bx(.7,1.9,1.8,-1.9),q))),
@@ -371,11 +381,9 @@ function keys(F){
 function board(F){if(T<.02)return;const w=2+OFF.board*PART.board,z=w+1.3;group('board',()=>{plate(F,rr(-54,-11,42,11,2),w,1.3);
   if(deep(F.W)<=0){let d='';for(let i=0;i<13;i++)d+=D(on(F,round(-46+i*6.8,i%2?6:-6,.8,8),w));path('h',d);return}
   const line=(c,q)=>path(c,q.map(p=>D(on(F,p,z),'')).join('')),ring=(u,v,x,w=z,n=24)=>D(on(F,round(u,v,x,n),w)),B=(u,v,w)=>frame(F.at(u,v,w),F.W,F.U,F.V);
-  /* 배선: 45도로 꺾이며 부품 사이를 잇는 가는 줄 */
   line('h',[[[-28,3],[-25,3],[-22,6],[-11,6],[-8,3]],[[-28,1.6],[-24.4,1.6],[-21.4,4.6],[-11.6,4.6],[-8,1]],[[-28,-3],[-24,-7],[-22,-7]],[[-14,-5],[-11,-5],[-8,-2]],[[-14,-7.6],[9,-7.6],[10.6,-6]],[[-14,-9],[14,-9],[17,-6.4]],[[8,3],[9.4,4.4],[9.4,6]],[[8,-1.4],[10.8,-1.4]],[[31,-3],[33,-5],[33,-9.4],[21,-9.4]],[[30.6,1],[33.2,3.6]],
     [[-49.4,-5],[-46.6,-5],[-44.6,-3],[-42,-3]],[[-49.4,-1],[-42,-1]],[[-49.4,3],[-46,3],[-45,2],[-42,2]],[[-37.5,7.6],[-37.5,5]],[[-23.5,7.6],[-23.5,6.2]],[[-3,7.6],[-3,4.4]],[[16.7,7.6],[16.7,5]],[[28.7,7.6],[28.7,4]]]);
   for(let i=0;i<9;i++)path('g',D(on(F,rr(-52,-9+i*2,-49.4,-7.8+i*2,.2,2),z)));
-  /* 배선이 지나는 작은 구멍과 납땜 자리 */
   path('h',[[-24.6,-6.4],[-11.6,6],[9.4,6.6],[33,-9.4],[33.2,3.6],[-46.6,-5]].map(([u,v])=>ring(u,v,.6,z,10)).join('')+[-6,-3,0,3].map(u=>D(on(F,rr(u,-10.4,u+1.8,-9.6,.2,2),z))).join(''));
   const holes=[[-46,8.2],[-46,-8.2],[38.2,8.2],[38.2,-8.2]];
   path('h',holes.map(([u,v])=>ring(u,v,2.3)).join(''));path('k',holes.map(([u,v])=>ring(u,v,.95,z,16)).join(''));
@@ -383,34 +391,28 @@ function board(F){if(T<.02)return;const w=2+OFF.board*PART.board,z=w+1.3;group('
   const chip=(a,b,c,e,h,n,t)=>put((a+c)/2,(b+e)/2,()=>{let l='';for(let i=0;i<n;i++){const u=a+1+(c-a-2)*i/(n-1);l+=D(on(F,[[u,b-1.3],[u,e+1.3]],z),'')}path('l',l);plate(F,rr(a,b,c,e,.7,3),z,h);path('h',D(on(F,rr(a+1,b+1,c-1,e-1,.6,3),z+h))+D(on(F,round(a+2.1,e-2.1,.55,8),z+h)));word(F,t,(a+c)/2,-.4,z+h,Math.min(3.4,(c-a-3)/(t.length*.54)),'ink','middle')});
   chip(-42,-5,-28,5,2,8,'April');chip(-8,-4.4,8,4.4,1.8,9,'Fools’ Day');
   for(const[a,b,c,e]of[[-20,-8.4,-14,-4],[-20,-1.6,-14,2.4]])put(-17,(b+e)/2,()=>{plate(F,rr(a,b,c,e,.4,2),z,1.4);path('h',D(on(F,[[a+1.1,b],[a+1.1,e]],z+1.4),'')+D(on(F,[[c-1.1,b],[c-1.1,e]],z+1.4),''))});
-  /* 동전 전지: 테두리 눈금과 홈 */
   put(24,-1,()=>{plate(F,round(24,-1,6.6,40),z,2.2);let t='';for(let i=0;i<20;i++){const g=i*PI/10,c=cos(g),q=sin(g);t+=D(on(F,[[24+c*5.5,-1+q*5.5],[24+c*6.2,-1+q*6.2]],z+2.2),'')}path('h',ring(24,-1,5.1,z+2.2,32)+t);path('l',D(on(F,[[21.4,-1],[26.6,-1]],z+2.2),''))});
-  /* 깡통 콘덴서: 옆면에 세로 골 */
   for(const v of[-5.4,-.6,4.2])put(12.9,v,()=>{const h=3,K=B(12.9,v,z);barrel(K,0,h,1.75);path('h',Array.from({length:12},(_,i)=>i*PI/6).filter(g=>deep(add(F.U.map(x=>x*cos(g)),F.V,sin(g)))>.12).map(g=>D([P(F.at(12.9+cos(g)*1.75,v+sin(g)*1.75,z+.3)),P(F.at(12.9+cos(g)*1.75,v+sin(g)*1.75,z+h-.7))],'')).join('')+ring(12.9,v,.95,z+h,16))});
   for(const v of[-4.6,-1.6,1.4])put(36.6,v,()=>{plate(F,rr(35,v-.8,38.4,v+.8,.2,2),z,.9);path('h',D(on(F,[[35.8,v-.8],[35.8,v+.8]],z+.9),'')+D(on(F,[[37.6,v-.8],[37.6,v+.8]],z+.9),''))});
   for(const u of[-37.5,-23.5,-3,16.7,28.7])put(u,9,()=>{plate(F,rr(u-2.4,7.6,u+2.4,10.6,.4,2),z,1.6);path('g',D(on(F,rr(u-1.1,8.2,u+1.1,10,.5,2),z+1.6)))});
-  /* 화면으로 올라가는 납작한 필름 케이블 */
   const top=OFF.lcd*PART.lcd+RB-1.9;put(7,9.2,()=>{plate(F,rr(1.6,7.9,12,10.1,.3,2),z,1.5);if(top>z+4){const e=u=>Array.from({length:21},(_,i)=>{const t=i/20;return P(F.at(u-3.4*t*t*(3-2*t),9-7*t+3.2*sin(t*PI*2)*(1-t*.4),z+1.2+(top-z-1.2)*t))}),a=e(2.8),b=e(10.8);path('f',D([...a,...b.slice().reverse()]));path('h',[4,9.6].map(u=>D(e(u),'')).join(''));path('l',D(a,'')+D(b,''))}});
   part.sort((x,y)=>x[0]-y[0]).forEach(p=>p[1]());
-  /* 나사: 네 구멍 위로 떠오릅니다 */
   const rise=11*Math.min(1,PART.board);holes.map(([u,v])=>[deep(F.at(u,v,z)),u,v]).sort((x,y)=>x[0]-y[0]).forEach(([,u,v])=>{const K=B(u,v,z+rise-3.6);barrel(K,0,3.8,.55,.85);path('h',[.9,1.7,2.5,3.2].map(w=>band(K,w,.6+.066*w)).join(''));barrel(K,3.8,1.2,1.9);const c=z+rise+1.4;path('h',ring(u,v,1.45,c,20));path('l',D(on(F,[[u-.95,v-.95],[u+.95,v+.95]],c),'')+D(on(F,[[u-.95,v+.95],[u+.95,v-.95]],c),''))})})}
-/* 건전지 글자: 곡면을 따라 감깁니다. k는 KAITO KID, s는 흘려 쓴 1412 */
 const INKED={"k":[[[-22.01,-2.65],[-19.62,-2.65],[-19.62,-2.51],[-19.84,-2.48],[-20.01,-2.44],[-20.14,-2.37],[-20.23,-2.28],[-20.29,-2.15],[-20.33,-1.97],[-20.34,-1.75],[-20.34,1.75],[-20.33,1.97],[-20.29,2.15],[-20.23,2.28],[-20.14,2.37],[-20.01,2.44],[-19.84,2.48],[-19.62,2.51],[-19.62,2.65],[-22.01,2.65],[-22.01,2.51],[-21.79,2.48],[-21.62,2.44],[-21.49,2.37],[-21.4,2.28],[-21.34,2.15],[-21.3,1.97],[-21.29,1.75],[-21.29,-1.75],[-21.3,-1.97],[-21.34,-2.15],[-21.4,-2.28],[-21.49,-2.37],[-21.62,-2.44],[-21.79,-2.48],[-22.01,-2.51]],[[-17.57,2.58],[-17.77,2.58],[-20.39,-0.29],[-20.39,-0.53]],[[-17.82,-2.65],[-16.6,-2.65],[-19.07,1.06],[-19.78,0.4]],[[-18.51,2.51],[-16.81,2.51],[-16.81,2.65],[-18.51,2.65]],[[-18.4,-2.65],[-16.07,-2.65],[-16.07,-2.51],[-18.4,-2.51]],[[-13.61,1.8],[-11.7,-2.65],[-10.56,-2.65],[-12.97,2.73],[-13.4,2.73]],[[-14.83,-2.65],[-14.67,-2.65],[-13.33,2.28],[-13.48,2.28]],[[-14.24,-1.01],[-12.26,-1.01],[-12.36,-0.87],[-14.21,-0.87]],[[-15.6,-2.65],[-13.9,-2.65],[-13.9,-2.51],[-15.6,-2.51]],[[-12.26,-2.65],[-9.98,-2.65],[-9.98,-2.51],[-12.26,-2.51]],[[-9.39,-2.65],[-7.01,-2.65],[-7.01,-2.51],[-7.22,-2.48],[-7.39,-2.44],[-7.52,-2.37],[-7.62,-2.28],[-7.68,-2.15],[-7.71,-1.97],[-7.72,-1.75],[-7.72,1.75],[-7.71,1.97],[-7.68,2.15],[-7.62,2.28],[-7.52,2.37],[-7.39,2.44],[-7.22,2.48],[-7.01,2.51],[-7.01,2.65],[-9.39,2.65],[-9.39,2.51],[-9.18,2.48],[-9.01,2.44],[-8.88,2.37],[-8.79,2.28],[-8.72,2.15],[-8.69,1.97],[-8.68,1.75],[-8.68,-1.75],[-8.69,-1.97],[-8.72,-2.15],[-8.79,-2.28],[-8.88,-2.37],[-9.01,-2.44],[-9.18,-2.48],[-9.39,-2.51]],[[-5.13,-2.65],[-2.74,-2.65],[-2.74,-2.51],[-2.96,-2.48],[-3.13,-2.44],[-3.26,-2.37],[-3.35,-2.28],[-3.41,-2.15],[-3.45,-1.97],[-3.46,-1.75],[-3.46,1.75],[-3.45,1.99],[-3.41,2.18],[-3.35,2.32],[-3.26,2.41],[-3.13,2.47],[-2.96,2.5],[-2.74,2.51],[-2.56,2.49],[-2.39,2.43],[-2.23,2.33],[-2.09,2.2],[-1.96,2.05],[-1.84,1.88],[-1.73,1.69],[-1.65,1.48],[-1.58,1.27],[-1.49,1.3],[-1.68,2.65],[-6.19,2.65],[-6.38,1.3],[-6.29,1.27],[-6.22,1.48],[-6.14,1.69],[-6.03,1.88],[-5.91,2.05],[-5.78,2.2],[-5.64,2.33],[-5.48,2.43],[-5.31,2.49],[-5.13,2.51],[-4.91,2.5],[-4.74,2.47],[-4.61,2.41],[-4.52,2.32],[-4.46,2.18],[-4.42,1.99],[-4.41,1.75],[-4.41,-1.75],[-4.42,-1.97],[-4.46,-2.15],[-4.52,-2.28],[-4.61,-2.37],[-4.74,-2.44],[-4.91,-2.48],[-5.13,-2.51]],[[4.33,0.0],[4.31,0.36],[4.24,0.71],[4.14,1.04],[3.98,1.36],[3.8,1.66],[3.57,1.93],[3.32,2.17],[3.03,2.36],[2.73,2.52],[2.41,2.64],[2.07,2.71],[1.74,2.73],[1.4,2.71],[1.06,2.64],[0.74,2.52],[0.44,2.36],[0.15,2.17],[-0.1,1.93],[-0.32,1.66],[-0.51,1.36],[-0.66,1.04],[-0.77,0.71],[-0.84,0.36],[-0.86,0.0],[-0.84,-0.36],[-0.77,-0.71],[-0.66,-1.04],[-0.51,-1.36],[-0.32,-1.66],[-0.1,-1.93],[0.15,-2.17],[0.44,-2.36],[0.74,-2.52],[1.06,-2.64],[1.4,-2.71],[1.74,-2.73],[2.07,-2.71],[2.41,-2.64],[2.73,-2.52],[3.03,-2.36],[3.32,-2.17],[3.57,-1.93],[3.8,-1.66],[3.98,-1.36],[4.14,-1.04],[4.24,-0.71],[4.31,-0.36]],[[3.29,-0.34],[3.25,-0.67],[3.18,-1.0],[3.09,-1.3],[2.98,-1.59],[2.84,-1.84],[2.69,-2.07],[2.52,-2.26],[2.33,-2.41],[2.14,-2.52],[1.94,-2.59],[1.74,-2.61],[1.53,-2.59],[1.33,-2.52],[1.14,-2.41],[0.95,-2.26],[0.78,-2.07],[0.63,-1.84],[0.5,-1.59],[0.38,-1.3],[0.29,-1.0],[0.23,-0.67],[0.19,-0.34],[0.17,0.0],[0.19,0.34],[0.23,0.67],[0.29,1.0],[0.38,1.3],[0.5,1.59],[0.63,1.84],[0.78,2.07],[0.95,2.26],[1.14,2.41],[1.33,2.52],[1.53,2.59],[1.74,2.61],[1.94,2.59],[2.14,2.52],[2.33,2.41],[2.52,2.26],[2.69,2.07],[2.84,1.84],[2.98,1.59],[3.09,1.3],[3.18,1.0],[3.25,0.67],[3.29,0.34],[3.3,0.0]],[[7.25,-2.65],[9.63,-2.65],[9.63,-2.51],[9.42,-2.48],[9.25,-2.44],[9.12,-2.37],[9.02,-2.28],[8.96,-2.15],[8.93,-1.97],[8.92,-1.75],[8.92,1.75],[8.93,1.97],[8.96,2.15],[9.02,2.28],[9.12,2.37],[9.25,2.44],[9.42,2.48],[9.63,2.51],[9.63,2.65],[7.25,2.65],[7.25,2.51],[7.46,2.48],[7.63,2.44],[7.76,2.37],[7.86,2.28],[7.92,2.15],[7.95,1.97],[7.96,1.75],[7.96,-1.75],[7.95,-1.97],[7.92,-2.15],[7.86,-2.28],[7.76,-2.37],[7.63,-2.44],[7.46,-2.48],[7.25,-2.51]],[[11.69,2.58],[11.49,2.58],[8.86,-0.29],[8.86,-0.53]],[[11.43,-2.65],[12.65,-2.65],[10.19,1.06],[9.47,0.4]],[[10.75,2.51],[12.44,2.51],[12.44,2.65],[10.75,2.65]],[[10.85,-2.65],[13.18,-2.65],[13.18,-2.51],[10.85,-2.51]],[[13.66,-2.65],[16.05,-2.65],[16.05,-2.51],[15.83,-2.48],[15.66,-2.44],[15.53,-2.37],[15.44,-2.28],[15.37,-2.15],[15.34,-1.97],[15.33,-1.75],[15.33,1.75],[15.34,1.97],[15.37,2.15],[15.44,2.28],[15.53,2.37],[15.66,2.44],[15.83,2.48],[16.05,2.51],[16.05,2.65],[13.66,2.65],[13.66,2.51],[13.88,2.48],[14.05,2.44],[14.18,2.37],[14.27,2.28],[14.33,2.15],[14.37,1.97],[14.38,1.75],[14.38,-1.75],[14.37,-1.97],[14.33,-2.15],[14.27,-2.28],[14.18,-2.37],[14.05,-2.44],[13.88,-2.48],[13.66,-2.51]],[[16.73,-2.65],[18.4,-2.65],[18.91,-2.65],[19.25,-2.65],[19.63,-2.63],[19.97,-2.59],[20.29,-2.51],[20.59,-2.4],[20.85,-2.27],[21.09,-2.11],[21.31,-1.92],[21.49,-1.71],[21.65,-1.48],[21.78,-1.22],[21.88,-0.94],[21.95,-0.65],[21.99,-0.33],[22.01,0.0],[21.99,0.33],[21.95,0.65],[21.88,0.94],[21.78,1.22],[21.65,1.48],[21.49,1.71],[21.31,1.92],[21.09,2.11],[20.85,2.27],[20.59,2.4],[20.29,2.51],[19.97,2.59],[19.63,2.63],[19.25,2.65],[16.73,2.65],[16.73,2.51],[16.95,2.48],[17.12,2.44],[17.25,2.37],[17.34,2.28],[17.41,2.15],[17.44,1.97],[17.45,1.75],[17.45,-1.75],[17.44,-1.97],[17.41,-2.15],[17.34,-2.28],[17.25,-2.37],[17.12,-2.44],[16.95,-2.48],[16.73,-2.51]],[[18.4,2.28],[18.47,2.39],[18.58,2.46],[18.74,2.5],[18.93,2.51],[19.15,2.51],[19.41,2.5],[19.65,2.46],[19.87,2.39],[20.07,2.29],[20.24,2.17],[20.4,2.02],[20.54,1.85],[20.66,1.66],[20.75,1.44],[20.83,1.19],[20.9,0.93],[20.94,0.64],[20.97,0.33],[20.97,0.0],[20.97,-0.33],[20.94,-0.64],[20.9,-0.93],[20.83,-1.19],[20.75,-1.44],[20.66,-1.66],[20.54,-1.85],[20.4,-2.02],[20.24,-2.17],[20.07,-2.29],[19.87,-2.39],[19.65,-2.46],[19.41,-2.5],[19.15,-2.51],[18.93,-2.51],[18.74,-2.5],[18.58,-2.46],[18.47,-2.39],[18.4,-2.28]]],"s":[[[-13.02,-0.16],[-13.0,-0.18],[-12.96,-0.19],[-12.92,-0.18],[-12.88,-0.16],[-12.7,0.02],[-12.53,0.16],[-12.35,0.28],[-12.18,0.37],[-12.0,0.45],[-11.81,0.51],[-11.62,0.57],[-11.43,0.62],[-11.22,0.66],[-11.01,0.72],[-10.79,0.78],[-10.57,0.86],[-10.34,0.94],[-10.12,1.04],[-9.87,1.17],[-9.64,1.3],[-9.42,1.42],[-9.21,1.55],[-9.01,1.68],[-8.82,1.81],[-8.64,1.94],[-8.47,2.07],[-8.31,2.2],[-8.16,2.34],[-8.01,2.48],[-7.87,2.62],[-7.74,2.76],[-8.23,2.89],[-8.34,2.59],[-8.47,2.22],[-8.61,1.85],[-8.77,1.47],[-8.94,1.08],[-9.13,0.68],[-9.32,0.28],[-9.53,-0.12],[-9.75,-0.53],[-9.95,-0.95],[-10.14,-1.37],[-10.34,-1.8],[-10.55,-2.23],[-10.78,-2.66],[-10.79,-2.71],[-10.76,-2.75],[-10.69,-2.76],[-10.61,-2.74],[-10.56,-2.7],[-10.22,-2.28],[-9.89,-1.87],[-9.57,-1.45],[-9.26,-1.04],[-8.98,-0.62],[-8.75,-0.2],[-8.54,0.21],[-8.34,0.62],[-8.15,1.03],[-7.97,1.43],[-7.81,1.83],[-7.66,2.21],[-7.53,2.6],[-7.4,3.03],[-8.14,2.88],[-8.26,2.75],[-8.39,2.62],[-8.53,2.5],[-8.67,2.37],[-8.81,2.25],[-8.97,2.13],[-9.14,2.01],[-9.31,1.89],[-9.49,1.77],[-9.69,1.66],[-9.89,1.54],[-10.11,1.42],[-10.33,1.31],[-10.52,1.22],[-10.71,1.15],[-10.9,1.09],[-11.11,1.03],[-11.31,0.97],[-11.52,0.9],[-11.73,0.82],[-11.93,0.74],[-12.14,0.64],[-12.34,0.53],[-12.53,0.4],[-12.7,0.24],[-12.86,0.07],[-13.0,-0.12]],[[-3.54,3.17],[-3.57,3.23],[-3.64,3.25],[-3.73,3.23],[-3.8,3.18],[-4.1,2.92],[-4.4,2.67],[-4.71,2.43],[-5.03,2.19],[-5.31,1.94],[-5.59,1.69],[-5.87,1.44],[-6.16,1.2],[-6.44,0.96],[-6.72,0.72],[-7.0,0.49],[-7.26,0.25],[-7.52,0.02],[-7.78,-0.21],[-7.91,-0.35],[-8.01,-0.49],[-8.06,-0.64],[-8.03,-0.79],[-7.93,-0.9],[-7.78,-0.97],[-7.62,-1.0],[-7.45,-1.01],[-7.28,-1.02],[-7.09,-1.01],[-6.9,-1.0],[-6.68,-0.98],[-6.45,-0.95],[-6.2,-0.92],[-5.86,-0.85],[-5.53,-0.79],[-5.2,-0.72],[-4.87,-0.66],[-4.55,-0.58],[-4.23,-0.51],[-3.91,-0.41],[-3.6,-0.32],[-3.29,-0.21],[-2.98,-0.1],[-2.67,0.01],[-2.37,0.13],[-2.08,0.26],[-1.78,0.39],[-1.75,0.41],[-1.74,0.43],[-1.76,0.46],[-1.79,0.47],[-1.83,0.46],[-2.13,0.36],[-2.44,0.26],[-2.74,0.17],[-3.05,0.09],[-3.36,0.01],[-3.66,-0.06],[-3.98,-0.13],[-4.29,-0.19],[-4.6,-0.26],[-4.92,-0.33],[-5.24,-0.4],[-5.56,-0.47],[-5.89,-0.53],[-6.21,-0.59],[-6.44,-0.62],[-6.64,-0.65],[-6.83,-0.66],[-6.99,-0.67],[-7.13,-0.66],[-7.23,-0.64],[-7.29,-0.61],[-7.3,-0.58],[-7.28,-0.55],[-7.24,-0.56],[-7.23,-0.57],[-7.22,-0.56],[-7.2,-0.51],[-7.15,-0.45],[-6.93,-0.23],[-6.68,-0.01],[-6.42,0.21],[-6.15,0.45],[-5.87,0.68],[-5.59,0.92],[-5.3,1.17],[-5.01,1.42],[-4.72,1.68],[-4.43,1.94],[-4.19,2.23],[-3.97,2.52],[-3.76,2.82],[-3.56,3.11]],[[-2.23,2.17],[-2.28,2.21],[-2.37,2.21],[-2.45,2.18],[-2.5,2.12],[-2.76,1.77],[-3.03,1.41],[-3.29,1.04],[-3.51,0.65],[-3.74,0.25],[-3.99,-0.16],[-4.26,-0.58],[-4.55,-1.0],[-4.86,-1.43],[-5.18,-1.86],[-5.52,-2.3],[-5.87,-2.74],[-6.21,-3.18],[-6.5,-3.64],[-6.49,-3.66],[-6.53,-3.7],[-6.56,-3.74],[-6.6,-3.76],[-6.63,-3.79],[-6.67,-3.8],[-6.71,-3.8],[-6.74,-3.79],[-6.77,-3.77],[-6.8,-3.74],[-6.82,-3.71],[-6.84,-3.66],[-6.84,-3.6],[-6.84,-3.52],[-6.84,-3.5],[-6.86,-3.49],[-6.89,-3.49],[-6.92,-3.51],[-6.93,-3.53],[-6.96,-3.61],[-6.98,-3.68],[-6.98,-3.75],[-6.97,-3.81],[-6.94,-3.86],[-6.89,-3.9],[-6.83,-3.93],[-6.75,-3.95],[-6.66,-3.96],[-6.56,-3.97],[-6.46,-3.95],[-6.34,-3.92],[-6.22,-3.87],[-6.07,-3.78],[-5.58,-3.36],[-5.18,-2.92],[-4.81,-2.47],[-4.47,-2.02],[-4.13,-1.58],[-3.82,-1.14],[-3.52,-0.7],[-3.24,-0.28],[-2.98,0.14],[-2.74,0.56],[-2.51,0.96],[-2.37,1.36],[-2.29,1.74],[-2.22,2.11]],[[-1.2,0.82],[-1.22,0.79],[-1.2,0.76],[-1.16,0.75],[-1.12,0.76],[-0.88,0.83],[-0.63,0.93],[-0.37,1.04],[-0.11,1.16],[0.15,1.29],[0.41,1.44],[0.66,1.6],[0.89,1.78],[1.12,1.96],[1.33,2.15],[1.54,2.34],[1.73,2.53],[1.91,2.72],[1.46,2.86],[1.34,2.59],[1.21,2.22],[1.07,1.85],[0.91,1.47],[0.74,1.08],[0.55,0.69],[0.36,0.29],[0.15,-0.11],[-0.07,-0.51],[-0.3,-0.91],[-0.47,-1.32],[-0.66,-1.74],[-0.86,-2.15],[-1.07,-2.57],[-1.08,-2.62],[-1.05,-2.66],[-0.98,-2.67],[-0.9,-2.65],[-0.85,-2.6],[-0.51,-2.21],[-0.17,-1.81],[0.15,-1.41],[0.46,-1.01],[0.7,-0.6],[0.93,-0.18],[1.14,0.22],[1.34,0.63],[1.53,1.03],[1.71,1.43],[1.87,1.83],[2.02,2.21],[2.15,2.6],[2.26,3.06],[1.5,2.84],[1.34,2.66],[1.16,2.49],[0.97,2.31],[0.77,2.14],[0.56,1.97],[0.34,1.8],[0.12,1.64],[-0.09,1.48],[-0.3,1.33],[-0.51,1.19],[-0.73,1.06],[-0.95,0.94],[-1.17,0.84]],[[3.04,1.14],[3.08,1.12],[3.13,1.12],[3.18,1.14],[3.21,1.18],[3.31,1.45],[3.46,1.69],[3.63,1.92],[3.83,2.12],[4.05,2.29],[4.28,2.44],[4.52,2.55],[4.76,2.64],[4.99,2.69],[5.21,2.71],[5.4,2.68],[5.56,2.62],[5.7,2.53],[5.8,2.42],[5.87,2.24],[5.87,2.04],[5.8,1.82],[5.67,1.57],[5.46,1.29],[5.18,0.98],[4.84,0.66],[4.44,0.34],[4.0,0.01],[3.53,-0.32],[3.04,-0.65],[2.54,-0.97],[2.03,-1.27],[1.53,-1.56],[1.32,-1.69],[1.13,-1.81],[0.97,-1.93],[0.84,-2.05],[0.74,-2.18],[0.71,-2.34],[0.83,-2.48],[1.05,-2.52],[1.23,-2.5],[1.39,-2.47],[1.56,-2.42],[1.75,-2.35],[1.95,-2.26],[2.14,-2.15],[2.41,-2.04],[2.62,-1.98],[2.81,-1.96],[2.99,-1.99],[3.16,-2.05],[3.35,-2.13],[3.55,-2.22],[3.77,-2.32],[4.01,-2.43],[4.28,-2.54],[4.57,-2.63],[4.9,-2.71],[5.26,-2.75],[5.65,-2.76],[6.19,-2.74],[6.73,-2.7],[7.27,-2.64],[7.82,-2.56],[8.38,-2.45],[8.94,-2.32],[9.5,-2.17],[10.08,-2.0],[10.66,-1.82],[11.25,-1.62],[11.84,-1.41],[12.45,-1.19],[13.07,-0.97],[13.71,-0.73],[13.73,-0.72],[13.75,-0.7],[13.74,-0.68],[13.71,-0.67],[13.68,-0.68],[13.04,-0.88],[12.4,-1.08],[11.78,-1.26],[11.18,-1.44],[10.59,-1.61],[10.01,-1.76],[9.44,-1.9],[8.89,-2.02],[8.35,-2.13],[7.82,-2.23],[7.29,-2.31],[6.78,-2.37],[6.27,-2.4],[5.78,-2.41],[5.46,-2.38],[5.18,-2.32],[4.93,-2.24],[4.69,-2.14],[4.45,-2.04],[4.22,-1.93],[3.99,-1.82],[3.75,-1.73],[3.49,-1.66],[3.21,-1.62],[2.91,-1.62],[2.6,-1.65],[2.26,-1.74],[1.93,-1.89],[1.72,-2.0],[1.56,-2.07],[1.43,-2.12],[1.34,-2.15],[1.29,-2.16],[1.32,-2.13],[1.45,-2.12],[1.54,-2.19],[1.53,-2.24],[1.53,-2.23],[1.56,-2.19],[1.64,-2.12],[1.76,-2.02],[1.93,-1.92],[2.44,-1.62],[2.96,-1.31],[3.48,-0.99],[4.0,-0.65],[4.5,-0.31],[4.97,0.04],[5.41,0.39],[5.8,0.74],[6.14,1.09],[6.41,1.44],[6.61,1.79],[6.7,2.14],[6.66,2.46],[6.48,2.75],[6.2,2.92],[5.91,3.01],[5.59,3.04],[5.27,3.02],[4.96,2.97],[4.66,2.88],[4.37,2.76],[4.09,2.6],[3.83,2.42],[3.6,2.21],[3.4,1.97],[3.24,1.72],[3.11,1.45],[3.04,1.17]]]},TILT=-.72;
 function label(G,from){const c=Math.atan2(deep(G.V),deep(G.W)),seen=(u,v)=>{let g=v/9.4+TILT;while(g-c>PI)g-=2*PI;while(g-c<-PI)g+=2*PI;g=Math.max(c-PI/2,Math.min(c+PI/2,g));return P(G.at(Math.max(from,u),9.4*sin(g),9.4*cos(g)))},put=(L,x,y)=>L.map(p=>D(p.map(([u,v])=>seen(u+x,v+y)))).join('');
   if(cos(TILT-c)<-.2)return;const K=put(INKED.k,-30.2,1.2),plus=put([[[5.6,.35],[7.05,.35],[7.05,1.8],[7.75,1.8],[7.75,.35],[9.2,.35],[9.2,-.35],[7.75,-.35],[7.75,-1.8],[7.05,-1.8],[7.05,-.35],[5.6,-.35]]],0,0);
-  /* 1412가 뒤, KAITO KID가 앞. */
   for(const q of INKED.s)path('gem2',put([q],-25,-2.2));path('k',K+plus,' style="stroke-width:.25"')}
-function cell(F){ /* 건전지: 오른쪽 옆으로 빠집니다. 통 밖으로 나온 부분만 그립니다 */
+function cell(F){ /* 건전지 */
   const out=OFF.cell*PART.cell,G=mv(F,out,0,-1),a=Math.max(-77,LEN-out);if(T<.02||a>15)return;group('cell',()=>{const l=[];
     if(a<-75)l.push(()=>barrel(G,a,-75-a,3));if(a<13)l.push(()=>barrel(G,Math.max(a,-75),13-Math.max(a,-75),9.4));l.push(()=>{const b=Math.max(a,13);barrel(G,b,15.8-b,3)});stack(F.U,l);
     path('l',[-63,2].filter(u=>u>a).map(u=>band(G,u,9.4)).join(''));path('h',[-61.4,.6].filter(u=>u>a).map(u=>band(G,u,9.4)).join(''));
     if(a<13)label(G,a);})}
-function hullBody(F){ /* 바깥 통: 둥근 원통. 열면 앞쪽 구멍으로 속이 보입니다 */
+function hullBody(F){ /* 몸통 */
   barrel(F,-62,62+LEN,RB);if(T>.02&&deep(F.U)>0){const q=x=>D(circ(F.at(LEN,0,-1),F.V,F.W,x,40));path('p',q(12.4));path('k',q(10.6))}
   if(T>.02&&seenBand(F,13.4)){const a=D(wrapOn(F,fine(-56,-13.4,42,13.4,4))),id='c'+(++uid);path('p',a);H.push(`<clipPath id="${id}"><path d="${a}"/></clipPath><g clip-path="url(#${id})">`);
     const rib=u=>D(Array.from({length:25},(_,i)=>{const g=.79+(2*PI-1.58)*i/24;return P(F.at(u,15.2*sin(g),15.2*cos(g)))}),'');path('h',[-40,-22.5,-5,12.5,30].map(rib).join(''));path('l',D(wrapOn(F,fine(-56,-13.4,42,13.4,4)).map((_,i)=>{const p=fine(-56,-13.4,42,13.4,4)[i];return P(skin(F,p[0],p[1],-1.8))})));H.push('</g>');path('p',a,' style="fill:none"')}
   if(face(F,PI*RB)>.1)path('h',D(wrapOn(F,fine(-24,PI*RB-6,12,PI*RB+6,2),0)))}
-function endLeft(F){ /* 왼쪽 캡: 끝에는 고리 자리, 아래쪽은 이어폰 잭까지 한 덩어리로 이어집니다 */
+function endLeft(F){ /* 고리 달린 뚜껑 */
   const G=mv(F,OFF.dial*PART.ends),left=deep(F.U)<0,ringOf=c=>c.p.map(([v,k])=>P(G.at(c.u,v,k)));
   const shell=()=>{const R=CAPU.map(ringOf),h=[];for(let i=1;i<R.length;i++)h.push(D(hull(R[i-1].concat(R[i]))));const d=h.join('');
     path('s',d,` style="stroke-width:${left?2.4:3}"`);path('f',d,' style="stroke:var(--bg);stroke-width:.5"');
@@ -420,85 +422,70 @@ function endLeft(F){ /* 왼쪽 캡: 끝에는 고리 자리, 아래쪽은 이어
   const l=[()=>0,shell,()=>{barrel(G,-63,2,CR,CR-1);path('h',band(G,-64.4,CR))}];
   if(T>.02)l.push(()=>barrel(G,-61,3.4,12),()=>{barrel(G,-57.6,5,13);path('h',band(G,-56.2,13)+band(G,-54.4,13))});
   group('neck',()=>stack(F.U,l))}
-const EXIT=73.2; /* 캡 겉면: 여기서 안쪽은 구멍에 꽂혀 있습니다 */
-function endRight(F){ /* 오른쪽 끝: 돌려서 여는 둥근 건전지 뚜껑 */
+const EXIT=73.2;
+function endRight(F){ /* 둥근 뚜껑 */
   const G=mv(F,OFF.cap*PART.ends),J=mv(JACK,18.6+jackOut()),dome=t=>[61+20*sin(t),RB*Math.pow(cos(t),.92)];
   const cap=()=>group('cap',()=>{const l=[()=>{const p=[];for(const[u,r]of[[LEN+.4,RB-.7],[LEN+1.2,RB],...Array.from({length:12},(_,i)=>dome(i/11*PI/2*.985))])p.push(...circ(G.at(u),F.V,F.W,r,56));path('s',D(hull(p)));
       if(deep(F.U)<0)path('p',D(circ(G.at(LEN+.4),F.V,F.W,RB-.7)));path('l',band(G,54,RB));path('h',band(G,55.4,RB-.1));}];
     if(T>.02)l.unshift(()=>{barrel(G,LEN-8,8.4,12);path('l',[1.6,3.2,4.8,6.4].map(u=>band(G,LEN-8+u,12)).join(''));if(deep(F.U)<0){const q=x=>D(circ(G.at(LEN-8),F.V,F.W,x,40));path('l',q(9.6));path('h',q(6)+q(3))}});stack(F.U,l)});
-  /* 이어폰 플러그: 금속 4극 핀, 가는 원통에서 선까지 마디 없이 매끈하게 좁아지는 몸통 */
+  /* 이어폰 플러그 */
   const plug=()=>group('cord',()=>{
     const sleeve=()=>{const pr=[[73.4,2.75],[73.7,3.05],[74.2,3.2]];for(let i=0;i<=16;i++){const t=i/16,e=t*t*(3-2*t);pr.push([85+20*t,3.2-2.25*e])}
       const R=pr.map(([u,r])=>circ(J.at(u),F.V,F.W,r,40)),d=R.slice(1).map((q,i)=>D(hull(R[i].concat(q)))).join('');path('s',d,' style="stroke-width:2.6"');path('f',d,' style="stroke:var(--bg);stroke-width:.4"');if(deep(J.U)<0){path('p',D(R[0]))}path('l',[96.6,98.6].map(u=>{const t=(u-85)/20;return band(J,u,3.2-2.25*t*t*(3-2*t))}).join(''))};
     const l=[sleeve],from=T>.02?53.6:tug>.3?(deep(F.U)<0?Math.max(53.6,EXIT-tug):53.6):99;
-    /* [시작, 끝, 반지름, 끝 반지름, 검은 절연띠] */
     for(const[u,v,r0,r1,k]of[[72.2,73.4,1.95,1.95],[69,72.2,1.5,1.5],[68.1,69,1.5,1.5,1],[64.2,68.1,1.5,1.5],[63.3,64.2,1.5,1.5,1],[59.4,63.3,1.5,1.5],[58.5,59.4,1.5,1.5,1],[57.4,58.5,1.05,1.3],[55.6,57.4,1.5,1.05],[53.6,55.6,.45,1.5]])if(v>from+.05){const a=Math.max(u,from);l.unshift(()=>{if(k)H.push('<g class="dark">');barrel(J,a,v-a,r0+(r1-r0)*(a-u)/(v-u),r1);if(k)H.push('</g>')})}
     H.push('<g data-tug="1">');stack(J.U,l);if(tugT>=0){const R=mv(JACK,18.6);H.push(`<path d="${D([P(R.at(EXIT)),P(R.at(120))],'')}" style="fill:none;stroke:transparent;stroke-width:${f(13*S)};pointer-events:stroke"/>`)}H.push('</g>')});
   return[cap,plug]}
-/* 캡 끝의 쇠고리: 고리와 기둥을 한 획처럼 겹쳐 이음매 없이 잇습니다 */
 function ringOnly(G){const ring=D(oval(G.at(-99.5),G.U,G.V,5.1,4.3,0,2*PI,48).slice(1).map(P)),stem=D([P(G.at(-93.6)),P(G.at(-91.7))],''),t=Math.min(1.6,.5+.36*S),st=(c,d,w)=>path(c,d,` style="stroke-width:${f(w)};stroke-linejoin:round"`);group('cord',()=>{H.push('<g data-ring="1">');st('w1',ring,2.2*S+t);st('w1',stem,2.1*S+t);st('w2',ring,2.2*S-t);st('w2',stem,2.1*S-t);H.push('</g>')})}
-/* 네잎클로버 참: 원호로 그린 하트 잎 네 장. 1이 잎 하나의 길이 */
 const CLOVER=(()=>{const G=[-.31,.31],C=[-.245,.735],R=.29,n=24,a0=Math.atan2(G[1]-C[1],G[0]-C[0])+2*PI-Math.acos(R/Math.hypot(G[0]-C[0],G[1]-C[1])),a1=Math.acos(-C[0]/R),half=[G,...Array.from({length:n},(_,i)=>{const a=a0+(a1-a0)*i/(n-1);return[C[0]+cos(a)*R,C[1]+sin(a)*R]})],leaf=[...half,...half.slice(0,-1).reverse().map(([x,y])=>[-x,y])],o=[];
   for(let k=0;k<4;k++){const a=-k*PI/2,c=cos(a),d=sin(a);leaf.slice(0,-1).forEach(([x,y])=>o.push([x*c-y*d,x*d+y*c]))}return o})();
-/* 줄기: 끝은 도톰하고 둥글며, 잎 사이로 들어갈수록 점점 얇아져 뾰족하게 스밉니다. thick(t)는 그 자리의 반 굵기, side(t, k)는 가운데에서 k만큼 옆으로 간 자리 */
 const STALK=(()=>{const q=even(smooth([[-.17,.3,0],[-.34,.58,0],[-.43,.86,0],[-.41,1.1,0],[-.38,1.29,0],[-.53,1.46,0],[-.79,1.58,0]],10),40),at=t=>{const x=t*39,i=Math.min(38,Math.floor(x)),u=x-i;return[0,1].map(k=>q[i][k]+(q[i+1][k]-q[i][k])*u)};
   return{side:(t,k)=>{const a=at(Math.max(0,t-.03)),b=at(Math.min(1,t+.03)),c=at(t),l=Math.hypot(b[0]-a[0],b[1]-a[1]);return[c[0]+(b[1]-a[1])/l*k,c[1]-(b[0]-a[0])/l*k]}}})();
 const thick=t=>.004+.134*Math.pow(t,1.35);
 const STEM=(()=>{const W=thick(1),n=30,L=[],R=[];for(let i=0;i<=n;i++){const t=i/n;R.push(STALK.side(t,thick(t)));L.push(STALK.side(t,-thick(t)))}const e=STALK.side(1,0),d0=Math.atan2(R[n][1]-e[1],R[n][0]-e[0]),cap=Array.from({length:9},(_,i)=>{const a=d0+PI*(i+1)/10;return[e[0]+cos(a)*W,e[1]+sin(a)*W]});return[...R,...cap,...L.reverse()].reverse()})();
 const CR0=11.6;
-/* 두께 있는 덩어리: out은 윤곽, R은 크기, prof는 [높이, 안으로 들인 정도], dark면 속을 채웁니다 */
 function block(F,out,R,prof,dark,lw=.8){const pt=out.map(p=>p.map(x=>x*R)),n=pt.length,nor=pt.map((_,i)=>{const p=pt[(i+n-1)%n],q=pt[(i+1)%n],l=Math.hypot(q[0]-p[0],q[1]-p[1])||1;return[(q[1]-p[1])/l,-(q[0]-p[0])/l]}),L=prof.map(([w,d])=>pt.map((p,i)=>P(F.at(p[0]+nor[i][0]*d,p[1]+nor[i][1]*d,w)))),d=[];if(deep(F.W)<0)L.reverse();
   for(let k=1;k<L.length;k++)for(let i=0;i<n;i++){const j=(i+1)%n;d.push(D(hull([L[k-1][i],L[k-1][j],L[k][i],L[k][j]])))}
   const all=d.join(''),top=D(L[L.length-1]),vis=nor.map((m,i)=>deep(add(F.U.map(x=>x*-m[0]),F.V,-m[1]))>.2&&(!dark||Math.hypot(...out[i])>.56)),edge=(()=>{let e='';const s0=vis.indexOf(false);for(let k=0;k<n;k++){let i=(s0+k)%n;if(!vis[i])continue;const l=[];while(k<n&&vis[(s0+k)%n]){const c=(s0+k)%n,p=l[l.length-1];if(l.length&&nor[c][0]*nor[p][0]+nor[c][1]*nor[p][1]<.8){k--;break}l.push(c);k++}if(l.length>3)e+=D([...l.map(q=>L[L.length-2][q]),L[L.length-2][(l[l.length-1]+1)%n]],'')}return e})();
   if(dark){for(const q of[all,top])path('s',q,' style="fill:var(--ink);stroke-width:1.6"');if(lw)path('l',edge,` style="stroke:var(--bg);stroke-width:${f(lw)};stroke-linecap:round"`)}
   else{for(const q of[all,top])path('s',q,' style="stroke-width:2.6"');for(const q of[all,top])path('f',q,' style="stroke:var(--bg);stroke-width:.5"');path('l',edge)}
   return pt.map((p,i)=>[p,nor[i]])}
-/* 끈: 속을 비운 두 줄 선 */
 function cordline(q,w,join){const o=Math.min(1.2,.32+.2*S),m=q.map(P),d=D(m,''),e=join?D([[m[0][0]*2-m[1][0],m[0][1]*2-m[1][1]],...m],''):d,l=(c,x)=>path(c,c==='w2'?e:d,` style="stroke-width:${f(Math.max(.6,x))};stroke-linecap:round;stroke-linejoin:round"`);l('w1',w*S+o);l('w2',w*S-o)}
-/* 클로버 고리: 쇠고리에 묶은 끈, 별 모양 고리, 네잎클로버. 화면 아래로 곧게 떨어지고 돌리면 추처럼 흔들립니다 */
+/* 클로버 고리 */
 function charm(G){
   const b=[rot(X),rot(Y),rot(Z)],E=k=>b.map(v=>v[k]),ex=E(0),ey=E(1),ez=E(2),th=swing[0]*.55+(still?0:sin(clock*.9)*.012),down=add(ey.map(x=>-x*cos(th)),ex,sin(th)),over=add(ex.map(x=>x*cos(th)),ey,sin(th));
-  /* 매듭 자리: 쇠고리 바깥쪽 가운데 화면에서 더 낮은 곳 */
   const spot=[1,-1].map(g=>g*.72).map(h=>({h,c:G.at(-99.5-5.1*cos(h),4.3*sin(h))})).sort((p,q)=>P(q.c)[1]-P(p.c)[1])[0],out=unit(add(G.U.map(x=>-x*cos(spot.h)),G.V,sin(spot.h))),tan=unit(cross(G.W,out)),n=deep(G.W)>0?G.W:G.W.map(x=>-x),wrap=(t,a)=>add(add(add(spot.c,tan,t),out,cos(a)*1.75),n,sin(a)*1.75);
   const bar=add(wrap(0,.55),out,.55),o=add(add(bar,out,.9),down,1.2),at=(t,q=0,w=0)=>add(add(add(o,down,t),over,q),ez,w);
-  /* 두 가닥이 쇠고리를 감아 넘어오고, 가로로 감은 줄 밑을 지나 한 줄로 모입니다 */
   cordline([...smooth([bar,add(bar,out,.75),at(1.4)],6),at(12),at(20.6)],1.15);
   for(const g of[1,-1])cordline(smooth([wrap(g*.85,PI*.98),wrap(g*.85,PI*.75),wrap(g*.85,PI*.5),wrap(g*.8,PI*.28),add(bar,tan,g*.7)],5),1);
   cordline(smooth([add(wrap(-1.75,.25),out,-.1),add(bar,tan,-.95),bar,add(bar,tan,.95),add(wrap(1.75,.25),out,-.1)],5),1.05);
   const facing=(c,yaw,tip,roll)=>{const u=add(over.map(x=>x*cos(yaw)),ez,-sin(yaw)),w0=add(over.map(x=>x*sin(yaw)),ez,cos(yaw)),v0=down.map(x=>-x),v=add(v0.map(x=>x*cos(tip)),w0,-sin(tip)),w=add(v0.map(x=>x*sin(tip)),w0,cos(tip));return frame(c,add(u.map(x=>x*cos(roll)),v,sin(roll)),add(u.map(x=>-x*sin(roll)),v,cos(roll)),w)};
   const spin=dy+wy+swing[0]*.9,t=Math.min(1.35,.4+.3*S),band=(qs,w)=>{const d=qs.map(q=>D(q.map(P),'')),l=(c,q,x)=>path(c,q,` style="stroke-width:${f(Math.max(.6,x))};stroke-linejoin:round;stroke-linecap:round"`);for(const q of d)l('w1',q,w*S+t);for(const q of d)l('w2',q,w*S-t);const z=d[d.length-1];l('w1',z,w*S+t);l('w2',z,w*S-t)};
-  /* 별고리: 한쪽이 열린 별 테두리와 여닫는 철사, 아래로 도는 고리 */
   const A=facing(at(26.9),-.56+spin,.1,0),SR=3.5,v=Array.from({length:10},(_,i)=>{const a=PI/2+i*PI/5,q=i%2?.47:1;return[cos(a)*SR*q,sin(a)*SR*q]}),frameOf=[4,5,6,7,8,9,0,1,2].map(i=>v[i]);
   const gate=[v[2],[v[2][0]*.93,v[2][1]-.9],[v[4][0]-.28,v[4][1]+.6],v[4]].map(p=>A.at(p[0],p[1],.2));{const q=D(smooth(gate,4).map(P),'');path('w1',q,` style="stroke-width:${f(.32*S+t*.8)};stroke-linecap:round"`);path('w2',q,` style="stroke-width:${f(Math.max(.6,.32*S-t*.8))};stroke-linecap:round"`)}
   band((deep(A.W)>0?[-.3,0,.3]:[.3,0,-.3]).map(w=>frameOf.map(p=>A.at(p[0],p[1],w))),.52);
   const K=frame(A.at(0,-SR*.47-.2),A.V.map(x=>-x),A.U,A.W),ring=w=>oval(K.at(2.95,0,w),K.U,K.V,1.45,1.45,0,2*PI,36);
   band(deep(A.W)>0?[ring(-.12),ring(.12)]:[ring(.12),ring(-.12)],.42);barrel(K,0,1.2,.42);
   {const c=[[1.15,.95],[1.25,1.12],[1.9,1.12],[2.02,.95]].map(([u,r])=>circ(K.at(u),K.V.map(x=>x),K.W.map(x=>x*.62),r,28));path('p',D(hull(c.flat())));};
-  /* 끈과 별을 잇는 동그란 O링: 뒤쪽 반은 별 꼭지 뒤로, 앞쪽 반은 앞으로 */
   {const Q=facing(at(22.1),.5+spin*.35,.1,0),o=oval(Q.O,Q.U,Q.V,1.75,1.75,PI*.5,PI*2.5,40);band([o],.5);cordline([at(18.6),at(20.2,0,1),at(21.1,0,.8)],1.15,1)}
-  /* 도는 고리에서 클로버까지 */
   const bot=26.9+SR*.47+.2+4.4;cordline([at(bot-.75,0,.7),at(bot+.4,0,.7),at(bot+3,0,.5),at(bot+9.6)],.9);
   const fc=roll=>facing(at(bot+13.8,.5),-.76+spin,-.05+dp*.35,roll),F=add3(fc(2.17),-1.85),N=add3(fc(0),-1.85),front=deep(F.W)>0,lw=Math.max(.7,.26*S);
   const stem=()=>block(add3(N,front?1.9:1.2),STEM,CR0,[[.4,.15],[.7,0],[1.7,0],[2,.15]],1,0),leaves=()=>block(F,CLOVER,CR0,[[0,1],[.35,.4],[1.1,0],[2.6,0],[3.35,.4],[3.7,1]],1,lw);
   const lit=(p,x,z)=>path('l',D(p.map(a=>P(N.at(a[0]*CR0,a[1]*CR0,z))),''),` style="stroke:var(--bg);stroke-width:${f(x)};stroke-linecap:round"`),run=(t0,t1,k)=>Array.from({length:14},(_,i)=>STALK.side(t0+(t1-t0)*i/13,k));
-  /* 반짝임: 잎의 둥근 볼을 따라 휘는 초승달. 가운데가 도톰하고 양끝이 가늡니다 */
   const gloss=(x,y,r0,a0,a1,w,z)=>{const O=[],I=[];for(let i=0;i<=20;i++){const u=i/20,a=(a0+(a1-a0)*u)*PI/180,h=w*Math.pow(sin(PI*u),.7)/2;O.push([x+cos(a)*(r0+h),y+sin(a)*(r0+h)]);I.push([x+cos(a)*(r0-h),y+sin(a)*(r0-h)])}path('f',D([...O,...I.reverse()].map(([p,q])=>P(N.at(p*CR0,q*CR0,z)))))};
-  /* 점점 얇아지는 흰 선: q는 지나는 자리, w는 시작 굵기 */
   const taper=(q,w,z)=>{const n=q.length-1,O=[],I=[];q.forEach((p,i)=>{const a=q[Math.max(0,i-1)],b=q[Math.min(n,i+1)],l=Math.hypot(b[0]-a[0],b[1]-a[1])||1,u=i/n,h=w/2*Math.min(1,u*12+.35)*Math.pow(1-u,.6),x=(b[1]-a[1])/l*h,y=-(b[0]-a[0])/l*h;O.push([p[0]+x,p[1]+y]);I.push([p[0]-x,p[1]-y])});path('f',D([...O,...I.reverse()].map(([x,y])=>P(N.at(x*CR0,y*CR0,z)))))};
   const ray=(a,r0,r1)=>Array.from({length:10},(_,i)=>{const r=r0+(r1-r0)*i/9;return[cos(a)*r,sin(a)*r]}),HEART=2.17-PI/2;
-  if(front){leaves();stem();/* 줄기 등의 빛, 줄기와 윗잎 사이의 틈, 오른쪽 잎의 하트 골 */lit(run(.64,.97,.045),lw,3.95);
+  if(front){leaves();stem(); lit(run(.64,.97,.045),lw,3.95);
     taper(Array.from({length:26},(_,i)=>{const t=.5*(1-i/25);return STALK.side(t,thick(t)+.014)}),.042,3.95);taper(ray(HEART,.83,.42),.034,3.75);
     gloss(-.62,.448,.19,102,214,.042,3.75);gloss(-.743,-.185,.19,138,212,.034,3.75)}
   else{stem();leaves();gloss(.45,.62,.19,88,-22,.042,-.05);gloss(.743,.185,.19,42,-32,.034,-.05)}}
 const add3=(F,w)=>frame(F.at(0,0,w),F.U,F.V,F.W);
-/* 선 다발: 길쭉하게 여러 번 감아 겹친 고리들을 똑딱단추 달린 가죽 스트랩으로 감쌌습니다 */
-/* 세 바퀴만 느슨하게. [오른쪽 길이, 왼쪽 길이, 오른쪽 폭, 왼쪽 폭, 기울기, 오른쪽 처짐, 왼쪽 처짐] */
+/* 묶은 케이블 */
 const COILS=[[41,44,11,11,.05,0,1],[53,55,14.5,15,.03,2,4],[70,66,12.5,16.5,.09,6,13]].map(([LR,LL,wr,wl,tilt,sr,sl],i)=>{const o=[];
   for(let k=0;k<96;k++){const t=k*PI/48,ct=cos(t),st=sin(t),x0=(ct>0?LR:LL)*ct,m=.5+.5*Math.tanh(x0/10),w=wl+(wr-wl)*m,a=BEND+tilt,c=cos(a),q=sin(a),n=Math.abs(ct),g=Math.min(1,n/.8),e=.11+.89*g*g*(3-2*g),y=w*Math.sign(st)*Math.pow(Math.abs(st),.62)*e-(ct>0?sr:sl)*n*n;
     o.push([BUNCH[0]+x0*c-y*q,BUNCH[1]+x0*q+y*c,GROUND+.3+i*.7*(1-.5*g)+(1-g)*(.8+.5*sin(t+i*2))])}return o});
 function bundle(){const o=dialOff(),w=1.35,t=Math.min(1.25,.35+w*S*.1),up=deep(Z)>0;group('cord',()=>{
   const st=(c,d,x)=>path(c,d,` style="stroke-width:${f(Math.max(.6,x))};stroke-linejoin:round"`),L=()=>{for(const q of up?COILS:[...COILS].reverse()){const d=D(q.map(p=>P(add(p,o))));st('w1',d,w*S+t);st('w2',d,w*S-t)}};
-  /* 가죽 스트랩: 아래 겹 위에 선을 얹고, 위 겹이 넘어와 한쪽 끝에서 단추로 맞물립니다 */
   const F=frame(add(add(BUNCH,o),Z,1.2),[cos(BEND),sin(BEND),0],[-sin(BEND),cos(BEND),0],Z),HW=4.9,END=-16,wide=v=>{const k=HW-(v-END);return k>0?Math.sqrt(Math.max(.02,HW*HW-k*k)):HW};
   const slab=(q,th)=>{const n=q.length,nor=q.map((_,i)=>{const a=q[Math.max(0,i-1)],b=q[Math.min(n-1,i+1)],l=Math.hypot(b[0]-a[0],b[1]-a[1])||1;return[(a[1]-b[1])/l,(b[0]-a[0])/l]}),ed=(i,u,k)=>P(F.at(u,q[i][0]-nor[i][0]*th*k,q[i][1]-nor[i][1]*th*k)),R=q.map(([v],i)=>{const h=wide(v);return[ed(i,-h,0),ed(i,h,0),ed(i,h,1),ed(i,-h,1)]});
     const d=R.slice(1).map((c,i)=>D(hull(R[i].concat(c)))).join(''),line=(u,i)=>P(F.at(u,q[i][0]+nor[i][0]*.02,q[i][1]+nor[i][1]*.02)),fr=i=>deep(add(F.V.map(x=>x*nor[i][0]),Z,nor[i][1]))>0;
@@ -507,13 +494,10 @@ function bundle(){const o=dialOff(),w=1.35,t=Math.min(1.25,.35+w*S*.1),up=deep(Z
     return{nor,line:(u,i)=>P(F.at(u,q[i][0]+nor[i][0]*.05,q[i][1]+nor[i][1]*.05))}};
   const curve=p=>smooth(p.map(([v,z])=>[v,z,0]),6).flatMap((p,i)=>i?[[p[0],p[1]]]:[[p[0],p[1]],[p[0]+.05,p[1]],[p[0]+.16,p[1]]]),TOP=curve([[END,-1.1],[-14,-1],[-10.5,-.5],[-5.6,2.3],[0,3.9],[4.6,3],[7.4,.5],[7,-1.8],[4.4,-2.7]]),LOW=curve([[END,-2.3],[-12,-2.4],[-4,-2.6],[4.4,-2.7]]);
   const low=()=>{slab(LOW,.9)},flap=()=>{const g=slab(TOP,1.1);
-    /* 가장자리를 따라가는 가는 선 */
     const see=i=>deep(add(F.V.map(x=>x*g.nor[i][0]),Z,g.nor[i][1]))>.05,seq=[];for(let i=TOP.length-1;i>=0;i--)if(TOP[i][0]>=END+1&&see(i))seq.push(i);const inset=i=>{const k=HW-(TOP[i][0]-END);return k>0?Math.sqrt(Math.max(0,(HW-1)*(HW-1)-k*k)):HW-1};
     if(seq.length>2)path('h',D([...seq.map(i=>g.line(inset(i),i)),...seq.slice().reverse().map(i=>g.line(-inset(i),i))],''),' style="stroke-width:.6"');
-    /* 똑딱단추 */
     if(up){const K=frame(F.at(0,END+HW+.2,-.75),[0,0,1],F.U,F.V);barrel(K,0,.7,2.9);barrel(K,.7,.8,2.75,1.7);path('h',D(circ(K.at(1.5),F.U,F.V,1.05,20)))}};
   if(up){low();L();H.push('<g data-strap="1">');flap();H.push('</g>')}else{flap();L();low()}})}
-/* 갈래: 두 가닥을 납작하게 감싸다가 한 가닥으로 매끈하게 모이는 부분. 선은 양 끝면 한가운데로 이어집니다 */
 function forkBar(){
   const F=frame(add(FORK,forkAt()),[-1,0,0],Y,Z),st=[[-5.6,2.5,.95,.7],[-5.4,2.8,1.12,.7],[-5,3,1.22,.7],[-4.3,3.1,1.25,.7]];
   for(let i=0;i<=16;i++){const t=i/16,e=t*t*(3-2*t);st.push([-2.6+12*t,3.1-2.16*e,1.25-.31*e,.7+.3*e])}
@@ -523,7 +507,7 @@ function forkBar(){
     path('l',D(right?R[0]:R[n]));if(deep(Z)>0){const L=x=>smooth([[-4.8,1.5*x],[-4.5,2.05*x],[-3.6,2.3*x],...st.slice(4,14).map(([u,h])=>[u,(h-.8)*x])].map(([u,v])=>F.at(u,v,1.2)),2).map(P);path('h',D([...L(1),...L(-1).reverse()]),' style="stroke-width:.6"')}
     if(right)for(const r of ROPES.slice(0,2))cord([F.at(-5.6,r===ROPES[0]?1.4:-1.4,0),...r.p.slice(-4,-1).reverse()],r.w);else cord([F.at(9.4,0,0),...ROPES[2].p.slice(1,4)],ROPES[2].w);H.push('</g>')})}
 
-/* ===== 9. 한 장면 ===== */
+/* ===== 9. 화면에 그리기 ===== */
 function scene(){
   look();H=[];uid=0;const F=BODY,[cap,plug]=endRight(F),c=deep(Z)>0?1:-1;
   const G=mv(F,OFF.dial*PART.ends),up=deep(Z)>0,o=dialOff();
@@ -532,24 +516,22 @@ function scene(){
     {z:deep(F.O),fn:()=>stack(F.W,[()=>stack(F.V,[()=>group('case',()=>hullBody(F)),()=>keys(F)]),()=>board(F),()=>lcd(F),()=>panel(F)])},
     {z:deep(G.at(-74)),fn:()=>endLeft(F)},{z:deep(F.at(-21+OFF.cell*PART.cell)),fn:()=>cell(F)},{z:deep(F.at(64+OFF.cap*PART.ends)),fn:cap},{z:deep(JACK.at(104+jackOut())),fn:plug},
     {z:deep(add(FORK,forkAt())),fn:forkBar})}
-/* 분해하면 떠오르는 작도선: 부품 자리에 겹치는 점선 타원 세 개와, 왼쪽 끝 한 점에서 부챗살처럼 뻗는 선 세 줄.
-   원 밖은 실선, 원 안은 점선입니다. 부품을 따라 움직이고, 조립하면 사라집니다. 그림보다 뒤에 깔립니다.
-   원은 이어폰과 같은 평면에 누워 있어서, 돌리면 이어폰처럼 납작해졌다 펴집니다. GEO.r은 원의 크기 */
-/* 그림 뒤의 모눈종이. cell은 가장 작은 한 칸의 대략적인 크기(phone은 좁은 화면). 5칸마다 조금 진하게, 10칸마다 더 진하게 긋습니다.
-   칸이 가장자리에서 잘리지 않게 크기를 조금 맞춥니다. 선 색과 진하기는 #grid 스타일에 있습니다 */
+/* 분해했을 때의 점선 원과 뻗는 선 */
+/* ★ 모눈종이: 한 칸의 크기(px). cell 은 컴퓨터, phone 은 휴대폰. 선 색은 #grid 에 있습니다 */
 const GRID={cell:15,phone:10};
 function grid(){const g=$('grid'),W=g.clientWidth-2,H=g.clientHeight-2;if(W<50||H<50)return;const want=W<520?GRID.phone:GRID.cell;let b=[1e9];
   for(let n=Math.max(10,Math.floor(W/want*.82/5)*5);n<=W/want*1.2+5;n+=5){const c=W/n,m=Math.max(5,Math.floor(H/c/5)*5),e=(H-m*c)/H*4+Math.abs(c/want-1);if(e<b[0])b=[e,n,m,c]}
   const[,n,m,c]=b,x0=1,y0=1+(H-m*c)/2,x1=x0+n*c,y1=y0+m*c,q=['','',''],kind=i=>i%10===0?2:i%5===0?1:0;
   for(let i=1;i<n;i++)q[kind(i)]+=`M${f(x0+i*c)} ${f(y0)}V${f(y1)}`;for(let j=1;j<m;j++)q[kind(j)]+=`M${f(x0)} ${f(y0+j*c)}H${f(x1)}`;
   g.innerHTML=`<path class="g1" d="${q[0]}"/><path class="g5" d="${q[1]}"/><path class="g10" d="${q[2]}M${f(x0)} ${f(y0)}H${f(x1)}V${f(y1)}H${f(x0)}Z"/>`}
-/* 분해했을 때 부품, 번호 이름표, 오른쪽 목록에 마우스를 올리거나 메뉴를 고르면 그 부품을 포인트 색(--hot)으로 물들입니다. heat는 부품마다 물든 정도 */
+/* 마우스를 올린 부품 물들이기 */
 let hot=null,poll=0;const heat={};
 function warm(h){const m=k=>k&&MENU.find(o=>o.k===k),up=T>.5&&goal;
   if(++poll%3===0){hot=null;if(up&&mouse&&!drag&&!grab){for(const[x,y]of[[0,0],[-7,0],[7,0],[0,-7],[0,7]]){const t=document.elementFromPoint(mouse[0]+x,mouse[1]+y),g=t&&svg.contains(t)&&t.closest('[data-menu]'),p=t&&svg.contains(t)&&t.closest('g[data-k]');hot=g?m(g.dataset.menu).at:p?p.dataset.k:null;if(hot)break}}}
   const a=up?[hot,...[m(listed),m(cur)].filter(Boolean).map(o=>o.at)]:[];
   for(const k of['ear','lcd','keys','cord','case','panel','board','cell','neck','cap']){const go=a.includes(k)?1:0,v=heat[k]||0;heat[k]=still?go:Math.abs(go-v)<.01?go:v+(go-v)*(1-Math.exp(-h*(go?16:9)))}}
 let listed=null;
+/* ★ 가만히 있을 때 흔들림: yaw 좌우, pitch 앞뒤, rise 위아래 */
 const SWAY={yaw:.075,pitch:.042,rise:7};let calm=0;
 const GEO={r:98};let GP=[];
 function guides(k,cx,cy,W0,H0){const e=Math.min(1,T)*Math.min(1,T)*(3-2*Math.min(1,T));if(e<.02)return;
@@ -561,12 +543,10 @@ function guides(k,cx,cy,W0,H0){const e=Math.min(1,T)*Math.min(1,T)*(3-2*Math.min
   for(const c of C)off+=D(Array.from({length:96},(_,i)=>{const g=i*PI/48;return[c[0]+cos(g)*ax[0]+sin(g)*bx[0],c[1]+cos(g)*ax[1]+sin(g)*bx[1]]}));
   for(const q of[ears[1],mid,P(F.at(68+OFF.cap*PART.ends,0,0))]){const d=[q[0]-V[0],q[1]-V[1]],L=Math.hypot(...d)||1,u=[d[0]/L,d[1]/L],end=(u[0]>.05?Math.min((right-V[0])/u[0],L*4):L*1.6)*e,at=t=>`${f(V[0]+u[0]*t)} ${f(V[1]+u[1]*t)}`;
     for(let t=0;t<end;t+=5/k)GP.push([V[0]+u[0]*t,V[1]+u[1]*t]);
-    /* 타원과 만나는 구간을 모아 합칩니다 */
     const cut=C.map(c=>{const[x,y]=flat(c[0]-V[0],c[1]-V[1]),[p,g]=flat(...u),n=p*p+g*g,t=(x*p+y*g)/n,h=t*t-(x*x+y*y-1)/n;return h>0?[Math.max(0,t-Math.sqrt(h)),Math.min(end,t+Math.sqrt(h))]:null}).filter(c=>c&&c[1]>c[0]).sort((x,y)=>x[0]-y[0]);
     let t=0;for(const[x,y]of cut){if(x>t)on+=`M${at(t)}L${at(x)}`;if(y>t)off+=`M${at(Math.max(t,x))}L${at(y)}`;t=Math.max(t,y)}if(end>t)on+=`M${at(t)}L${at(end)}`}
   H.unshift(`<g data-geo="1" style="pointer-events:none;opacity:${f(e)}"><path class="geo" d="${on}"/><path class="geo" d="${off}" style="stroke-dasharray:9 7"/></g>`)}
-/* 분해하면 뜨는 이름표: 부품 위의 점, 점선, 번호, 메뉴 이름. 이름은 맨 위 MENU의 menu를 따릅니다.
-   그림을 돌리면 부품을 따라다니고, 그림이나 다른 이름표와 겹치지 않는 빈자리를 골라 앉습니다. 누르면 그 글이 열립니다 */
+/* 번호 이름표 */
 const TAGS={},TAG={cell:8,r:10,font:13};let CAP=null,FULL=new Map(),beatN=0;
 const SPOT={ear:()=>earFrame(1).at(26,-16,3),lcd:()=>BODY.at(39,2,OFF.lcd*PART.lcd+RB),keys:()=>BODY.at(34,TOPV+OFF.keys*PART.board+2,0),cord:()=>{const p=ROPES[2].p;return p[Math.round(p.length*.3)]},cell:()=>BODY.at(OFF.cell*PART.cell-2,-7.6,4),cap:()=>BODY.at(68+OFF.cap*PART.ends,-9,8),neck:()=>BODY.at(-78+OFF.dial*PART.ends,8,11)};
 function tags(v,W0,H0){const e=Math.max(0,Math.min(1,(T-.62)/.36));if(e<.02||!goal&&T<.75){for(const k in TAGS)delete TAGS[k];return}
@@ -592,11 +572,9 @@ function tags(v,W0,H0){const e=Math.max(0,Math.min(1,(T-.62)/.36));if(e<.02||!go
     const end=Math.max(0,1-(TAG.r+2)/L);
     out+=`<g class="tag${cur===o.k?' now':''}" data-menu="${o.k}"><rect ${at(b[0]-4,b[1]-4)} width="${f((b[2]-b[0]+8)/s)}" height="${f((b[3]-b[1]+8)/s)}"/><path d="M${k(ax,ay)}L${k(ax+dx*end,ay+dy*end)}"/><circle class="pin" cx="${f(p[0])}" cy="${f(p[1])}" r="${f(2.2/s)}"/><circle class="no" cx="${f(v[1]+x/s)}" cy="${f(v[2]+y/s)}" r="${f(R)}"/><text class="num" ${at(x,y+4.2)} font-size="${f(12/s)}" text-anchor="middle">${n+1}</text><text ${at(x+(l?-1:1)*(TAG.r+6),y+4.7)} font-size="${f(TAG.font/s)}" text-anchor="${l?'end':'start'}">${named(o)}</text></g>`});
   beatN++;H.push(`<g style="opacity:${f(e)}">${out}</g>`)}
-/* 플러그 뒤로 나온 선은 몸통 방향 그대로 뻗었다가 천천히 휘어집니다 */
 const tailed=p=>{const n=p.length,j=k=>JACK.at(122.4+jackOut()+k),a=p.slice(0,n-9),e=p[n-1],m=(i,q,t)=>add(p[i],add(q,p[i],-1),t),A=p[n-9],B=e,d=Math.hypot(...add(B,A,-1)),dir=unit(add(p[n-9],p[n-12],-1)),C1=add(A,dir,d*.42),C2=j(d*.42),o=[];
   for(let i=0;i<=22;i++){const t=i/22,u=1-t;o.push([0,1,2].map(c=>u*u*u*A[c]+3*u*u*t*C1[c]+3*u*t*t*C2[c]+t*t*t*B[c]))}return[...smooth([...a,A],2).slice(0,-1),...o]};
 const mix3=(a,b)=>add(a,b).map(x=>x/2);
-/* 그림의 기본 크기: 격자 너비와 높이의 몇 배까지 채울지. 앞은 조립했을 때, 뒤는 분해했을 때 */
 const FIT=(a,b)=>a+(b-a)*Math.min(1,T);
 let framed='';let view=null,zoom=1,pan=[0,0],follow=.2,float=0,aim=null,homing=0;
 function draw(now){
@@ -608,7 +586,6 @@ function draw(now){
   svg.innerHTML=H.join('');
 }
 
-/* 마우스가 가리키는 곳을 중심으로 확대합니다 */
 function zoomAt(x,y,z){if(!view)return;homing=0;const b=svg.getBoundingClientRect(),o=zoom,mx=x-b.left-b.width/2,my=y-b.top-b.height/2;zoom=Math.max(1,Math.min(8,z));const d=1/(view[0]*o)-1/(view[0]*zoom);pan=zoom===1?[0,0]:[pan[0]+mx*d,pan[1]+my*d]}
 const unzoom=()=>{aim=null;homing=1};
 svg.addEventListener('wheel',e=>{const z=aim?aim.z:zoom;if(e.deltaY>0&&z===1)return;e.preventDefault();aim={x:e.clientX,y:e.clientY,z:Math.max(1,Math.min(8,z*Math.exp(-e.deltaY*(e.deltaMode?.05:.0018))))}},{passive:false});
@@ -619,7 +596,6 @@ const spring=(x,v,go,k,z,h)=>{const n=Math.max(1,Math.ceil(h*120)),e=h/n;for(let
 function tick(t){requestAnimationFrame(tick);const dt=Math.min(60,t-last),rest=!drag&&!grab&&!pinch&&!aim&&!homing&&Object.values(PART).every(x=>x===goal)&&Math.abs(gy-dy)+Math.abs(gp-dp)<.002&&shake<6&&tugT<0&&!tug&&!waving();
   if(dt<Math.min(55,Math.max(12,cost*(rest?1.6:1.25))))return;const b=svg.getBoundingClientRect();if(b.bottom<-80||b.top>innerHeight+80)return;last=t;const h=dt/1000,go=q=>still?1:1-Math.exp(-h*q);
   if(!still)clock+=h;follow=go(5);
-  /* 분해할 때는 앞판부터, 조립할 때는 전지부터 차례로 */
   const K=goal?{panel:58,lcd:48,board:40,cell:32,ends:42,ear:44}:{panel:38,lcd:48,board:58,cell:72,ends:50,ear:46};
   for(const k in PART){if(still)PART[k]=goal;else{[PART[k],PV[k]]=spring(PART[k],PV[k],goal,K[k],.7,h);if(PART[k]<0){PART[k]=0;PV[k]*=-.2}}}
   T=Math.min(1,Math.max(...Object.values(PART)));if(!goal&&T<.002)T=0;
@@ -627,28 +603,24 @@ function tick(t){requestAnimationFrame(tick);const dt=Math.min(60,t-last),rest=!
   const q=go(drag?20:5.5);dy+=(gy-dy)*q;dp+=(gp-dp)*q;
   if(aim){const z=zoom*Math.pow(aim.z/zoom,go(14)),end=Math.abs(z/aim.z-1)<.002;zoomAt(aim.x,aim.y,end?aim.z:z);if(end)aim=null}
   if(homing){const g=go(8);zoom+=(1-zoom)*g;pan=pan.map(x=>x*(1-g));if(Math.abs(zoom-1)+Math.abs(pan[0])+Math.abs(pan[1])<.01){zoom=1;pan=[0,0];homing=0}}
-  /* 가만히 있을 때의 흔들림. yaw는 좌우, pitch는 앞뒤로 도는 정도(라디안), rise는 위아래로 떠다니는 폭(px), pace는 빠르기.
-     분해했거나 창을 열어 두면 줄여서 글과 이름표를 읽기 쉽게 합니다. 가만히 있는 동안은 화면을 다시 맞추지 않습니다 */
   calm=rest&&float>.05?calm+h:0;float+=((still?0:(zoom>1.15?.45:1)*(cur&&cur!=='play'?.22:1-.45*T))-float)*go(1.6);
   {const c=clock*.62;wy=(sin(c)+.28*sin(c*1.7+2))*SWAY.yaw*float;wp=(sin(c*.78+1.2)+.25*sin(c*1.9))*SWAY.pitch*float;bob=sin(c*1.25+.6)*SWAY.rise/S*float}
   warm(h);look();dither(h);hesitate(h);sway(h);const c=performance.now();draw(still);cost=cost*.8+(performance.now()-c)*.2}
 
-/* ===== 10. 누르기 ===== */
-/* 목록 글씨: 옛날 비디오 메뉴처럼 가로 5, 세로 7칸 글자를 두 배로 키우고 대각선 모서리를 반 칸씩 채웁니다.
-   영문 대문자, 숫자, / . - & : ! ? + 만 있습니다. 다른 글자가 섞이면 일반 도트 글씨로 나옵니다 */
+/* ===== 10. 메뉴, 음악, 새 창 ===== */
+/* LIST 글씨. 영문, 숫자, / . - & : ! ? + 만 됩니다. 다른 글자가 섞이면 일반 도트 글씨로 나옵니다 */
 const VCR={'A':'ehhvhhh','B':'uhhuhhu','C':'ehggghe','D':'sihhhis','E':'vgguggv','F':'vgguggg','G':'ehgnhhf','H':'hhhvhhh','I':'e44444e','J':'72222ic','K':'hikokih','L':'ggggggv','M':'hrllhhh','N':'hhpljhh','O':'ehhhhhe','P':'uhhuggg','Q':'ehhhlid','R':'uhhukih','S':'fgge11u','T':'v444444','U':'hhhhhhe','V':'hhhhha4','W':'hhhllla','X':'hha4ahh','Y':'hhha444','Z':'v1248gv','0':'ehjlphe','1':'4c4444e','2':'eh1248v','3':'v2421he','4':'26aiv22','5':'vgu11he','6':'68guhhe','7':'v124888','8':'ehhehhe','9':'ehhf12c','/':'11248gg','.':'00000cc','-':'000v000','&':'cik8lid',':':'0cc0cc0','!':'4444004','?':'eh12404','+':'044v440'};
 function vcr(t){t=t.toUpperCase();if([...t].some(c=>c!==' '&&!VCR[c]))return pixel(t,250,1);let d='';
   [...t].forEach((c,n)=>{if(c===' ')return;if(c==='/'){for(let k=0;k<7;k++)d+=`M${n*12+8-k} ${k*2}h2v2h-2z`;return}const g=[...VCR[c]].map(h=>parseInt(h,32)),on=(x,y)=>x>=0&&x<5&&y>=0&&y<7&&g[y]>>(4-x)&1,X=n*12;
     for(let y=0;y<7;y++)for(let x=0;x<5;x++){if(on(x,y)){d+=`M${X+x*2} ${y*2}h2v2h-2z`;continue}
       for(const[a,b]of[[-1,-1],[1,-1],[-1,1],[1,1]])if(on(x+a,y)&&on(x,y+b)&&!on(x+a,y+b))d+=`M${X+x*2+(a>0)} ${y*2+(b>0)}h1v1h-1z`}});
   const w=t.length*12-2;return `<svg viewBox="0 0 ${w} 14" width="${w}" height="14" shape-rendering="crispEdges" aria-hidden="true"><path d="${d}"/></svg>`}
-/* 타자 치는 문구. 한 글자씩 불규칙한 간격으로 찍고, 다 치면 커서만 깜빡이다가 pause(밀리초) 뒤에 지우고 다시 칩니다.
-   한 번만 치게 하려면 pause를 0으로 하세요 */
+/* ★ 타자 속도와 모양
+   size 점 크기, gap 글자 사이, space 띄어쓰기, fat 굵기
+   min, more 치는 간격(밀리초), pause 다 친 뒤 쉬는 시간(0이면 한 번만), erase 지우는 간격 */
 const TYPING={size:2,gap:2.5,space:7,fat:.5,min:75,more:120,pause:9000,erase:28};
-/* size는 점 하나의 크기(px), gap은 글자 사이, space는 띄어쓰기, fat은 더 굵게 하는 정도(점 단위). 글자마다 실제 폭을 재서 간격을 고르게 맞춥니다 */
 function sign(t){if([...t].some(c=>c!==' '&&!GLYPH[c]))return null;const o=TYPING,ends=[0];let x=0,d='';
   for(const c of t){if(c===' '){x+=o.space-o.gap;ends.push(x);continue}
-    /* W와 M은 따로 그립니다: 기둥 셋 사이에 네모 둘. W는 네모가 아래, M은 위 */
     if(c==='W'||c==='M'){const u=2+o.fat,H=[...Array(16).keys()].filter(y=>parseInt(GLYPH.H.slice(y*2,y*2+2),16)),y0=H[0],h=H.length+o.fat,up=c==='M';
       for(let i=0;i<5;i++)d+=i%2?`M${x+i*u} ${up?y0:y0+h-u}h${u}v${u}h-${u}z`:`M${x+i*u} ${up?y0+u:y0}h${u}v${h-u}h-${u}z`;x+=5*u;ends.push(x);x+=o.gap;continue}
     const g=GLYPH[c],w=g.length/4,wide='mwMW'.includes(c)?1.5:1,rows=Array.from({length:16},(_,y)=>parseInt(g.slice(y*w/4,(y+1)*w/4),16)),on=(i,y)=>rows[y]>>(w-1-i)&1;let a=w,b=0;
@@ -667,9 +639,8 @@ function typing(){const box=$('say').firstChild,art=sign(SAY),all=[...SAY];if(ar
     else{busy(true);const c=all[n-1];wait=TYPING.min+Math.random()*TYPING.more+(c===' '?170:0)+(Math.random()<.12?160:0)}
     setTimeout(step,wait)};
   show(0);setTimeout(step,900)}
-/* 메뉴에 보이는 이름: MENU의 win(영문). 비워 두면 menu(한글)를 씁니다 */
 function named(o){return o.win||o.menu}
-/* 재생목록 글씨: 한 점이 화면 점에 딱 맞게 떨어지도록 도트로 찍습니다. bold는 굵게 */
+/* 도트 글씨 그리기 */
 function pixel(t,W,bold){if([...t].some(c=>c!==' '&&!GLYPH[c]))return t;
   const lines=[''];for(const w of t.split(' ')){const n=lines[lines.length-1],q=n?n+' '+w:w;if(n&&typeW(q)>W)lines.push(w);else lines[lines.length-1]=q}
   const w=Math.max(...lines.map(typeW))+2,h=lines.length*18;let d='';
@@ -678,22 +649,25 @@ function pixel(t,W,bold){if([...t].some(c=>c!==' '&&!GLYPH[c]))return t;
 const songs=()=>{const w=($('panel').clientWidth||300)-144;return'<ol class="songs">'+TRACKS.map(([t,n,who,url],i)=>`<li${i===track?' class="now"':''}><button type="button" data-song="${i}" aria-current="${i===track}" aria-label="${t}, ${who}, ${mmss(n)}">${pixel(t,w,1)}<small>${pixel(who,w)}</small></button><a href="${url}" target="_blank" rel="noopener" aria-label="${t} 영상 보기">${pixel(mmss(n),90)}${pixel('듣기',90)}</a></li>`).join('')+'</ol>'};
 function list(){if(cur==='play'){const a=document.activeElement&&document.activeElement.dataset.song;$('body').innerHTML=songs();if(a)$('body').querySelector(`[data-song="${a}"]`).focus()}}
 const au=new Audio();let real=0,first=1;au.preload='metadata';
-function cue(){time=0;real=0;au.volume=vol/8;au.src=TRACKS[track][4]||'music/none.mp3'}
-// 켜자마자 재생. 브라우저가 막으면 화면을 처음 누를 때 시작
+/* 아이폰에서도 볼륨이 맞게 나오도록 하는 부분 */
+let ctx=null,amp=null;const deaf=(au.volume=.5,au.volume!==.5);
+function loud(){au.volume=vol/8;if(amp)amp.gain.value=vol/8}
+function wire(){const C=window.AudioContext||window.webkitAudioContext;if(!deaf||!C)return;try{ctx=ctx||new C();if(ctx.state!=='running')ctx.resume().then(join,()=>{});else join()}catch(e){}}
+function join(){if(amp||ctx.state!=='running')return;amp=ctx.createGain();amp.gain.value=vol/8;ctx.createMediaElementSource(au).connect(amp);amp.connect(ctx.destination)}
+function cue(){time=0;real=0;loud();au.src=TRACKS[track][4]||'music/none.mp3'}
+/* 켜자마자 재생. 브라우저가 막으면 화면을 처음 누를 때 시작합니다 */
 let armed=0,woke=-1e9;const go=()=>au.play().then(()=>{armed=0},e=>{if(real&&e.name==='NotAllowedError'){mark(0);armed=1}});
-for(const k of['pointerup','keydown'])addEventListener(k,()=>{if(!armed)return;armed=0;woke=performance.now();mark(1);go()},true);
+for(const k of['pointerup','touchend','click','keydown'])addEventListener(k,()=>{wire();if(!armed)return;woke=performance.now();mark(1);go()},true);
 au.onloadedmetadata=()=>{real=1;if(au.duration>1&&isFinite(au.duration))TRACKS[track][1]=Math.round(au.duration);if(first)mark(1);if(playing)go();first=0;list()};
 au.onerror=()=>{real=0;first=0};au.onended=()=>{playing=1;skip(1)};au.onplay=()=>{if(!playing)mark(1)};au.onpause=()=>{if(real&&!au.ended)mark(0)};
 function skip(d){first=0;track=(track+d+TRACKS.length)%TRACKS.length;cue();list()}
 $('body').addEventListener('click',e=>{const b=e.target.closest('[data-song]');if(!b)return;first=0;track=+b.dataset.song;mark(1);cue();list()});
 function mark(v){playing=v}
 function play(v){first=0;mark(v);if(real)v?go():au.pause()}
-function act(k){if(k in press)press[k]=1;if(k==='play'){if(performance.now()-woke>500)play(playing?0:1)}else if(k==='next')skip(1);else if(k==='prev'){if(time>4){time=0;if(real)au.currentTime=0}else skip(-1)}else{const d=k==='down'?-1:1;vol=Math.max(0,Math.min(8,vol+d));au.volume=vol/8;spinGo+=d*.45}}
-/* 새 창: 이어폰, 화면, 케이블을 누르면 뜹니다. 파란 제목 줄을 잡고 끌면 옮겨집니다 */
+function act(k){if(k in press)press[k]=1;if(k==='play'){if(performance.now()-woke>500)play(playing?0:1)}else if(k==='next')skip(1);else if(k==='prev'){if(time>4){time=0;if(real)au.currentTime=0}else skip(-1)}else{const d=k==='down'?-1:1;vol=Math.max(0,Math.min(8,vol+d));loud();spinGo+=d*.45}}
+/* 새 창: 열기, 자리 잡기, 끌어서 옮기기 */
 let grip=null,back=null,due=0,spot=null,moved=0,fix=0;const win=$('win'),place=(x,y)=>{win.style.left=Math.round(Math.max(4,Math.min(innerWidth-win.offsetWidth-4,x)))+'px';win.style.top=Math.round(Math.max(4,Math.min(innerHeight-Math.min(win.offsetHeight,60)-4,y)))+'px'};
-/* 창은 번호 이름표 바로 아래에 뜹니다. 아직 조립된 상태면 부품이 다 퍼져서 이름표가 자리 잡은 다음에 띄웁니다 */
 const mark1=k=>{const t=svg.querySelector(`[data-menu="${k}"] .no`),r=t&&t.getBoundingClientRect();return r&&r.top>0&&r.bottom<innerHeight-60&&r.left>0&&r.right<innerWidth?r:null};
-/* 창 자리: 이름표 아래, 자리가 없으면 위. 브라우저 창 크기를 바꾸면 다시 맞춰 앉고, 직접 끌어 옮긴 창은 그 자리에 둡니다 */
 function seat(k){const b=svg.getBoundingClientRect(),r=mark1(k),w=win.offsetWidth,h=win.offsetHeight;if(r){const y=r.bottom+22;place(Math.min(r.left+r.width/2-w*.34,b.right-w-6),y+h>innerHeight-8&&r.top-h-22>4?r.top-h-22:Math.min(y,innerHeight-h-8))}else if(innerWidth<=860)place((innerWidth-w)/2,innerHeight-h-14);else place(b.left+(b.width-w)/2,(innerHeight-h)/2);}
 function popup(o,i,n=0){clearTimeout(due);if(o){const b=svg.getBoundingClientRect(),seen=b.top<innerHeight*.6&&b.bottom>120;const a=n?mark1(o.k):null,moving=n&&!(a&&spot&&Math.hypot(a.left-spot.left,a.top-spot.top)<2.2);spot=a;if(seen&&(T<.985||moving)&&!still&&n<36){if(n===0&&!win.hidden)win.hidden=true;due=setTimeout(()=>popup(o,i,n+1),70);return}}
   const was=!win.hidden;win.hidden=!o;if(!o){if(was&&win.contains(document.activeElement)&&back)back.focus({preventScroll:true});return}
@@ -707,10 +681,9 @@ function open(k){cur=k;const i=MENU.findIndex(o=>o.k===k),o=MENU[i];
   const l=k==='play',w=o&&!l;$('ttl').innerHTML=l?`<span>${pixel(named(o),200,1)}</span>`:'';$('ttl').setAttribute('aria-label',l?named(o):'');$('body').innerHTML=l?songs():'';$('note').hidden=!l;$('now').style.display=l?'none':'';mini();popup(w?o:null,i);
   if(o&&!goal)boom(1);for(const b of document.querySelectorAll('#list button'))b.setAttribute('aria-pressed',b.dataset.k===k);
 }
-/* ===== 11. 부품 목록 아래의 작은 기판: 액정, 단추 세 개, 투명 케이스 ===== */
+/* ===== 11. 작은 MP3 ===== */
 const MINI={0:'69996',1:'26227',2:'e168f',3:'e161e',M:['10001','11011','10101','10001','10001'],P:'e9e88',N:'9db99',O:'69996',R:'e9ea9',A:'69f99',L:'8888f'};
 const dot=(x,y,w=1,h=1)=>`M${f(x)} ${f(y)}h${w-.1}v${h-.1}h${.1-w}z`;
-/* 글자를 한 점씩 찍습니다. x 자리에서 시작해 왼쪽 끝과 오른쪽 끝을 넘으면 자릅니다 */
 function type(t,x,y,W){let d='';for(const c of t){const g=GLYPH[c],w=g?g.length/4:8;if(g&&x>-w&&x<W)for(let r=0;r<16;r++){const v=parseInt(g.slice(r*w/4,(r+1)*w/4),16);for(let i=0;i<w;i++)if(v>>(w-1-i)&1&&x+i>=0&&x+i<W)d+=dot(x+i,y+r)}x+=w}return d}
 const typeW=t=>[...t].reduce((n,c)=>n+(GLYPH[c]?GLYPH[c].length/4:8),0);
 function small(t,x,y){let d='';for(const c of t){const g=[...MINI[c]].map(v=>v.length>1?v:parseInt(v,16).toString(2).padStart(4,'0'));g.forEach((q,r)=>[...q].forEach((v,i)=>{if(+v)d+=dot(x+i,y+r)}));x+=g[0].length+1}return d}
@@ -727,29 +700,21 @@ function mini(){if(cur==='play')return;const n=$('now'),W=Math.max(120,Math.floo
   n.setAttribute('viewBox',`0 0 ${W} ${Hh}`);n.innerHTML=`<path d="${d}"/>`;$('go').setAttribute('aria-label',playing?'일시정지':'재생')}
 let beat=performance.now();
 setInterval(()=>{const t=performance.now(),h=Math.min(1,(t-beat)/1000);beat=t;if(real)time=au.currentTime;if(still){if(real)mini();return}if(playing){if(!real){time+=h;if(time>=TRACKS[track][1])skip(1)}if(wait>0)wait--;else if(cur!=='play'){const w=typeW(`${TRACKS[track][0]} - ${TRACKS[track][2]}`)+26;roll+=2;if(roll>=w){roll=0;wait=10}}}if(!document.hidden)mini()},125);
-/* 기판 그림: 상자 크기에 맞춰 다시 그립니다. 내용이 길어지면 옆 부품이 더 늘어섭니다 */
 function pcb(){const w=$('panel').clientWidth,h=$('panel').clientHeight,g=$('lcd'),l=g.offsetLeft,rt=l+g.offsetWidth,tp=g.offsetTop,bt=tp+g.offsetHeight,dk=$('deck').offsetTop,db=dk+$('deck').offsetHeight,o=[];if(!w)return;
   const rr=(c,x,y,a,b,r)=>o.push(`<rect class="${c}" x="${f(x)}" y="${f(y)}" width="${f(a)}" height="${f(b)}" rx="${r}"/>`),ln=(c,d)=>o.push(`<path class="${c}" d="${d}"/>`),ci=(c,x,y,r)=>o.push(`<circle class="${c}" cx="${f(x)}" cy="${f(y)}" r="${r}"/>`);
-  /* 위로 나온 단자 두 개 */
   for(const x of[w*.62,w*.79]){rr('b',x+3,2,22,12,4)}
   rr('b',1,8,w-2,h-9,17);rr('n',5,12,w-10,h-17,13);
   const B=[11,18,w-11,h-11];ln('n',`M27 18H${w-27}V25Q${w-27} 34 ${w-18} 34H${B[2]}V${h-34}H${w-18}Q${w-27} ${h-34} ${w-27} ${h-25}V${B[3]}H27V${h-25}Q27 ${h-34} 18 ${h-34}H11V34H18Q27 34 27 25Z`);
   for(const x of[w*.62,w*.79]){rr('b',x,11,28,15,2);rr('n',x+5,15,18,11,1);ln('t',`M${x+6} 26v3M${x+11} 26v3M${x+17} 26v3M${x+22} 26v3`)}
   rr('n',w*.4,14,w*.15,7,1);
-  /* 나사 */
   for(const x of[18,w-18])for(const y of[25,h-25]){ci('b',x,y,7);ci('n',x,y,5);ln('m',`M${x-2.7} ${y}h5.4M${x} ${y-2.7}v5.4`)}
   const chip=(x,y,a,b,n)=>{let d='';for(let i=0;i<n;i++){const u=y+b*(i+.5)/n;d+=`M${f(x-2.6)} ${f(u)}h2.6M${f(x+a)} ${f(u)}h2.6`}ln('n',d);rr('k',x,y,a,b,1)},res=(x,y,v)=>{const a=v?4:8,b=v?8:4;rr('b',x,y,a,b,.8);ln('n',v?`M${x} ${y+2}h4M${x} ${y+6}h4`:`M${x+2} ${y}v4M${x+6} ${y}v4`)},via=(x,y)=>{ci('n',x,y,1.5)};
   const L0=13,L1=l-3,R0=rt+4,R1=w-13,low=h-38;
-  /* 배선 */
   let d='';for(let i=0;i<3;i++)d+=`M${f(L1-1)} ${f(tp+14+i*3)}h-4l-3 3V${f(tp+38+i*3)}`;d+=`M${R0} ${tp+18}h3l4 4v18l3 3M${R0} ${tp+22}h1l3 3v20`;d+=`M${l+8} ${bt+1}v${f((dk-bt)*.5)}l3 3h26M${rt-40} ${bt+1}v4l3 3h22`;ln('t',d);
-  /* 왼쪽: 단자와 칩 */
   chip(13,39,15,15,3);rr('b',8,61,17,22,2);ln('n','M8 65h7v4H8M8 75h7v4H8');ln('t','M25 64h4M25 68h4M25 72h4M25 76h4M25 80h4');
   let y=90;for(let k=0;y<low-10;k++,y+=16){if(k%3===2)chip(17,y,9,9,2);else{res(15,y,1);res(22,y,1);if(k%2)via(31,y+4)}}
-  /* 오른쪽: 저항과 작은 칩 */
   res(R0+3,38);res(R1-6,45,1);via(R0+4,49);chip(R0+7,57,11,12,3);y=75;for(let k=0;y<low-10;k++,y+=16){if(k%3===1)chip(R0+7,y,11,11,3);else{res(R0+3,y,1);res(R0+10,y,1);res(R0+17,y,1)}}
-  /* 액정과 단추 사이 */
   const my=(bt+dk)/2-2;chip(l+w*.12,my-1,22,6,1);rr('b',l+w*.32,my-1,22,6,3);res(l+w*.45,my);ci('b',rt-22,my+2,4);
-  /* 액정 테두리, 단추 틀 */
   rr('b',l-3.5,tp-3.5,rt-l+7,bt-tp+7,8);rr('b',l,tp,rt-l,bt-tp,5);
   rr('b',l-3.5,dk-3.5,rt-l+7,db-dk+7,12);
   $('pcb').setAttribute('viewBox',`0 0 ${w} ${h}`);$('pcb').innerHTML=o.join('')}
@@ -762,18 +727,16 @@ $('list').addEventListener('click',e=>{const b=e.target.closest('button');if(b)o
 const step=d=>open(MENU[(MENU.findIndex(o=>o.k===cur)+d+MENU.length)%MENU.length].k);
 $('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);$('shut').onclick=()=>open(null);
 addEventListener('keydown',e=>{if(e.key==='Escape')cur?open(null):boom(0)});
-/* 휠을 누른 채 끌면 화면이 이동합니다 */
+/* 마우스: 돌리기, 확대, 이동, 두 번 누르면 처음 각도 */
 let grab=null;svg.addEventListener('mousedown',e=>{if(e.button===1)e.preventDefault()});svg.addEventListener('auxclick',e=>e.preventDefault());
-const pts=new Map();let pinch=null;
+const pts=new Map();let pinch=null;svg.addEventListener('touchmove',e=>{if(e.touches.length>1&&e.cancelable)e.preventDefault()},{passive:false});
 const span=()=>{const[a,b]=[...pts.values()];return{d:Math.hypot(a[0]-b[0],a[1]-b[1])||1,x:(a[0]+b[0])/2,y:(a[1]+b[1])/2}};
 for(const n of['pointerup','pointercancel'])addEventListener(n,e=>{pts.delete(e.pointerId);if(pts.size<2)pinch=null},true);
 svg.addEventListener('pointerdown',e=>{if(e.button===1){e.preventDefault();homing=0;aim=null;grab={x:e.clientX,y:e.clientY,p:pan.slice()};svg.setPointerCapture(e.pointerId);svg.style.cursor='move';return}if(e.pointerType==='mouse'&&e.button)return;pts.set(e.pointerId,[e.clientX,e.clientY]);if(pts.size===2){drag=null;pinch={d:span().d,z:zoom};return}drag={x:e.clientX,y:e.clientY,a:gy=dy,b:gp=dp,mv:0,t:e.timeStamp,vx:0,vy:0};if(e.pointerType==='mouse')svg.setPointerCapture(e.pointerId)});
 svg.addEventListener('pointermove',e=>{if(grab){pan=[grab.p[0]-(e.clientX-grab.x)/S,grab.p[1]-(e.clientY-grab.y)/S];return}if(pts.has(e.pointerId))pts.set(e.pointerId,[e.clientX,e.clientY]);if(pinch&&pts.size===2){const s=span();zoomAt(s.x,s.y,pinch.z*s.d/pinch.d);return}if(!drag)return;const x=e.clientX-drag.x,y=e.clientY-drag.y;if(Math.abs(x)+Math.abs(y)>5)drag.mv=1;if(drag.mv){const a=gy,b=gp,s=Math.max(4,e.timeStamp-drag.t)/1000,m=Math.min(1,s*22);drag.t=e.timeStamp;gy=drag.a+x*.008;if(e.pointerType==='mouse')gp=Math.max(-1.1,Math.min(1.7,drag.b+y*.006));drag.vx+=((gy-a)/s-drag.vx)*m;drag.vy+=((gp-b)/s-drag.vy)*m}});
 for(const n of['pointerup','pointercancel'])addEventListener(n,()=>{if(grab){grab=null;svg.style.cursor=''}},true);
-/* 놓으면 돌리던 힘만큼 조금 더 돌다가 멈춥니다 */
 const fling=(d,t)=>{if(still||!d.mv||t-d.t>90)return;const c=v=>Math.max(-7,Math.min(7,v));gy+=c(d.vx)*.2;gp=Math.max(-1.1,Math.min(1.7,gp+c(d.vy)*.16))};
 
-/* 그림이나 빈 바탕을 두 번 누르면 조립된 처음 각도로 돌아옵니다. 한 번 누르기(분해)는 두 번째 누름이 없는지 잠깐 기다렸다가 합니다 */
 let tap=null,later=0;
 svg.addEventListener('pointerup',e=>{const d=drag;drag=null;if(!d)return;if(d.mv){tap=null;fling(d,e.timeStamp);return}const t=document.elementFromPoint(e.clientX,e.clientY),tg=t&&svg.contains(t)&&t.closest('[data-menu]'),a=t&&svg.contains(t)&&t.closest('[data-act]'),pk=goal&&T>.6&&t&&svg.contains(t)&&t.closest('g[data-k]'),lk=pk&&MENU.find(o=>o.at===pk.dataset.k);if(tg||lk){tap=null;clearTimeout(later);const k=tg?tg.dataset.menu:lk.k;open(cur===k?null:k);if(cur==='play')$('panel').scrollIntoView({block:'nearest',behavior:still?'auto':'smooth'});return}if(a){tap=null;act(a.dataset.act);return}if(tap&&e.timeStamp-tap.t<320&&Math.hypot(e.clientX-tap.x,e.clientY-tap.y)<24){tap=null;clearTimeout(later);if(goal)boom(0);gy=gp=0;unzoom();return}tap={t:e.timeStamp,x:e.clientX,y:e.clientY};if(!t||t===svg||!svg.contains(t))return;if(e.pointerType!=='mouse'&&!still&&!goal&&t.closest('[data-tug]')){tugOnce=1;tugT=-1}else{clearTimeout(later);later=setTimeout(()=>boom(goal?0:1),330)}});
 svg.addEventListener('pointermove',e=>{if(e.pointerType==='mouse')mouse=[e.clientX,e.clientY]});svg.addEventListener('pointerleave',()=>{mouse=null});
