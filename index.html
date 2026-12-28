@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600&family=Nanum+Myeongjo:wght@800&display=swap">
 <style>
 /* 색은 여기에서 바꿉니다: bg 바탕, ink 선과 글자, gem 포인트, lcd 화면, line 그림의 선, type 액정 글자, geo 분해했을 때의 원과 선, pale·mid 버튼과 표의 옅은 회색 */
-:root{color-scheme:light;--bg:#ededef;--ink:#232740;--pale:#e1e1e5;--mid:#c3c4cb;--deep:#77788a;--gem:#5f7dda;--lcd:#658a93;--line:#2449fb;--type:#232740;--geo:#8fa4e5}
+:root{color-scheme:light;--bg:#e2eaf5;--ink:#232740;--pale:#d3deed;--mid:#b6c4d8;--deep:#77788a;--gem:#5f7dda;--lcd:#658a93;--line:#0102ce;--type:#232740;--geo:#8fa4e5}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'IBM Plex Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;overflow-x:clip;word-break:keep-all}
 h1,h2{font-family:'Nanum Myeongjo','AppleMyungjo','Batang',serif;font-weight:800;margin:0;line-height:1.1}
@@ -22,18 +22,21 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-he
 </head>
 <body>
 <style>
-main{display:grid;grid-template-columns:minmax(0,1fr) 300px;grid-template-rows:auto auto 1fr;gap:22px 32px;margin:auto;padding:28px 32px 28px 28px;min-height:100vh}
+main{display:grid;grid-template-columns:minmax(0,1fr) 300px;grid-template-rows:auto auto auto 1fr;gap:22px 32px;margin:auto;padding:28px 32px 28px 28px;min-height:100vh}
 h1 svg{display:block;width:min(100%,288px);fill:var(--line);overflow:visible}
 dl{display:grid;grid-template-columns:auto 1fr;margin:18px 0 0;border-top:1.5px solid}
 dt,dd{margin:0;padding:6px 0;border-bottom:1px solid var(--mid)}dt{font-weight:600;padding-right:16px}
-#stage{grid-column:1;grid-row:1/4;display:flex;flex-direction:column}
+#stage{grid-column:1;grid-row:1/5;display:flex;flex-direction:column}
 #svg{display:block;width:100%;height:calc(100vh - 56px);min-height:420px;overflow:visible;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
 </style>
 <main>
 <header>
   <h1 aria-label="怪盜"><svg viewBox="12 92 1590 1226" aria-hidden="true"><g transform="translate(0 0)"><path d="M150 96L204 132V1140L150 1176Z"/><path d="M52 372H108C106 470 82 566 14 650C46 556 54 470 52 372Z"/><path d="M242 372H284C283 456 290 528 307 602C268 536 246 458 242 372Z"/><path d="M267 205.5H325V214.5H267ZM346 205.5H600V214.5H346Z"/><path d="M596 210L652 168C650 350 584 500 356 649C520 500 598 390 596 210Z"/><path d="M595 242Q596 214.5 570 214.5V213H598Z"/><path d="M374 212H428C440 400 530 570 722 709C500 620 386 440 374 212Z"/><path d="M376 242Q373 214.5 347 214.5V213H380ZM429 242Q428 214.5 454 214.5V213H424Z"/><path d="M472 732L526 696V1119L472 1119Z"/><path d="M350 869.5H668V878.5H350Z"/><path d="M473 846.0Q472 870.0 448 870.0V871.0H473ZM525 846.0Q526 870.0 550 870.0V871.0H525ZM473 902.0Q472 878.0 448 878.0V877.0H473ZM525 902.0Q526 878.0 550 878.0V877.0H525Z"/><path d="M252 1114.5H592V1123.5H252ZM614 1114.5H678V1123.5H614ZM708 1114.5H760V1123.5H708Z"/><path d="M473 1091.0Q472 1115.0 448 1115.0V1116.0H473ZM525 1091.0Q526 1115.0 550 1115.0V1116.0H525Z"/></g><g transform="translate(704 230)"><path d="M24 128C92 150 150 184 186 244L154 288C122 222 78 166 24 128Z"/><path d="M-8 330C60 350 116 384 150 442L120 486C90 422 46 368 -8 330Z"/><path d="M6 668L52 716C116 652 172 564 206 452C152 556 86 626 6 668Z"/><path d="M330 56H390C380 204 322 336 222 428C288 312 324 192 330 56Z"/><path d="M362 201.5H622V210.5H362Z"/><path d="M368 180Q364 201.5 390 201.5V204H360ZM352 236Q358 210.5 386 210.5V208H356Z"/><path d="M700 201.5H752V210.5H700ZM776 201.5H868V210.5H776Z"/><path d="M604 206L660 164C654 256 622 330 556 392C590 328 604 270 604 206Z"/><path d="M603 236Q604 210.5 578 210.5V208H606Z"/><path d="M452 318L508 282C506 476 402 640 206 732C348 620 450 476 452 318Z"/><path d="M497 376C524 536 648 650 836 704C632 694 504 606 466 474Z"/></g><g transform="translate(727 220)"><path d="M150 776L204 812V1090L150 1090Z"/><path d="M640 812L694 776V1090L640 1090Z"/><path d="M190 819.5H660V828.5H190Z"/><path d="M203 852.0Q204 828.0 228 828.0V827.0H203Z"/><path d="M641 852.0Q640 828.0 616 828.0V827.0H641Z"/><path d="M316 824L362 824V1090L316 1090Z"/><path d="M480 824L526 824V1090L480 1090Z"/><path d="M317 852.0Q316 828.0 292 828.0V827.0H317ZM361 852.0Q362 828.0 386 828.0V827.0H361Z"/><path d="M481 852.0Q480 828.0 456 828.0V827.0H481ZM525 852.0Q526 828.0 550 828.0V827.0H525Z"/><path d="M-6 1085.5H52V1094.5H-6ZM76 1085.5H724V1094.5H76ZM748 1085.5H820V1094.5H748ZM842 1085.5H868V1094.5H842Z"/><path d="M151 1062.0Q150 1086.0 126 1086.0V1087.0H151ZM203 1062.0Q204 1086.0 228 1086.0V1087.0H203Z"/><path d="M317 1062.0Q316 1086.0 292 1086.0V1087.0H317ZM361 1062.0Q362 1086.0 386 1086.0V1087.0H361Z"/><path d="M481 1062.0Q480 1086.0 456 1086.0V1087.0H481ZM525 1062.0Q526 1086.0 550 1086.0V1087.0H525Z"/><path d="M641 1062.0Q640 1086.0 616 1086.0V1087.0H641ZM693 1062.0Q694 1086.0 718 1086.0V1087.0H693Z"/></g></svg></h1>
-  <dl><dt>주인</dt><dd>이름을 적는 칸</dd><dt>모델</dt><dd>귀걸이 이어폰이 달린 막대 MP3</dd><dt>구성</dt><dd>이어폰, 화면, 단추, 케이블</dd></dl>
+
 </header>
+<p id="say" role="img" aria-label="IT'S SHOWTIME!"><span></span><i></i></p>
+<div id="panel"><svg id="pcb" aria-hidden="true"></svg><div id="lcd"><svg id="now" role="img"></svg><div id="note" aria-live="polite" hidden><header><h2 id="ttl"></h2><button id="prev" type="button" aria-label="이전 부품">‹</button><button id="next" type="button" aria-label="다음 부품">›</button><button id="shut" type="button" aria-label="닫기">×</button></header><div id="body"></div></div></div>
+<div id="deck"><button type="button" data-do="prev" aria-label="이전 곡"><svg viewBox="0 0 19 11"><path d="M0 0h2v11H0zM10 0v11L2 5.500zM18 0v11l-8-5.500z"/></svg></button><button id="go" type="button" data-do="play" aria-label="재생"><svg viewBox="0 0 20 11"><path d="M0 0v11l9-5.500zM12 0h2.500v11H12zM17 0h2.500v11H17z"/></svg></button><button type="button" data-do="next" aria-label="다음 곡"><svg viewBox="0 0 19 11"><path d="M1 0v11l8-5.500zM9 0v11l8-5.500zM17 0h2v11h-2z"/></svg></button></div></div>
 
 <section id="stage" aria-label="막대 MP3 그림">
 <style>
@@ -50,7 +53,7 @@ dt,dd{margin:0;padding:6px 0;border-bottom:1px solid var(--mid)}dt{font-weight:6
 #svg .gem2{fill:var(--gem);stroke:none}
 #svg path.geo{fill:none;stroke:var(--geo);stroke-width:1.5;stroke-linecap:butt}
 #svg .tag{cursor:pointer}#svg .tag rect{fill:transparent;stroke:none}#svg .tag path{fill:none;stroke:var(--line);stroke-width:1.1;stroke-dasharray:1.5 4}#svg .tag .pin{fill:var(--line);stroke:none}#svg .tag .no{fill:var(--bg);stroke:var(--line);stroke-width:1.3}#svg .tag text{fill:var(--line);font-family:'IBM Plex Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif}#svg .tag:hover .no,#svg .tag.now .no{fill:var(--line)}#svg .tag:hover .num,#svg .tag.now .num{fill:var(--bg)}
-main{overflow-y:clip}main>header,main>nav,#panel{grid-column:2}#stage{position:relative;z-index:0}#svg{position:sticky;top:28px;z-index:0}#grid{position:sticky;top:28px;flex:none;display:block;width:100%;height:calc(100vh - 56px);min-height:420px;margin-bottom:min(-420px,calc(56px - 100vh));overflow:visible;pointer-events:none}#grid path,#grid rect{fill:none;stroke:#8a8c96;stroke-opacity:.26;stroke-width:1}#grid rect{stroke-opacity:.75}#grid .star{fill:#8a8c96;fill-opacity:.7;stroke:none}main>header,main>nav,#panel{position:relative;z-index:1}main>header{pointer-events:none}
+main{overflow-y:clip}main>header,main>nav,#panel{grid-column:2}#stage{position:relative;z-index:0}#svg{position:sticky;top:28px;z-index:0}#grid{position:sticky;top:28px;flex:none;display:block;width:100%;height:calc(100vh - 56px);min-height:420px;margin-bottom:min(-420px,calc(56px - 100vh));overflow:visible;pointer-events:none}#grid{--g:#5d6a84}#grid path{fill:none;stroke:var(--g)}#grid .g1{stroke-width:.6;stroke-opacity:.2}#grid .g5{stroke-width:.8;stroke-opacity:.32}#grid .g10{stroke-width:1;stroke-opacity:.5}main>header,main>nav,#panel{position:relative;z-index:1}main>header{pointer-events:none}
 #svg .dark .p,#svg .dark .s{fill:var(--ink)}
 #svg text.point{fill:#b3b4bd;font-weight:700}
 #svg [data-act]{cursor:pointer}#svg [data-act]:hover .p{fill:var(--pale)}
@@ -69,7 +72,7 @@ nav button{display:grid;grid-template-columns:28px 1fr auto;align-items:center;w
 nav button:hover{background:var(--pale)}nav button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 nav strong{font-weight:600}
 </style>
-  <h2>부품 목록</h2><ol id="list"></ol>
+  <h2 id="lh" aria-label="LIST"></h2><ol id="list"></ol>
 </nav>
 <style>
 #panel{border:0;min-height:0;margin:0 -8px;padding:27px 40px 16px 42px}#pcb{position:absolute;inset:0;width:100%;height:100%;overflow:visible}#pcb *{stroke:var(--line);fill:none;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}#pcb .b{fill:var(--bg)}#pcb .n{stroke-width:.8}#pcb .t{stroke-width:.6}#pcb .m{stroke-width:1.6}#pcb .k{fill:var(--line)}
@@ -78,42 +81,53 @@ nav strong{font-weight:600}
 #panel header{min-height:40px;padding-left:12px;border-bottom:1px solid #14172e}#panel h2{font:600 17px/1.2 'IBM Plex Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif}#panel header button{width:30px;min-height:40px;font-size:18px}
 #body{padding:10px 12px;font-size:15px;overflow-wrap:anywhere}#body b{margin-right:8px}
 #panel .songs{margin:-10px -12px}#panel .songs li{border-color:#14172e55}#panel .songs button{padding:8px 4px 8px 12px}#panel .songs small{color:inherit;opacity:1}#panel .songs button:hover{background:#ffffff2e}#panel .songs a{color:inherit}
-#deck{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-top:14px;padding:0 2px}#deck button{position:relative;min-height:19px;height:19px;border:1.2px solid var(--line);border-radius:7px;background:var(--bg);display:grid;place-items:center;box-shadow:inset 0 0 0 2px var(--bg),inset 0 0 0 2.700px #2449fb73}#deck button:hover{background:var(--pale)}#deck button:active{transform:translateY(1px);background:var(--mid)}#deck button::after{content:;position:absolute;inset:-5px 0 -8px}#deck svg{height:8.500px;fill:var(--line);display:block}
+#deck{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-top:14px;padding:0 2px}#deck button{position:relative;min-height:19px;height:19px;border:1.2px solid var(--line);border-radius:7px;background:var(--bg);display:grid;place-items:center;box-shadow:inset 0 0 0 2px var(--bg),inset 0 0 0 2.700px #0102ce73}#deck button:hover{background:var(--pale)}#deck button:active{transform:translateY(1px);background:var(--mid)}#deck button::after{content:;position:absolute;inset:-5px 0 -8px}#deck svg{height:8.500px;fill:var(--line);display:block}
 @media(pointer:coarse){#deck button{height:26px}#deck button::after{inset:-8px 0 -12px}#panel header button{min-height:44px;width:36px}}
 </style>
-<div id="panel"><svg id="pcb" aria-hidden="true"></svg><div id="lcd"><svg id="now" role="img"></svg><div id="note" aria-live="polite" hidden><header><h2 id="ttl"></h2><button id="prev" type="button" aria-label="이전 부품">‹</button><button id="next" type="button" aria-label="다음 부품">›</button><button id="shut" type="button" aria-label="닫기">×</button></header><div id="body"></div></div></div>
-<div id="deck"><button type="button" data-do="prev" aria-label="이전 곡"><svg viewBox="0 0 19 11"><path d="M0 0h2v11H0zM10 0v11L2 5.500zM18 0v11l-8-5.500z"/></svg></button><button id="go" type="button" data-do="play" aria-label="재생"><svg viewBox="0 0 20 11"><path d="M0 0v11l9-5.500zM12 0h2.500v11H12zM17 0h2.500v11H17z"/></svg></button><button type="button" data-do="next" aria-label="다음 곡"><svg viewBox="0 0 19 11"><path d="M1 0v11l8-5.500zM9 0v11l8-5.500zM17 0h2v11h-2z"/></svg></button></div></div>
+
 <style>
-@media(max-width:860px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:none;padding-top:20px;gap:20px}main>header,main>nav,#panel{grid-column:1}#stage{grid-column:1;grid-row:auto;order:4}nav{order:2}#panel{order:3;max-width:480px;width:100%;margin:0}#svg{position:relative;top:auto;height:min(100vw,600px);min-height:0;transition:height .6s}#svg.open{height:min(135vw,760px)}#grid{position:absolute;inset:0;height:100%;min-height:0;margin:0}h1 svg{width:min(62vw,240px)}}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:none;padding-top:20px;gap:20px}main>header,main>nav,#panel{grid-column:1}#stage{grid-column:1;grid-row:auto;order:4}#panel{order:1;max-width:480px;width:100%;margin:0}#svg{position:relative;top:auto;height:min(100vw,600px);min-height:0;transition:height .6s}#svg.open{height:min(135vw,760px)}#grid{position:absolute;inset:0;height:100%;min-height:0;margin:0}h1 svg{width:min(62vw,240px)}}
 @media(min-width:520px) and (max-width:860px){#list{display:grid;grid-template-columns:1fr 1fr;column-gap:24px}dl{grid-template-columns:auto 1fr auto 1fr}dl dt:nth-of-type(n+2){padding-left:0}dl dd:first-of-type{padding-right:16px}dl dt:last-of-type{grid-column:1}dl dd:last-of-type{grid-column:2/5}}
 </style>
 </main>
 <style>
-/* 옛날 컴퓨터 창. 글꼴은 도트 한글 글꼴 Galmuri14(OFL) */
+/* 옛날 컴퓨터 창. 글꼴은 도트 한글 글꼴 갈무리(OFL). 크기는 실제 시스템 창 정도이고, 글 길이에 맞춰 늘어납니다 */
+@font-face{font-family:Galmuri11;src:url(https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/Galmuri11.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Galmuri11;font-weight:700;src:url(https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/Galmuri11-Bold.woff2) format('woff2');font-display:swap}
 @font-face{font-family:Galmuri14;src:url(https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/Galmuri14.woff2) format('woff2');font-display:swap}
-#win{position:fixed;z-index:20;width:min(450px,calc(100vw - 16px));padding:3px;color:#14172e;font:15px/1.6 Galmuri14,'IBM Plex Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;-webkit-text-stroke:.35px;background:#c6c6ca;border:1px solid;border-color:#e4e4e8 #14172e #14172e #e4e4e8;box-shadow:inset 1px 1px #fff,inset -1px -1px #85868f}#win[hidden]{display:none}
-#wh{display:flex;align-items:center;gap:8px;height:28px;padding:0 3px 0 8px;background:var(--line);color:#fff;cursor:move;touch-action:none;user-select:none;-webkit-user-select:none}#wh h2{flex:1;margin:0;font:inherit;line-height:1}
-#win button{color:#14172e;font:inherit;background:#c6c6ca;border:1px solid;border-color:#fff #14172e #14172e #fff;box-shadow:inset -1px -1px #85868f,inset 1px 1px #e4e4e8;cursor:pointer;border-radius:0;padding:0}#win button:active{border-color:#14172e #fff #fff #14172e;box-shadow:inset 1px 1px #85868f}
-#wx{position:relative;display:grid;place-items:center;width:22px;min-height:20px;height:20px}#wx::after{content:"";position:absolute;inset:-6px -6px -10px -14px}#wx svg{width:10px;height:9px}
-#wm{display:grid;grid-template-columns:48px minmax(0,1fr);gap:22px;padding:22px 22px 16px;max-height:min(46vh,360px);overflow-y:auto}#wi{width:48px;height:48px}#wb{align-self:center;overflow-wrap:anywhere}#wb p{margin:0 0 4px}#wb b{display:block;font-weight:400;color:#1b38cf}#wb p:has(b){margin-bottom:8px}#wb p:last-child{margin-bottom:0}
-#win #wo{display:block;min-width:116px;min-height:34px;margin:2px auto 18px;outline-offset:-6px;box-shadow:inset -1px -1px #85868f,inset 1px 1px #e9e9ed,inset -2px -2px #a5a6ae}#win #wo:hover{background:#cfcfd3}#win #wo:active{border-color:#14172e #fff #fff #14172e;box-shadow:inset 1px 1px #85868f,inset 2px 2px #a5a6ae;padding:2px 0 0 2px}#win #wo:focus-visible{outline:1px dotted}
-@media(pointer:coarse){#win #wo{min-height:40px}#wh{height:36px}#wx{width:28px;height:27px}}
+#win{--navy:#0102ce;--face:#dcdcdc;--dark:#262626;position:fixed;z-index:20;width:max-content;min-width:min(210px,calc(100vw - 16px));max-width:min(330px,calc(100vw - 16px));padding:3px;color:#111;font:12px/1.6 Galmuri11,'IBM Plex Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;background:var(--face);border:solid;border-width:1px;border-color:#fafafa var(--dark) var(--dark) #fafafa;box-shadow:inset -1px -1px #a9a9a9,0 0 0 1px #000}#win[hidden]{display:none}
+#wh{display:flex;align-items:center;gap:8px;height:24px;padding:0 3px 0 7px;background:var(--navy);color:#fff;cursor:move;touch-action:none;user-select:none;-webkit-user-select:none}#wh h2{flex:1;margin:0;font:400 11px/1 Galmuri11,'IBM Plex Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;letter-spacing:.8px;-webkit-text-stroke:.45px}
+#win button{color:#111;font:inherit;background:var(--face);cursor:pointer;border-radius:0;padding:0}
+#wx{position:relative;display:grid;place-items:center;flex:none;width:19px;min-height:18px;height:18px;border:1px solid;border-color:#fff #8c8c8c #8c8c8c #fff;box-shadow:inset -1px -1px #b5b5b5}#wx:active{border-color:#8c8c8c #fff #fff #8c8c8c;box-shadow:none}#wx::after{content:"";position:absolute;inset:-8px -8px -12px -14px}#wx svg{width:10px;height:9px;margin:-1px 0 0 -1px}
+#wm{padding:18px 20px 12px;max-height:min(50vh,340px);overflow-y:auto}#wb{text-align:center;overflow-wrap:anywhere;word-break:keep-all}#wb p{margin:0 0 3px}#wb b{display:block;margin:0;font-weight:700}#wb p:has(b){margin-bottom:9px}#wb p:last-child{margin-bottom:0}
+#win #wo{position:relative;display:block;min-width:78px;min-height:27px;margin:0 auto 14px;border:solid var(--dark);border-width:1px 2px 2px 1px;box-shadow:inset 1px 1px #fff,inset -1px -1px #a9a9a9;outline:none}#win #wo::before{content:"";position:absolute;inset:-9px}#win #wo::after{content:"";position:absolute;inset:3px;border:1px dotted #444}#win #wo:hover{background:#e6e6e6}#win #wo:active{border-width:2px 1px 1px 2px;box-shadow:inset 1px 1px #a9a9a9}#win #wo:focus-visible::after{border-color:#000}
+@media(max-width:480px){#win{font-size:13px}#wh{height:30px}#wx{width:25px;min-height:24px;height:24px}#win #wo{min-width:88px;min-height:32px}}
 #panel .songs button{padding:8px 0 7px 10px}#panel .songs svg{display:block;fill:#14172e;overflow:visible;max-width:100%}#panel .songs small{margin-top:1px}#panel .songs a{display:grid;justify-items:end;align-content:center;gap:3px;padding:0 10px 0 6px;border:0}#ttl svg{display:block;fill:#14172e;overflow:visible}#panel .songs .now{background:#14172e}#panel .songs .now svg{fill:#9fc3cb}#panel .songs .now button:hover{background:none}
+/* 오른쪽 메뉴: 옛날 기기 화면의 메뉴처럼 도트 글씨, 점선 제목, 고른 줄은 선 색으로 채움 */
+#say{grid-column:2;display:flex;align-items:center;height:36px;margin:2px 0 0;padding:0 4px;color:var(--line)}#say span{display:block;overflow:hidden;white-space:pre;font:24px/36px Galmuri11,monospace}#say svg{display:block;fill:currentColor}#say i{flex:none;width:12px;height:24px;margin-left:7px;background:currentColor;animation:blink 1.06s steps(1) infinite}#say.busy i{animation:none}@keyframes blink{50%{opacity:0}}
+main>nav h2{display:flex;align-items:center;gap:12px;margin:2px 0 12px;padding:0 4px;font-size:16px;line-height:1}main>nav h2::before,main>nav h2::after{content:"";flex:1;height:2px;background:repeating-linear-gradient(90deg,currentColor 0 7px,transparent 7px 13px)}main>nav h2::before{background-position:right}main>nav h2 svg,main>nav button svg{display:block;fill:currentColor}
+main>nav h2 span{padding:9px 25px;background:#b7c3cd}main>nav{color:var(--line)}
+main>nav ol{border:0}main>nav button{display:flex;align-items:center;min-height:28px;padding:0 4px;border:0}main>nav button .hl{display:block;padding:4px}main>nav button svg+svg,main>nav button[aria-pressed=true] svg:first-child{display:none}main>nav button[aria-pressed=true] svg+svg{display:block}main>nav button:hover,main>nav button[aria-pressed=true]{background:none;color:inherit}main>nav button:hover .hl,main>nav button[aria-pressed=true] .hl{background:var(--line);color:var(--bg)}
+@media(min-width:861px){main{row-gap:18px}h1 svg{width:216px}#panel{margin-top:4px}}
+@media(pointer:coarse),(max-width:860px){main>nav button{min-height:42px}}
+main>nav{align-self:start}@media(max-width:860px){#say{grid-column:1;order:0}main>nav{order:3}}
 </style>
 <div id="win" role="dialog" aria-labelledby="wt" hidden><div id="wh"><h2 id="wt"></h2><button id="wx" type="button" aria-label="닫기"><svg viewBox="0 0 10 9" aria-hidden="true"><path fill="#14172e" d="M0 0h2v1h1v1h1v1h2V2h1V1h1V0h2v1H9v1H8v1H7v1H6v1h1v1h1v1h1v1h1v1H8V8H7V7H6V6H4v1H3v1H2v1H0V8h1V7h1V6h1V5h1V4H3V3H2V2H1V1H0z"/></svg></button></div>
-<div id="wm"><svg id="wi" viewBox="0 0 16 16" aria-hidden="true"></svg><div id="wb"></div></div><button id="wo" type="button">확인</button></div>
+<div id="wm"><div id="wb"></div></div><button id="wo" type="button">OK</button></div>
 
 <script>
 {
 /* ===== 1. 내용: 메뉴 이름, 문구, 화면에 나오는 곡 이름은 여기만 고치면 됩니다 ===== */
 const MENU=[
- {k:'ear', part:'이어폰', menu:'프로필',html:'<p><b>이름</b>홈 주인</p><p><b>좋아하는 것</b>밤 산책, 오래된 기계</p><p><b>주로 하는 것</b>그림, 짧은 글</p>'},
- {k:'lcd', part:'화면',   menu:'공지',  html:'<p>편하게 둘러보고 가세요.</p><p>그림과 글은 허락 없이 옮기지 말아 주세요.</p>'},
- {k:'keys',part:'단추', menu:'재생목록',html:''}, /* 아래 TRACKS로 채웁니다 */
- {k:'cord',part:'케이블', menu:'페어',  html:'<p><b>첫 번째</b>이름, 생일, 한 줄 소개</p><p><b>두 번째</b>이름, 생일, 한 줄 소개</p>'}
+ {k:'ear', part:'이어폰', menu:'프로필',win:'Profile',html:'<p><b>이름</b>홈 주인</p><p><b>좋아하는 것</b>밤 산책, 오래된 기계</p><p><b>주로 하는 것</b>그림, 짧은 글</p>'},
+ {k:'lcd', part:'화면',   menu:'공지',win:'Notice',  html:'<p>편하게 둘러보고 가세요.</p><p>그림과 글은 허락 없이 옮기지 말아 주세요.</p>'},
+ {k:'keys',part:'단추', menu:'재생목록',win:'Playlist',html:''}, /* 아래 TRACKS로 채웁니다 */
+ {k:'cord',part:'케이블', menu:'페어',win:'Pair',  html:'<p><b>첫 번째</b>이름, 생일, 한 줄 소개</p><p><b>두 번째</b>이름, 생일, 한 줄 소개</p>'}
 ];
 /* 곡 이름, 길이(초), 부른 사람, 공식 영상. MP3 화면은 시간만 흐르고 소리는 나지 않습니다 */
 /* 곡: [제목, 길이(초), 가수, 듣기 링크, 음악 파일, 큰 MP3 액정에 쓸 짧은 이름]. index.html 옆 music 폴더에 1.mp3, 2.mp3, 3.mp3를 넣으면 실제로 재생되고, 파일이 없는 곡은 소리 없이 화면만 움직입니다 */
+/* 제목 아래에 타자 치듯 나오는 문구 */
+const SAY="IT'S SHOWTIME!";
 const TRACKS=[['37th Avenue (feat. Stee-b)',241,'House Rulez','https://www.youtube.com/watch?v=69w2bztdKr0','music/1.mp3','37th Avenue'],['TRIPOD BABY',306,'m-flo loves LISA','https://www.youtube.com/watch?v=vN_3Ian4URo','music/2.mp3'],['MARS DRIVE KYO Non-stop Mix Version',187,'m-flo','https://www.youtube.com/watch?v=rO5Vb-CtMqw','music/3.mp3','MARS DRIVE']];
 /* ===== 2. 처음 각도와 분해 거리 ===== */
 const HOME=[-0.2,-0.72],ROLL=0;
@@ -329,7 +343,7 @@ function lcd(F0){ /* 화면: 통의 곡면을 따라 휘어 있습니다. 고른
   const F=mv(F0,0,0,OFF.lcd*PART.lcd);group('lcd',()=>{if(T>.02)curved(F,MODULE,null,-1.8,.2);if(!seenBand(F,11.4))return;const l=.3,at=p=>wrapOn(F,p,l),see=s=>face(F,s)>.03;
     const id='c'+(++uid),d=D(at(fine(-54.6,-11.6,40.6,11.6,1.6)));path('gem',d);H.push(`<clipPath id="${id}"><path d="${d}"/></clipPath><g clip-path="url(#${id})">`);
     const o=MENU.find(q=>q.k===cur),bar=(a,b,c,e)=>D(at([[a,b],[c,b],[c,(b+e)/2],[c,e],[a,e],[a,(b+e)/2]])),say=(t,u,s,size,end,tiny)=>{if(see(s))dotted(tangent(F,s,l),t,u,size,end,tiny)};
-    const nm=o&&o.k!=='keys'?o.menu:TRACKS[track][5]||TRACKS[track][0];say(nm,-49.2,3.6,w=>Math.min(.62,51/w));say(`${track+1}/${TRACKS.length}`,35.6,5.6,.46,1,1);
+    const nm=o&&o.k!=='keys'?named(o):TRACKS[track][5]||TRACKS[track][0];say(nm,-49.2,3.6,w=>Math.min(.62,51/w));say(`${track+1}/${TRACKS.length}`,35.6,5.6,.46,1,1);
     let s='';if(see(-5.8))s+=playing?[2.1,1.5,.9,.3].map((h,i)=>bar(-49+i*.8,-5.8-h,-48.28+i*.8,-5.8+h)).join(''):bar(-49,-3.7,-47.8,-7.9)+bar(-46.6,-3.7,-45.4,-7.9);
     for(let i=0;i<8;i++)if(i<vol)s+=bar(23.4+i*1.5,-7.8,24.4+i*1.5,-6.6+i*.44);
     for(let i=0;i<9;i++){const h=playing?1.2+5.2*Math.abs(sin(clock*(3.1+i*.6)+i*1.8)*cos(clock*1.4+i)):.8;for(let k=0;k*.95<h;k++)s+=bar(5+i*2,-.2+k*.95,6.4+i*2,.5+k*.95)}
@@ -517,14 +531,15 @@ function scene(){
 /* 분해하면 떠오르는 작도선: 부품 자리에 겹치는 점선 타원 세 개와, 왼쪽 끝 한 점에서 부챗살처럼 뻗는 선 세 줄.
    원 밖은 실선, 원 안은 점선입니다. 부품을 따라 움직이고, 조립하면 사라집니다. 그림보다 뒤에 깔립니다.
    원은 이어폰과 같은 평면에 누워 있어서, 돌리면 이어폰처럼 납작해졌다 펴집니다. GEO.r은 원의 크기 */
-/* 그림 뒤의 도면 격자. cell은 한 칸의 대략적인 크기, star는 몇 칸마다 별 모양 표시를 찍을지. 칸이 잘리지 않게 크기를 조금 맞춥니다 */
-const GRID={w:0,h:0,cell:32,star:5};
-function grid(){const g=$('grid'),W=g.clientWidth,H=g.clientHeight;if(!W||!H)return;const want=W<520?22:GRID.cell;let b=[1e9];
-  for(let n=Math.max(4,Math.round(W/want*.86));n<=Math.round(W/want*1.16)+1;n++){const c=(W-2)/n,m=Math.max(1,Math.floor((H-2)/c)),e=(H-2-m*c)/c+Math.abs(c/want-1)*.8;if(e<b[0])b=[e,n,m,c]}
-  const[,n,m,c]=b,w=n*c,h=m*c,x=(W-w)/2,y=(H-h)/2;GRID.w=w;GRID.h=h;let d='',s='';const X=i=>f(x+i*c),Y=j=>f(y+j*c);
-  for(let i=1;i<n;i++)d+=`M${X(i)} ${Y(0)}V${Y(m)}`;for(let j=1;j<m;j++)d+=`M${X(0)} ${Y(j)}H${X(n)}`;
-  for(let i=0;i<=n;i++)for(let j=0;j<=m;j++)if(i%GRID.star===0&&j%GRID.star===0||(i===n||i===0)&&(j===0||j===m)){const a=x+i*c,b=y+j*c,q=4.5,k=.9;s+=`M${f(a)} ${f(b-q)}L${f(a+k)} ${f(b-k)}L${f(a+q)} ${f(b)}L${f(a+k)} ${f(b+k)}L${f(a)} ${f(b+q)}L${f(a-k)} ${f(b+k)}L${f(a-q)} ${f(b)}L${f(a-k)} ${f(b-k)}Z`}
-  g.innerHTML=`<path d="${d}"/><rect x="${f(x)}" y="${f(y)}" width="${f(w)}" height="${f(h)}"/><path class="star" d="${s}"/>`}
+/* 그림 뒤의 모눈종이. cell은 가장 작은 한 칸의 대략적인 크기(phone은 좁은 화면). 5칸마다 조금 진하게, 10칸마다 더 진하게 긋습니다.
+   칸이 가장자리에서 잘리지 않게 크기를 조금 맞춥니다. 선 색과 진하기는 #grid 스타일에 있습니다 */
+const GRID={cell:15,phone:10};
+function grid(){const g=$('grid'),W=g.clientWidth-2,H=g.clientHeight-2;if(W<50||H<50)return;const want=W<520?GRID.phone:GRID.cell;let b=[1e9];
+  for(let n=Math.max(10,Math.floor(W/want*.82/5)*5);n<=W/want*1.2+5;n+=5){const c=W/n,m=Math.max(5,Math.floor(H/c/5)*5),e=(H-m*c)/H*4+Math.abs(c/want-1);if(e<b[0])b=[e,n,m,c]}
+  const[,n,m,c]=b,x0=1,y0=1+(H-m*c)/2,x1=x0+n*c,y1=y0+m*c,q=['','',''],kind=i=>i%10===0?2:i%5===0?1:0;
+  for(let i=1;i<n;i++)q[kind(i)]+=`M${f(x0+i*c)} ${f(y0)}V${f(y1)}`;for(let j=1;j<m;j++)q[kind(j)]+=`M${f(x0)} ${f(y0+j*c)}H${f(x1)}`;
+  g.innerHTML=`<path class="g1" d="${q[0]}"/><path class="g5" d="${q[1]}"/><path class="g10" d="${q[2]}M${f(x0)} ${f(y0)}H${f(x1)}V${f(y1)}H${f(x0)}Z"/>`}
+const SWAY={yaw:.075,pitch:.042,rise:7};let calm=0;
 const GEO={r:98};let GP=[];
 function guides(k,cx,cy,W0,H0){const e=Math.min(1,T)*Math.min(1,T)*(3-2*Math.min(1,T));if(e<.02)return;
   const b=svg.getBoundingClientRect(),pw=document.documentElement.clientWidth,right=cx+(W0/2+Math.max(0,pw-b.right))/k,left=cx-(W0/2+Math.max(0,b.left))/k,F=BODY,m=(p,q)=>[(p[0]+q[0])/2,(p[1]+q[1])/2];
@@ -553,7 +568,7 @@ function tags(v,W0,H0){const e=Math.max(0,Math.min(1,(T-.62)/.36));if(e<.02||!go
     for(const i of[0,1]){const E=earFrame(i);for(let a=-32;a<=32;a+=5)for(let b=-32;b<=32;b+=5)if(a*a+b*b<1050){const p=P(E.at(a,b));put(p[0],p[1],1)}}
     for(const p of GP)put(p[0],p[1],.25);CAP=null}
   const hw=W0/2-4,hh=H0/2-4,done=[];let out='';
-  MENU.forEach((o,n)=>{const p=P(SPOT[o.k]()),ax=X(p[0]),ay=Y0(p[1]),w=o.menu.length*TAG.font*.98+8,t=TAGS[o.k];if(Math.abs(ax)>hw+20||Math.abs(ay)>hh+20){delete TAGS[o.k];return}
+  MENU.forEach((o,n)=>{const p=P(SPOT[o.k]()),ax=X(p[0]),ay=Y0(p[1]),w=[...named(o)].reduce((n,c)=>n+(c.charCodeAt()>255?.98:.6),0)*TAG.font+8,t=TAGS[o.k];if(Math.abs(ax)>hw+20||Math.abs(ay)>hh+20){delete TAGS[o.k];return}
     const rect=(x,y,l)=>{const R=TAG.r+4;return l?[x-R-w,y-R,x+R,y+R]:[x-R,y-R,x+R+w,y+R]};
     const cost=(dx,dy)=>{const x=ax+dx,y=ay+dy,l=dx<0,b=rect(x,y,l);let c=Math.hypot(dx,dy)*.035;c+=Math.max(0,-hw-b[0],b[2]-hw)*3+Math.max(0,-hh-b[1],b[3]-hh)*3;
       for(let i=Math.floor(b[0]/c0);i<=Math.floor(b[2]/c0);i++)for(let j=Math.floor(b[1]/c0);j<=Math.floor(b[3]/c0);j++)c+=FULL.get(key(i+2048,j+2048))||0;
@@ -564,7 +579,7 @@ function tags(v,W0,H0){const e=Math.max(0,Math.min(1,(T-.62)/.36));if(e<.02||!go
     const u=TAGS[o.k];if(still)u.at=[...u.go];else u.at=u.at.map((x,i)=>x+(u.go[i]-x)*Math.min(1,follow*1.6));
     const[dx,dy]=u.at,x=ax+dx,y=ay+dy,l=u.go[0]<0,b=rect(x,y,l),L=Math.hypot(dx,dy)||1,k=(x,y)=>`${f(v[1]+x/s)} ${f(v[2]+y/s)}`,at=(x,y)=>`x="${f(v[1]+x/s)}" y="${f(v[2]+y/s)}"`,R=TAG.r/s;done.push(rect(ax+u.go[0],ay+u.go[1],l));
     const end=Math.max(0,1-(TAG.r+2)/L);
-    out+=`<g class="tag${cur===o.k?' now':''}" data-menu="${o.k}"><rect ${at(b[0]-4,b[1]-4)} width="${f((b[2]-b[0]+8)/s)}" height="${f((b[3]-b[1]+8)/s)}"/><path d="M${k(ax,ay)}L${k(ax+dx*end,ay+dy*end)}"/><circle class="pin" cx="${f(p[0])}" cy="${f(p[1])}" r="${f(2.2/s)}"/><circle class="no" cx="${f(v[1]+x/s)}" cy="${f(v[2]+y/s)}" r="${f(R)}"/><text class="num" ${at(x,y+4.2)} font-size="${f(12/s)}" text-anchor="middle">${n+1}</text><text ${at(x+(l?-1:1)*(TAG.r+6),y+4.7)} font-size="${f(TAG.font/s)}" text-anchor="${l?'end':'start'}">${o.menu}</text></g>`});
+    out+=`<g class="tag${cur===o.k?' now':''}" data-menu="${o.k}"><rect ${at(b[0]-4,b[1]-4)} width="${f((b[2]-b[0]+8)/s)}" height="${f((b[3]-b[1]+8)/s)}"/><path d="M${k(ax,ay)}L${k(ax+dx*end,ay+dy*end)}"/><circle class="pin" cx="${f(p[0])}" cy="${f(p[1])}" r="${f(2.2/s)}"/><circle class="no" cx="${f(v[1]+x/s)}" cy="${f(v[2]+y/s)}" r="${f(R)}"/><text class="num" ${at(x,y+4.2)} font-size="${f(12/s)}" text-anchor="middle">${n+1}</text><text ${at(x+(l?-1:1)*(TAG.r+6),y+4.7)} font-size="${f(TAG.font/s)}" text-anchor="${l?'end':'start'}">${named(o)}</text></g>`});
   beatN++;H.push(`<g style="opacity:${f(e)}">${out}</g>`)}
 /* 플러그 뒤로 나온 선은 몸통 방향 그대로 뻗었다가 천천히 휘어집니다 */
 const tailed=p=>{const n=p.length,j=k=>JACK.at(122.4+jackOut()+k),a=p.slice(0,n-9),e=p[n-1],m=(i,q,t)=>add(p[i],add(q,p[i],-1),t),A=p[n-9],B=e,d=Math.hypot(...add(B,A,-1)),dir=unit(add(p[n-9],p[n-12],-1)),C1=add(A,dir,d*.42),C2=j(d*.42),o=[];
@@ -572,12 +587,12 @@ const tailed=p=>{const n=p.length,j=k=>JACK.at(122.4+jackOut()+k),a=p.slice(0,n-
 const mix3=(a,b)=>add(a,b).map(x=>x/2);
 /* 그림의 기본 크기: 격자 너비와 높이의 몇 배까지 채울지. 앞은 조립했을 때, 뒤는 분해했을 때 */
 const FIT=(a,b)=>a+(b-a)*Math.min(1,T);
-let view=null,zoom=1,pan=[0,0],follow=.2,float=0,aim=null,homing=0;
+let framed='';let view=null,zoom=1,pan=[0,0],follow=.2,float=0,aim=null,homing=0;
 function draw(now){
   const W0=svg.clientWidth,H0=svg.clientHeight;if(!W0)return;
   if(T>.6&&beatN%5===0)CAP=[];box=[1e9,1e9,-1e9,-1e9];scene();const q=box;box=null;const sm=W0<520;
-  const k=Math.min((W0*FIT(sm?.8:.56,sm?.93:.7))/(q[2]-q[0]),(H0*FIT(sm?.8:.52,sm?.94:.7))/(q[3]-q[1])),n=[k,(q[0]+q[2])/2,(q[1]+q[3])/2];
-  view=view&&!now?view.map((a,i)=>a+(n[i]-a)*follow):n;const v=[view[0]*zoom,view[1]+pan[0],view[2]+pan[1]+bob],W=W0/v[0],Hh=H0/v[0];S=v[0];guides(view[0],view[1],view[2],W0,H0);tags(v,W0,H0);
+  const k=Math.min((W0*FIT(sm?.88:.8,sm?.94:.88))/(q[2]-q[0]),(H0*FIT(sm?.88:.745,sm?.94:.84))/(q[3]-q[1])),n=[k,(q[0]+q[2])/2,(q[1]+q[3])/2];
+  const fresh=framed!==W0+'x'+H0;framed=W0+'x'+H0;view=view&&!now?(calm>1.6&&!fresh?view:view.map((a,i)=>a+(n[i]-a)*(fresh?1:follow))):n;const v=[view[0]*zoom,view[1]+pan[0],view[2]+pan[1]+bob],W=W0/v[0],Hh=H0/v[0];S=v[0];guides(view[0],view[1],view[2],W0,H0);tags(v,W0,H0);
   svg.setAttribute('viewBox',[v[1]-W/2,v[2]-Hh/2,W,Hh].map(f).join(' '));
   svg.innerHTML=H.join('');
 }
@@ -591,7 +606,7 @@ svg.addEventListener('wheel',e=>{const z=aim?aim.z:zoom;if(e.deltaY>0&&z===1)ret
 let last=0,cost=8,drag=null;
 const spring=(x,v,go,k,z,h)=>{const n=Math.max(1,Math.ceil(h*120)),e=h/n;for(let i=0;i<n;i++){v+=(k*(go-x)-2*z*Math.sqrt(k)*v)*e;x+=v*e}return Math.abs(go-x)<.0006&&Math.abs(v)<.006?[go,0]:[x,v]};
 function tick(t){requestAnimationFrame(tick);const dt=Math.min(60,t-last),rest=!drag&&!grab&&!pinch&&!aim&&!homing&&Object.values(PART).every(x=>x===goal)&&Math.abs(gy-dy)+Math.abs(gp-dp)<.002&&shake<6&&tugT<0&&!tug&&!waving();
-  if(dt<Math.min(55,Math.max(rest?30:12,cost*(rest?2.5:1.25))))return;const b=svg.getBoundingClientRect();if(b.bottom<-80||b.top>innerHeight+80)return;last=t;const h=dt/1000,go=q=>still?1:1-Math.exp(-h*q);
+  if(dt<Math.min(55,Math.max(12,cost*(rest?1.6:1.25))))return;const b=svg.getBoundingClientRect();if(b.bottom<-80||b.top>innerHeight+80)return;last=t;const h=dt/1000,go=q=>still?1:1-Math.exp(-h*q);
   if(!still)clock+=h;follow=go(5);
   /* 분해할 때는 앞판부터, 조립할 때는 전지부터 차례로 */
   const K=goal?{panel:58,lcd:48,board:40,cell:32,ends:42,ear:44}:{panel:38,lcd:48,board:58,cell:72,ends:50,ear:46};
@@ -601,10 +616,47 @@ function tick(t){requestAnimationFrame(tick);const dt=Math.min(60,t-last),rest=!
   const q=go(drag?20:5.5);dy+=(gy-dy)*q;dp+=(gp-dp)*q;
   if(aim){const z=zoom*Math.pow(aim.z/zoom,go(14)),end=Math.abs(z/aim.z-1)<.002;zoomAt(aim.x,aim.y,end?aim.z:z);if(end)aim=null}
   if(homing){const g=go(8);zoom+=(1-zoom)*g;pan=pan.map(x=>x*(1-g));if(Math.abs(zoom-1)+Math.abs(pan[0])+Math.abs(pan[1])<.01){zoom=1;pan=[0,0];homing=0}}
-  float+=((still||zoom>1.15?0:1)-float)*go(3);wy=sin(clock*.5)*.022*float;wp=sin(clock*.62+1)*.018*float;
+  /* 가만히 있을 때의 흔들림. yaw는 좌우, pitch는 앞뒤로 도는 정도(라디안), rise는 위아래로 떠다니는 폭(px), pace는 빠르기.
+     분해했거나 창을 열어 두면 줄여서 글과 이름표를 읽기 쉽게 합니다. 가만히 있는 동안은 화면을 다시 맞추지 않습니다 */
+  calm=rest&&float>.05?calm+h:0;float+=((still?0:(zoom>1.15?.45:1)*(cur&&cur!=='keys'?.22:1-.45*T))-float)*go(1.6);
+  {const c=clock*.62;wy=(sin(c)+.28*sin(c*1.7+2))*SWAY.yaw*float;wp=(sin(c*.78+1.2)+.25*sin(c*1.9))*SWAY.pitch*float;bob=sin(c*1.25+.6)*SWAY.rise/S*float}
   look();dither(h);hesitate(h);sway(h);const c=performance.now();draw(still);cost=cost*.8+(performance.now()-c)*.2}
 
 /* ===== 10. 누르기 ===== */
+/* 목록 글씨: 옛날 비디오 메뉴처럼 가로 5, 세로 7칸 글자를 두 배로 키우고 대각선 모서리를 반 칸씩 채웁니다.
+   영문 대문자, 숫자, / . - & : ! ? + 만 있습니다. 다른 글자가 섞이면 일반 도트 글씨로 나옵니다 */
+const VCR={'A':'ehhvhhh','B':'uhhuhhu','C':'ehggghe','D':'sihhhis','E':'vgguggv','F':'vgguggg','G':'ehgnhhf','H':'hhhvhhh','I':'e44444e','J':'72222ic','K':'hikokih','L':'ggggggv','M':'hrllhhh','N':'hhpljhh','O':'ehhhhhe','P':'uhhuggg','Q':'ehhhlid','R':'uhhukih','S':'fgge11u','T':'v444444','U':'hhhhhhe','V':'hhhhha4','W':'hhhllla','X':'hha4ahh','Y':'hhha444','Z':'v1248gv','0':'ehjlphe','1':'4c4444e','2':'eh1248v','3':'v2421he','4':'26aiv22','5':'vgu11he','6':'68guhhe','7':'v124888','8':'ehhehhe','9':'ehhf12c','/':'11248gg','.':'00000cc','-':'000v000','&':'cik8lid',':':'0cc0cc0','!':'4444004','?':'eh12404','+':'044v440'};
+function vcr(t){t=t.toUpperCase();if([...t].some(c=>c!==' '&&!VCR[c]))return pixel(t,250,1);let d='';
+  [...t].forEach((c,n)=>{if(c===' ')return;if(c==='/'){for(let k=0;k<7;k++)d+=`M${n*12+8-k} ${k*2}h2v2h-2z`;return}const g=[...VCR[c]].map(h=>parseInt(h,32)),on=(x,y)=>x>=0&&x<5&&y>=0&&y<7&&g[y]>>(4-x)&1,X=n*12;
+    for(let y=0;y<7;y++)for(let x=0;x<5;x++){if(on(x,y)){d+=`M${X+x*2} ${y*2}h2v2h-2z`;continue}
+      for(const[a,b]of[[-1,-1],[1,-1],[-1,1],[1,1]])if(on(x+a,y)&&on(x,y+b)&&!on(x+a,y+b))d+=`M${X+x*2+(a>0)} ${y*2+(b>0)}h1v1h-1z`}});
+  const w=t.length*12-2;return `<svg viewBox="0 0 ${w} 14" width="${w}" height="14" shape-rendering="crispEdges" aria-hidden="true"><path d="${d}"/></svg>`}
+/* 타자 치는 문구. 한 글자씩 불규칙한 간격으로 찍고, 다 치면 커서만 깜빡이다가 pause(밀리초) 뒤에 지우고 다시 칩니다.
+   한 번만 치게 하려면 pause를 0으로 하세요 */
+const TYPING={size:2,gap:2.5,space:7,fat:.5,min:75,more:120,pause:9000,erase:28};
+/* size는 점 하나의 크기(px), gap은 글자 사이, space는 띄어쓰기, fat은 더 굵게 하는 정도(점 단위). 글자마다 실제 폭을 재서 간격을 고르게 맞춥니다 */
+function sign(t){if([...t].some(c=>c!==' '&&!GLYPH[c]))return null;const o=TYPING,ends=[0];let x=0,d='';
+  for(const c of t){if(c===' '){x+=o.space-o.gap;ends.push(x);continue}
+    /* W와 M은 따로 그립니다: 기둥 셋 사이에 네모 둘. W는 네모가 아래, M은 위 */
+    if(c==='W'||c==='M'){const u=2+o.fat,H=[...Array(16).keys()].filter(y=>parseInt(GLYPH.H.slice(y*2,y*2+2),16)),y0=H[0],h=H.length+o.fat,up=c==='M';
+      for(let i=0;i<5;i++)d+=i%2?`M${x+i*u} ${up?y0:y0+h-u}h${u}v${u}h-${u}z`:`M${x+i*u} ${up?y0+u:y0}h${u}v${h-u}h-${u}z`;x+=5*u;ends.push(x);x+=o.gap;continue}
+    const g=GLYPH[c],w=g.length/4,wide='mwMW'.includes(c)?1.5:1,rows=Array.from({length:16},(_,y)=>parseInt(g.slice(y*w/4,(y+1)*w/4),16)),on=(i,y)=>rows[y]>>(w-1-i)&1;let a=w,b=0;
+    for(let y=0;y<16;y++)for(let i=0;i<w;i++)if(on(i,y)){a=Math.min(a,i);b=Math.max(b,i)}
+    for(let y=0;y<16;y++)for(let i=0;i<w;i++)if(on(i,y)){let e=i;while(e+1<w&&on(e+1,y))e++;const q=(e-i)*wide+2+o.fat;d+=`M${x+(i-a)*wide} ${y}h${q}v${1+o.fat}h-${q}z`;i=e}
+    x+=(b-a)*wide+2+o.fat;ends.push(x);x+=o.gap}
+  return{ends,svg:`<svg viewBox="0 0 ${x} 17" width="${x*o.size}" height="${17*o.size}" shape-rendering="crispEdges" aria-hidden="true"><path d="${d}"/></svg>`}}
+function typing(){const box=$('say').firstChild,art=sign(SAY),all=[...SAY];if(art)box.innerHTML=art.svg;
+  const show=n=>{if(art)box.style.width=art.ends[n]*TYPING.size+'px';else box.textContent=all.slice(0,n).join('')},busy=v=>$('say').classList.toggle('busy',v);
+  if(still){show(all.length);return}
+  let n=0,dir=1;const step=()=>{n+=dir;show(n);let wait;
+    if(dir>0&&n>=all.length){busy(false);if(!TYPING.pause)return;dir=-1;wait=TYPING.pause}
+    else if(dir<0&&n<=0){dir=1;wait=700;busy(false)}
+    else if(dir<0){busy(true);wait=TYPING.erase}
+    else{busy(true);const c=all[n-1];wait=TYPING.min+Math.random()*TYPING.more+(c===' '?170:0)+(Math.random()<.12?160:0)}
+    setTimeout(step,wait)};
+  show(0);setTimeout(step,900)}
+/* 메뉴에 보이는 이름: MENU의 win(영문). 비워 두면 menu(한글)를 씁니다 */
+function named(o){return o.win||o.menu}
 /* 재생목록 글씨: 한 점이 화면 점에 딱 맞게 떨어지도록 도트로 찍습니다. bold는 굵게 */
 function pixel(t,W,bold){if([...t].some(c=>c!==' '&&!GLYPH[c]))return t;
   const lines=[''];for(const w of t.split(' ')){const n=lines[lines.length-1],q=n?n+' '+w:w;if(n&&typeW(q)>W)lines.push(w);else lines[lines.length-1]=q}
@@ -625,24 +677,22 @@ $('body').addEventListener('click',e=>{const b=e.target.closest('[data-song]');i
 function mark(v){playing=v}
 function play(v){first=0;mark(v);if(real)v?go():au.pause()}
 function act(k){if(k in press)press[k]=1;if(k==='play'){if(performance.now()-woke>500)play(playing?0:1)}else if(k==='next')skip(1);else if(k==='prev'){if(time>4){time=0;if(real)au.currentTime=0}else skip(-1)}else{const d=k==='down'?-1:1;vol=Math.max(0,Math.min(8,vol+d));au.volume=vol/8;spinGo+=d*.45}}
-/* 새 창: 이어폰, 화면, 케이블을 누르면 뜹니다. 파란 제목 줄을 잡고 끌면 옮겨집니다. 그림은 한 글자가 한 점입니다 */
-const ICON={ear:'....######......|..##wwwwww##....|.#wwbbbbbbww#...|.#wbbllllbbw##..|#wbbl####lbbw##.|#wbl#gggg#lbw#w#|#wbl#g##g#lbw#w#|#wbl#g##g#lbw#w#|#wbl#gggg#lbw#w#|#wbbl####lbbw#w#|.#wbbllllbbw#ww#|.#wwbbbbbbww##w#|..##wwwwww##.#w#|....######...#w#.|......#b#...#w#.|......#b#....#..',
- lcd:'################|#wwwwwwwwwwwwgg#|#w############g#|#w#llllllllll#g#|#w#l#ll###lll#g#|#w#l#lllllll##g#|#w#llll####ll#g#|#w#l##lllllll#g#|#w#llllllllll#g#|#w############g#|#ggggggggggbgbg#|################|....#wwwwwg#....|..###########...|.#wwwwwwwwwwwg#.|.##############.',
- cord:'...######.......|..#bbbbbb#......|.#b#....#b#.....|#b#..##..#b#....|#b#.#bb#..#b#...|#b#.#b#b#.#b#...|#b#..##b#.#b#...|.#b#..#b##b#....|..#bbbb#bb#.....|...####b##......|.....#b#........|.....#bb#####...|......##bb#ww#..|........##wwww#.|..........#ww#g#|...........##.##'},HUE={'#':'#14172e',b:'#2449fb',l:'#658a93',w:'#fff',g:'#8b8c97'};
-const icon=k=>{const q={};ICON[k].split('|').forEach((r,y)=>[...r].forEach((c,x)=>{if(HUE[c])q[c]=(q[c]||'')+`M${x} ${y}h1.03v1.03h-1.03z`}));return Object.entries(q).map(([c,d])=>`<path fill="${HUE[c]}" d="${d}"/>`).join('')};
-let grip=null,back=null,due=0,spot=null;const win=$('win'),place=(x,y)=>{win.style.left=Math.max(4,Math.min(innerWidth-win.offsetWidth-4,x))+'px';win.style.top=Math.max(4,Math.min(innerHeight-Math.min(win.offsetHeight,60)-4,y))+'px'};
+/* 새 창: 이어폰, 화면, 케이블을 누르면 뜹니다. 파란 제목 줄을 잡고 끌면 옮겨집니다 */
+let grip=null,back=null,due=0,spot=null,moved=0,fix=0;const win=$('win'),place=(x,y)=>{win.style.left=Math.round(Math.max(4,Math.min(innerWidth-win.offsetWidth-4,x)))+'px';win.style.top=Math.round(Math.max(4,Math.min(innerHeight-Math.min(win.offsetHeight,60)-4,y)))+'px'};
 /* 창은 번호 이름표 바로 아래에 뜹니다. 아직 조립된 상태면 부품이 다 퍼져서 이름표가 자리 잡은 다음에 띄웁니다 */
 const mark1=k=>{const t=svg.querySelector(`[data-menu="${k}"] .no`),r=t&&t.getBoundingClientRect();return r&&r.top>0&&r.bottom<innerHeight-60&&r.left>0&&r.right<innerWidth?r:null};
+/* 창 자리: 이름표 아래, 자리가 없으면 위. 브라우저 창 크기를 바꾸면 다시 맞춰 앉고, 직접 끌어 옮긴 창은 그 자리에 둡니다 */
+function seat(k){const b=svg.getBoundingClientRect(),r=mark1(k),w=win.offsetWidth,h=win.offsetHeight;if(r){const y=r.bottom+22;place(Math.min(r.left+r.width/2-w*.34,b.right-w-6),y+h>innerHeight-8&&r.top-h-22>4?r.top-h-22:Math.min(y,innerHeight-h-8))}else if(innerWidth<=860)place((innerWidth-w)/2,innerHeight-h-14);else place(b.left+(b.width-w)/2,(innerHeight-h)/2);}
 function popup(o,i,n=0){clearTimeout(due);if(o){const b=svg.getBoundingClientRect(),seen=b.top<innerHeight*.6&&b.bottom>120;const a=n?mark1(o.k):null,moving=n&&!(a&&spot&&Math.hypot(a.left-spot.left,a.top-spot.top)<2.2);spot=a;if(seen&&(T<.985||moving)&&!still&&n<36){if(n===0&&!win.hidden)win.hidden=true;due=setTimeout(()=>popup(o,i,n+1),70);return}}
   const was=!win.hidden;win.hidden=!o;if(!o){if(was&&win.contains(document.activeElement)&&back)back.focus({preventScroll:true});return}
-  if(!was)back=document.activeElement;$('wt').textContent=o.menu;$('wb').innerHTML=o.html;$('wi').innerHTML=icon(o.k);
-  const b=svg.getBoundingClientRect(),r=mark1(o.k),w=win.offsetWidth,h=win.offsetHeight;if(r){const y=r.bottom+22;place(r.left+r.width/2-w*.34,y+h>innerHeight-8&&r.top-h-22>4?r.top-h-22:Math.min(y,innerHeight-h-8))}else if(innerWidth<=860)place((innerWidth-w)/2,innerHeight-h-14);else place(b.left+(b.width-w)/2,(innerHeight-h)/2);$('wo').focus({preventScroll:true})}
+  if(!was)back=document.activeElement;$('wt').textContent=named(o);$('wb').innerHTML=o.html;
+  moved=0;seat(o.k);for(const t of[500,1100,1800])setTimeout(()=>{const r=mark1(o.k),q=win.getBoundingClientRect();if(!win.hidden&&!moved&&cur===o.k&&r&&r.bottom>q.top-2&&r.top<q.bottom&&r.right>q.left&&r.left<q.right)seat(o.k)},t);$('wo').focus({preventScroll:true})}
 $('wx').onclick=$('wo').onclick=()=>open(null);
 $('wh').addEventListener('pointerdown',e=>{if(e.button||e.target.closest('button'))return;grip=[e.clientX-win.offsetLeft,e.clientY-win.offsetTop];$('wh').setPointerCapture(e.pointerId)});
-$('wh').addEventListener('pointermove',e=>{if(grip)place(e.clientX-grip[0],e.clientY-grip[1])});for(const k of['pointerup','pointercancel'])$('wh').addEventListener(k,()=>{grip=null});
-addEventListener('resize',()=>{if(!win.hidden)place(win.offsetLeft,win.offsetTop)});
+$('wh').addEventListener('pointermove',e=>{if(grip){moved=1;place(e.clientX-grip[0],e.clientY-grip[1])}});for(const k of['pointerup','pointercancel'])$('wh').addEventListener(k,()=>{grip=null});
+addEventListener('resize',()=>{if(win.hidden)return;place(win.offsetLeft,win.offsetTop);clearTimeout(fix);if(!moved)fix=setTimeout(()=>{if(!win.hidden&&!moved&&cur)seat(cur)},700)});
 function open(k){cur=k;const i=MENU.findIndex(o=>o.k===k),o=MENU[i];
-  const l=k==='keys',w=o&&!l;$('ttl').innerHTML=l?`<span>${pixel(o.menu,200,1)}</span>`:'';$('ttl').setAttribute('aria-label',l?o.menu:'');$('body').innerHTML=l?songs():'';$('note').hidden=!l;$('now').style.display=l?'none':'';mini();popup(w?o:null,i);
+  const l=k==='keys',w=o&&!l;$('ttl').innerHTML=l?`<span>${pixel(named(o),200,1)}</span>`:'';$('ttl').setAttribute('aria-label',l?named(o):'');$('body').innerHTML=l?songs():'';$('note').hidden=!l;$('now').style.display=l?'none':'';mini();popup(w?o:null,i);
   if(o&&!goal)boom(1);for(const b of document.querySelectorAll('#list button'))b.setAttribute('aria-pressed',b.dataset.k===k);
 }
 /* ===== 11. 부품 목록 아래의 작은 기판: 액정, 단추 세 개, 투명 케이스 ===== */
@@ -695,7 +745,7 @@ let wide=0;const board2=new ResizeObserver(()=>{const w=$('panel').clientWidth;i
 $('deck').addEventListener('click',e=>{const b=e.target.closest('button');if(b){act(b.dataset.do);mini()}});
 let tipped=0;
 function boom(v){if(v&&!goal&&Math.abs(HOME[1]+gp)<.7&&cos(HOME[0]+gy)>0){gp=-.84-HOME[1];tipped=gp}if(!v&&tipped&&gp===tipped)gp=0;if(!v)tipped=0;goal=v;unzoom();svg.classList.toggle('open',!!v);if(!v&&cur)open(null)}
-$('list').innerHTML=MENU.map((o,i)=>`<li><button type="button" data-k="${o.k}"><span>${i+1}</span><span>${o.part}</span><strong>${o.menu}</strong></button></li>`).join('');
+$('lh').innerHTML='<span><svg width="48" height="14" viewBox="0 0 48 14" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 0h7v2h-2v10h4v-3h2v5h-11v-2h2v-10h-2zM14 0h7v2h-2v10h2v2h-7v-2h2v-10h-2zM26 0h6v2h-6zM32 0h2v5h-2zM24 1h3v5h-3zM25 6h6v1h-6zM27 7h6v1h-6zM31 8h3v5h-3zM26 12h6v2h-6zM24 9h2v5h-2zM37 0h11v5h-2v-3h-2v10h2v2h-7v-2h2v-10h-2v3h-2z"/></svg></span>';typing();$('list').innerHTML=MENU.map((o,i)=>`<li><button type="button" data-k="${o.k}" aria-label="${named(o)}"><span class="hl">${vcr(`${i+1}. ${named(o)}`)}${vcr('// '+named(o))}</span></button></li>`).join('');
 $('list').addEventListener('click',e=>{const b=e.target.closest('button');if(b)open(cur===b.dataset.k?null:b.dataset.k)});
 const step=d=>open(MENU[(MENU.findIndex(o=>o.k===cur)+d+MENU.length)%MENU.length].k);
 $('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);$('shut').onclick=()=>open(null);
