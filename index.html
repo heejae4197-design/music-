@@ -548,14 +548,16 @@ const songs=()=>'<ol class="songs">'+TRACKS.map(([t,n,who,url],i)=>`<li${i===tra
 function list(){if(cur==='keys'){const a=document.activeElement&&document.activeElement.dataset.song;$('body').innerHTML=songs();if(a)$('body').querySelector(`[data-song="${a}"]`).focus()}}
 const au=new Audio();let real=0,first=1;au.preload='metadata';
 function cue(){time=0;real=0;au.volume=vol/8;au.src=TRACKS[track][4]||'music/none.mp3'}
-const go=()=>au.play().catch(()=>{if(real)mark(0)});
-au.onloadedmetadata=()=>{real=1;if(au.duration>1&&isFinite(au.duration))TRACKS[track][1]=Math.round(au.duration);if(first)mark(0);else if(playing)go();first=0;list()};
+// 켜자마자 재생. 브라우저가 막으면 화면을 처음 누를 때 시작
+let armed=0,woke=-1e9;const go=()=>au.play().then(()=>{armed=0},e=>{if(real&&e.name==='NotAllowedError'){mark(0);armed=1}});
+for(const k of['pointerup','keydown'])addEventListener(k,()=>{if(!armed)return;armed=0;woke=performance.now();mark(1);go()},true);
+au.onloadedmetadata=()=>{real=1;if(au.duration>1&&isFinite(au.duration))TRACKS[track][1]=Math.round(au.duration);if(first)mark(1);if(playing)go();first=0;list()};
 au.onerror=()=>{real=0;first=0};au.onended=()=>{playing=1;skip(1)};au.onplay=()=>{if(!playing)mark(1)};au.onpause=()=>{if(real&&!au.ended)mark(0)};
 function skip(d){first=0;track=(track+d+TRACKS.length)%TRACKS.length;cue();list()}
 $('body').addEventListener('click',e=>{const b=e.target.closest('[data-song]');if(!b)return;first=0;track=+b.dataset.song;mark(1);cue();list()});
 function mark(v){playing=v}
 function play(v){first=0;mark(v);if(real)v?go():au.pause()}
-function act(k){if(k in press)press[k]=1;if(k==='play')play(playing?0:1);else if(k==='next')skip(1);else if(k==='prev'){if(time>4){time=0;if(real)au.currentTime=0}else skip(-1)}else{const d=k==='down'?-1:1;vol=Math.max(0,Math.min(8,vol+d));au.volume=vol/8;spinGo+=d*.45}}
+function act(k){if(k in press)press[k]=1;if(k==='play'){if(performance.now()-woke>500)play(playing?0:1)}else if(k==='next')skip(1);else if(k==='prev'){if(time>4){time=0;if(real)au.currentTime=0}else skip(-1)}else{const d=k==='down'?-1:1;vol=Math.max(0,Math.min(8,vol+d));au.volume=vol/8;spinGo+=d*.45}}
 function open(k){cur=k;const i=MENU.findIndex(o=>o.k===k),o=MENU[i];
   $('ttl').textContent=o?`${i+1}. ${o.menu}`:'';$('body').innerHTML=o?(k==='keys'?songs():o.html):'';$('note').hidden=!o;$('now').style.display=o?'none':'';mini();
   if(o&&!goal)boom(1);for(const b of document.querySelectorAll('#list button'))b.setAttribute('aria-pressed',b.dataset.k===k);
