@@ -14,7 +14,7 @@
   ★ 노래          곡 이름, 길이, 가수, 파일
   ★ 처음 각도, 분해 거리, 처음 볼륨, 모눈종이, 흔들림, 타자 속도
 
-  같이 올릴 파일: banner.gif, music 폴더(1.mp3, 2.mp3, 3.mp3)
+  같이 올릴 파일: banner.gif, music 폴더(1.mp3, 2.mp3, 3.mp3, 4.mp3)
 -->
 <title>怪盜</title>
 <meta name="claude:search" content="막대 모양 MP3 플레이어와 귀걸이형 이어폰을 선화로 그린 사용설명서 형태의 개인 홈페이지 시안입니다. 그림을 돌리고 확대하고 분해해 볼 수 있고, 재생과 음량 단추가 눌리며 화면이 바뀝니다. 목록을 누르면 재생목록, 프로필, 공지, NG, LIKE 글이 열립니다.">
@@ -140,6 +140,7 @@ main>nav{align-self:start}@media(max-width:860px){#say,#banner{grid-column:1;ord
 /* 휴대폰과 태블릿에서만 쓰는 모양 */
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,#svg{-webkit-tap-highlight-color:transparent}button{touch-action:manipulation}
 #deck button::after{content:""}
+.songs .len{flex:none;padding:0 10px 0 6px}
 main{position:relative}#made{position:absolute;right:32px;bottom:8px;width:300px;margin:0;padding:0 4px;color:#6c717b;font:11px/14px Galmuri11,'IBM Plex Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif}
 @media(hover:none){main>nav button:not([aria-pressed=true]):hover .hl{background:none;color:inherit}}
 @media(max-width:860px){main{gap:16px;padding:18px 20px calc(24px + env(safe-area-inset-bottom))}h1 svg{width:min(44vw,190px)}#stage{order:1;margin:4px 0}#panel{order:2;margin:0 auto}#banner{max-width:none}#svg{height:min(92vw,560px)}#svg.open{height:min(118vw,680px)}}
@@ -163,13 +164,14 @@ const MENU=[
  {k:'who', at:'keys',menu:'프로필',win:'Profile',html:'<p>재희/희재/재현</p><p style="margin-bottom:9px">편하신 닉네임으로 불러주세요.</p><p>닉네임은 유동적으로 항상 바뀌는 편이지만 주로 저 세 개로 많이 불립니다.<br>(문제 일으켜서 닉세탁X 어감 좋은 단어로 그냥 붙이고다님.)</p>'},
  {k:'news',at:'lcd', menu:'공지',win:'Notice',html:'<p style="margin-bottom:9px">출퇴근 거리이슈, 수면부족, 잦은야근, 과중업무로 인해서 항상 피곤한 상태입니다. 교류를 못하고 예민해도 그러려니 해주시면 감사합니다.</p><p style="margin-bottom:9px">제가 실수하면 꾸짖을 갈 해주세요. 피드백은 언제나 감사합니다.</p><p>지인한정 그림프리소스&nbsp;입니다. 편하게 사용해주세요.</p>'},
  {k:'pair',at:'cell',menu:'NG',win:'NG',html:'<img class="ic" src="data:image/png;base64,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" alt="" width="30" height="31"><p>혐짤, 그림판짤, 듀가나디(붕괴짤) 안 좋아함.</p><p>되도록 가나디짤 자체를 안 써주시면 좋긴한데.. 많이들 쓰셔서 이건 제가 뭐라 할 방법이 없네요. 쓰시면 알아서 먹금할게요.</p><p>클레이 애니메이션 못 봅니다. (핑구까지는 허용가능.)</p>'},
- {k:'like',at:'neck',menu:'LIKE',win:'Like',html:'<p style="margin-bottom:9px">장르</p><p>애니 :: 명탐정 코난 / 매직카이토</p><p>게임 :: 파이널 판타지14 / 작혼</p><p>스트리머 :: 개네마리 / 이도원</p>'}
+ {k:'like',at:'neck',menu:'LIKE',win:'Like',html:'<p style="margin-bottom:9px">장르</p><p>애니 :: 명탐정 코난 / 매직카이토</p><p>게임 :: 파이널 판타지14 / 작혼 / 페르소나3 (진행중)</p><p>스트리머 :: 개네마리 / 이도원</p>'}
 ];
 /* ★ 타자 문구 */
 const SAY="IT'S SHOWTIME!";
 /* ★ 노래: [제목, 길이(초), 가수, 듣기 링크, 음악 파일, 큰 액정에 쓸 짧은 제목(없어도 됨)]
+   위에 적은 곡부터 나옵니다. 가수와 링크는 비워 둬도 됩니다('')
    파일이 없는 곡은 소리 없이 화면만 움직입니다 */
-const TRACKS=[['37th Avenue (feat. Stee-b)',241,'House Rulez','https://www.youtube.com/watch?v=69w2bztdKr0','music/1.mp3','37th Avenue'],['TRIPOD BABY',306,'m-flo loves LISA','https://www.youtube.com/watch?v=vN_3Ian4URo','music/2.mp3'],['MARS DRIVE KYO Non-stop Mix Version',187,'m-flo','https://www.youtube.com/watch?v=rO5Vb-CtMqw','music/3.mp3','MARS DRIVE']];
+const TRACKS=[['Our Moment',215,'Yumi Kawamura, Lotus Juice','https://www.youtube.com/watch?v=d-FcyZc3ClY','music/4.mp3'],['37th Avenue (feat. Stee-b)',241,'House Rulez','https://www.youtube.com/watch?v=69w2bztdKr0','music/1.mp3','37th Avenue'],['TRIPOD BABY',306,'m-flo loves LISA','https://www.youtube.com/watch?v=vN_3Ian4URo','music/2.mp3'],['MARS DRIVE KYO Non-stop Mix Version',187,'m-flo','https://www.youtube.com/watch?v=rO5Vb-CtMqw','music/3.mp3','MARS DRIVE']];
 /* ===== 2. 처음 각도와 분해 거리 ===== */
 /* ★ 처음 각도: [좌우, 위아래] */
 const HOME=[-0.2,-0.72],ROLL=0;
@@ -646,7 +648,7 @@ function pixel(t,W,bold){if([...t].some(c=>c!==' '&&!GLYPH[c]))return t;
   const w=Math.max(...lines.map(typeW))+2,h=lines.length*18;let d='';
   lines.forEach((l,n)=>{let x=0;for(const c of l){const g=GLYPH[c],cw=g?g.length/4:8;if(g)for(let y=0;y<16;y++){const v=parseInt(g.slice(y*cw/4,(y+1)*cw/4),16);for(let i=0;i<cw;i++)if(v>>(cw-1-i)&1){let e=i;while(e+1<cw&&v>>(cw-2-e)&1)e++;d+=`M${x+i} ${y+1+n*18}h${e-i+1+(bold?1:0)}v1h-${e-i+1+(bold?1:0)}z`;i=e}}x+=cw}});
   return `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" shape-rendering="crispEdges" aria-hidden="true"><path d="${d}"/></svg>`}
-const songs=()=>{const w=($('panel').clientWidth||300)-144;return'<ol class="songs">'+TRACKS.map(([t,n,who,url],i)=>`<li${i===track?' class="now"':''}><button type="button" data-song="${i}" aria-current="${i===track}" aria-label="${t}, ${who}, ${mmss(n)}">${pixel(t,w,1)}<small>${pixel(who,w)}</small></button><a href="${url}" target="_blank" rel="noopener" aria-label="${t} 영상 보기">${pixel(mmss(n),90)}${pixel('듣기',90)}</a></li>`).join('')+'</ol>'};
+const songs=()=>{const w=($('panel').clientWidth||300)-158;return'<ol class="songs">'+TRACKS.map(([t,n,who,url],i)=>`<li${i===track?' class="now"':''}><button type="button" data-song="${i}" aria-current="${i===track}" aria-label="${t}, ${who&&who+', '}${mmss(n)}">${pixel(t,w,1)}${who&&`<small>${pixel(who,w)}</small>`}</button>${url?`<a href="${url}" target="_blank" rel="noopener" aria-label="${t} 영상 보기">${pixel(mmss(n),90)}${pixel('듣기',90)}</a>`:`<i class="len">${pixel(mmss(n),90)}</i>`}</li>`).join('')+'</ol>'};
 function list(){if(cur==='play'){const a=document.activeElement&&document.activeElement.dataset.song;$('body').innerHTML=songs();if(a)$('body').querySelector(`[data-song="${a}"]`).focus()}}
 const au=new Audio();let real=0,first=1;au.preload='metadata';
 /* 아이폰에서도 볼륨이 맞게 나오도록 하는 부분 */
@@ -691,8 +693,8 @@ const pic=(rows,x,y)=>rows.split('|').map((q,r)=>[...q].map((c,i)=>c==='#'?dot(x
 const NOTE='..############|..#..........#|..#.....#....#|###.....##...#|#.......#.#..#|#.......#..#.#|#.......#..#.#|#.......#.#..#|#.....###....#|#....####....#|#....####....#|#.....##.....#|#............#|##############',
  CELL='..############|.##..........#|.#..########.#|##..########.#|##..########.#|##..########.#|.#..########.#|.##..........#|..############',SPK='...#...#|..##.#..|####..#.|####..##|####..#.|..##.#..|...#...#',GO='#....|##...|###..|####.|#####|####.|###..|##...|#....',HOLD='##.##|##.##|##.##|##.##|##.##|##.##|##.##|##.##|##.##';
 let roll=0,wait=10,shown=-1;
-function mini(){if(cur==='play')return;const n=$('now'),W=Math.max(120,Math.floor(n.clientWidth/1.5)),Hh=50,[t,,who]=TRACKS[track],name=still?t:`${t} - ${who}`,w=typeW(name);
-  if(shown!==track){shown=track;roll=0;wait=10;n.setAttribute('aria-label',`지금 곡 ${t}, ${who}`)}
+function mini(){if(cur==='play')return;const n=$('now'),W=Math.max(120,Math.floor(n.clientWidth/1.5)),Hh=50,[t,,who]=TRACKS[track],name=still||!who?t:`${t} - ${who}`,w=typeW(name);
+  if(shown!==track){shown=track;roll=0;wait=10;n.setAttribute('aria-label',`지금 곡 ${t}${who&&', '+who}`)}
   let d=pic(NOTE,3,2)+dot(20,2,21)+dot(20,16,21)+dot(19,3,1,13)+dot(41,3,1,13)+small('320',23,4)+small('MP3',22,10)+small('NOR',46,3)+dot(46,9,14)+small('ALL',46,11)+pic(CELL,W-18,3);
   if(w>W-4&&!still)for(const k of[0,w+26])d+=type(name,3-roll+k,17.5,W);else d+=type(name,3,17.5,W);
   d+=pic(playing?GO:HOLD,5,37)+pic(SPK,20,38)+type(String(Math.round(vol/8*100)),31,34,W);
